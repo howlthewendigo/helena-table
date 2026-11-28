@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helena Suite — Fallout 2d20 table tools</title>
-<script data-suite="build">window.SUITE_BUILD={id:"18257beb",at:"2026-11-28 07:08 UTC"};</script>
+<script data-suite="build">window.SUITE_BUILD={id:"55d32b76",at:"2026-11-28 21:35 UTC"};</script>
 <!-- Built by build-suite.js. Do not hand-edit: change the file under src/ (or the
      zone map generator in its own folder) and re-run `node build-suite.js`. -->
 <style>
@@ -6814,7 +6814,7 @@ html body #tool-char .cs-rollopts > label.cs-lab{ min-width:0; max-width:100%; }
 <header class="suite-bar" role="tablist" aria-label="Modes">
   <div class="suite-brand"><b>Helena Suite</b><span>Alt+1&hellip;9, Alt+0 to switch</span></div>
   <!-- Z037 H: the room (a button to the rail's Table box), Rejoin while Solo, and this page's build -->
-  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Solo: open the Table box to join a room">Solo</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-11-28 07:08 UTC">18257beb</small></div>
+  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Solo: open the Table box to join a room">Solo</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-11-28 21:35 UTC">55d32b76</small></div>
     <button class="suite-mode" role="tab" id="mode-suite-fight" data-mode="fight" aria-controls="suite-stage" aria-selected="true">Fight<small>Turn order</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-map" data-mode="map" aria-controls="suite-stage" aria-selected="false">Map<small>The zone map</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-enc" data-mode="enc" aria-controls="suite-stage" aria-selected="false">Encounter<small>Encounter builder, stat blocks</small></button>
@@ -87882,6 +87882,10 @@ D.addEventListener("cinder-view", function(){ Object.keys(wins).forEach(function
    the map, so the mode never changes and the map is never released (game night: the map went black on every weapon) */
 function fightUp(){ return W.CINDER.on() && cur === "fight"; }
 W.CINDER.claimTool = function(key){
+  /* OV0 smoke test 11-28: the turn order asked for from another tab (Road's "Start a fight", the trip window's fight) went to
+     the shell, which put Classic's fight mode up; Cinder then put its Fight tab (the map's mode) on top and the order stayed
+     hidden, so a GM in Cinder had no Start combat at all.  Fight is put up first, then the order opens as its window. */
+  if(key === "turn" && W.CINDER.on() && cur !== "fight") tab("fight");
   if(!fightUp()) return false;
   if(key === "turn"){ winOpen("turn", $("fold-turn"), { wide:true }); return true; }
   if(key === "enc"){ winOpen("enc", $("fold-enc")); return true; }
@@ -91336,7 +91340,18 @@ W.HELENA_JOIN = { linkFor:linkFor };
   var lifted = null, btn = null;
   function fold(){ return document.getElementById("fold-turn"); }
   /* an open attack card, or (after Declare) the read-out's card with the roll's result and Apply it */
-  function atkOpen(f){ return !!(f && (f.querySelector(".atkx") || f.querySelector("#tt-out #tt-atk-w, #tt-out #tt-atk-t") || f.querySelector("#tt-out .card"))); }
+  /* OV0 smoke test 11-28: every turn-order message is a .card in #tt-out, not only an attack's.  Start combat's power-armour
+     card put the window into attack focus at once (Next turn and End combat hidden), and End combat's "Combat ends — the last
+     ticks" hid the bar (Start combat) and Adrenaline's "how did it end?".  The read-out's card counts only after an attack began
+     (an .atkx card or the roll's result was seen) and until the bar is pressed again; and never with no fight running. */
+  var atkLive = false;
+  function fightOn(){ try{ var t = window.SUITE_TOOLS && window.SUITE_TOOLS.get ? window.SUITE_TOOLS.get("turn") : null; return !(t && t.phase === "idle"); }catch(e){ return true; } }
+  function atkOpen(f){
+    if(!f || !fightOn()) return false;
+    if(f.querySelector(".atkx") || f.querySelector("#tt-out #tt-atk-w, #tt-out #tt-atk-t")){ atkLive = true; return true; }
+    return atkLive && !!f.querySelector("#tt-out .card");
+  }
+  document.addEventListener("click", function(e){ var t = e.target; if(t && t.closest && t.closest("#tt-bar")) atkLive = false; }, true);
   function sig(f){ var a = f && (f.querySelector(".atkx") || f.querySelector("#tt-out .card")); return a ? (a.getAttribute("data-panelfor") || "out") : ""; }
   function tick(){
     var f = fold(); if(!f) return;
