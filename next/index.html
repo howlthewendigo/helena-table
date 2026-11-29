@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helena Suite — Fallout 2d20 table tools</title>
-<script data-suite="build">window.SUITE_BUILD={id:"55d32b76",at:"2026-11-28 21:35 UTC"};</script>
+<script data-suite="build">window.SUITE_BUILD={id:"bdc7b9f3",at:"2026-11-29 00:27 UTC"};</script>
 <!-- Built by build-suite.js. Do not hand-edit: change the file under src/ (or the
      zone map generator in its own folder) and re-run `node build-suite.js`. -->
 <style>
@@ -5846,6 +5846,26 @@ body.view-cinder[data-cl-tab="fight"] #suite-stage > #fold-dice.cl-win{ display:
 @media (max-width:700px){ #cl-flog{ display:none !important; } }
 #cl-flog{ overflow:hidden; } #cl-flog .cl-flog-log{ min-height:0; }
 </style>
+<style data-suite="cinder-zn-guide">/* 11-28 (Howl): the next press glows (cinder-zn-guide.js).  .cl-press: the one press that moves the fight on - at least 44 px, bold,
+   an amber pulse once every 1.1 s (well under three flashes a second); .cl-press-opt: the other ways on, a still glow.  With
+   prefers-reduced-motion the pulse is a steady glow.  Colours, not words: no size of type changes. */
+@keyframes clPressPulse{
+  0%, 100%{ box-shadow:0 0 0 2px #f0b429, 0 0 10px 2px rgba(240,180,41,.55); }
+  50%{ box-shadow:0 0 0 3px #ffd36b, 0 0 24px 9px rgba(255,200,80,.85); }
+}
+.cl-press{ position:relative; z-index:1; min-height:44px !important; font-weight:700 !important; border-color:#ffd36b !important;
+  animation:clPressPulse 1.1s ease-in-out infinite; }
+/* brought into view clear of a window's sticky head (the roll's, 70 px on a phone) and its Done bar */
+.cl-press, .cl-press-opt{ scroll-margin:84px 0 72px; }
+.cl-press-opt{ box-shadow:0 0 0 2px rgba(240,180,41,.8), 0 0 9px 2px rgba(240,180,41,.4) !important; border-color:#f0b429 !important; }
+@media (prefers-reduced-motion:reduce){
+  .cl-press{ animation:none; box-shadow:0 0 0 3px #ffd36b, 0 0 18px 6px rgba(255,200,80,.75); }
+}
+/* the end of the roll on Cinder: always in view at the window's foot */
+#cl-roll-done{ position:sticky; bottom:0; z-index:4; display:block; width:100%; min-height:48px; margin:12px 0 0; padding:8px 12px;
+  background:#E8692C; color:#fff; border:2px solid #9C3F12; border-radius:6px; font:inherit; font-weight:700; cursor:pointer; }
+@media print{ .cl-press, .cl-press-opt{ animation:none !important; box-shadow:none !important; } #cl-roll-done{ display:none !important; } }
+</style>
 <style data-suite="cinder-zo-quick">/* game night 11-25 (Howl): the Overseer's quick box - top right of Cinder's Fight tab */
 #cl-quick{ position:fixed; right:12px; top:96px; width:336px; box-sizing:border-box; z-index:34; padding:6px 10px; border:1px solid #c86fd4; border-radius:4px;
   background:#1b1f14; color:#e8e4d4; font-size:var(--fs-md); box-shadow:0 6px 18px rgba(0,0,0,.5); font-family:"EB Garamond", Georgia, serif; max-height:calc(100vh - 120px); overflow:auto; }
@@ -5972,6 +5992,25 @@ body:not(.view-cinder) .cn-card{ background:#0d130b; color:#d5e6b8; border-color
   body.view-cinder[data-cl-tab="fight"] #cl-bar > .cl-eco{ order:4; }
   body.view-cinder[data-cl-tab="fight"] #cl-bar > .cl-ap-pilot{ order:5; }
   body.view-cinder[data-cl-tab="fight"] #cl-bar > .cl-slots{ order:6; flex-basis:100%; }
+}
+
+/* ---- 11-28 (Howl): ON A PHONE THE OPEN WINDOW HAS THE SCREEN.  Measured at 390 x 844 with the fight seed: the turn order window
+   started at 190 px (under the Overseer's quick box and Quick jab, whose frame ran round it), stopped 340 px short of the foot, and
+   the monster card (one z higher) docked over its last 166 px; the Mysterious Stranger's card stood over its top.  Now, while any
+   window is open on Cinder at phone width: the floating boxes (quick damage, Quick jab, the Stranger, one token per group) step
+   aside, only the newest window shows (cinder-0-shell.js marks the rest .cl-win-under), and the turn order and the roll run from
+   under the header to above the tab bar (58 px), over the map, with their own scroll (fixed: the phone dock's rule for the roll
+   pane, cinder-0-shell.css, says static, which left the roll's window in the lower half under the map).  Shut the window and the boxes are back. ---- */
+@media (max-width:700px){
+  body.view-cinder[data-cl-tab="fight"]:has(.cl-win:not(.cl-win-under)) #cl-quick,
+  body.view-cinder[data-cl-tab="fight"]:has(.cl-win:not(.cl-win-under)) #cl-jab,
+  body.view-cinder[data-cl-tab="fight"]:has(.cl-win:not(.cl-win-under)) #cl-ms,
+  body.view-cinder[data-cl-tab="fight"]:has(.cl-win:not(.cl-win-under)) #cl-grp{ display:none !important; }
+  body.view-cinder[data-cl-tab="fight"] .cl-win.cl-win-under{ display:none !important; }
+  /* said one class heavier than the roll window's own place (cinder-zk-atkfocus.css); every rule here on Cinder's Fight only (Z055 §2) */
+  html body.view-cinder[data-cl-tab="fight"] #suite-stage > .cl-win.cl-win:not(#cl-mtc){
+    position:fixed !important; top:calc(var(--cl-top, 44px) + 6px) !important; bottom:64px !important; left:6px !important; right:6px !important;
+    width:auto !important; height:auto !important; max-height:none !important; transform:none !important; }
 }
 </style>
 <style data-suite="cinder-zr-road-tab">/* Z051 tabs (lane road): the Road tab's own parts, both views (src/cinder-zr-road-tab.js).  Classic's Camp tab is hidden: Camp is
@@ -6814,7 +6853,7 @@ html body #tool-char .cs-rollopts > label.cs-lab{ min-width:0; max-width:100%; }
 <header class="suite-bar" role="tablist" aria-label="Modes">
   <div class="suite-brand"><b>Helena Suite</b><span>Alt+1&hellip;9, Alt+0 to switch</span></div>
   <!-- Z037 H: the room (a button to the rail's Table box), Rejoin while Solo, and this page's build -->
-  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Solo: open the Table box to join a room">Solo</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-11-28 21:35 UTC">55d32b76</small></div>
+  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Solo: open the Table box to join a room">Solo</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-11-29 00:27 UTC">bdc7b9f3</small></div>
     <button class="suite-mode" role="tab" id="mode-suite-fight" data-mode="fight" aria-controls="suite-stage" aria-selected="true">Fight<small>Turn order</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-map" data-mode="map" aria-controls="suite-stage" aria-selected="false">Map<small>The zone map</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-enc" data-mode="enc" aria-controls="suite-stage" aria-selected="false">Encounter<small>Encounter builder, stat blocks</small></button>
@@ -87842,6 +87881,8 @@ function winClose(key, why){
   if(w.el.hasAttribute("data-cl-win")) w.el.removeAttribute("data-cl-win");
   w.el.style.zIndex = ""; w.el.style.top = ""; w.el.style.transform = "";
   if(w.x && w.x.parentNode) w.x.parentNode.removeChild(w.x);
+  if(w.el.classList.contains("cl-win-under")) w.el.classList.remove("cl-win-under");
+  winStack();
   if(typeof w.onClose === "function"){ try{ w.onClose(why === "leave" ? "leave" : "shut"); }catch(e){} }   /* Z038: why it shut - the x / Esc, or the tab left */
   return true;
 }
@@ -87868,7 +87909,17 @@ function winOpen(key, node, opts){
   if(node.style.top !== top) node.style.top = top;
   var tf = step ? "translateX(" + ml + ")" : "";
   if(node.style.transform !== tf) node.style.transform = tf;
+  winStack();
   return node;
+}
+/* 11-28 (Howl): ON A PHONE, ONE WINDOW AT A TIME.  At 390 the monster card docked over the turn order's foot (its z one above), and
+   the roll and the turn order stood on each other.  Every window but the newest carries .cl-win-under; cinder-zp-phone.css hides
+   those at phone width only (on a desktop they still step down and right of each other).  Shutting the newest shows the one under. */
+function winStack(){
+  /* the monster card opens by itself on an enemy's turn (often just after the turn order): it never stands over the turn order or
+     the roll; it shows when it is the only window (its numbers are on the turn order's rows too) */
+  var keys = winOrder.filter(function(k){ return k !== "mtc"; }), top = keys.length ? keys[keys.length - 1] : winOrder[winOrder.length - 1];
+  winOrder.forEach(function(k){ var w = wins[k]; if(!w) return; var under = k !== top; if(w.el.classList.contains("cl-win-under") !== under) w.el.classList.toggle("cl-win-under", under); });
 }
 W.CINDER.win = { open:winOpen, close:winClose, isOpen:function(k){ return !!wins[k]; } };
 D.addEventListener("keydown", function(e){
@@ -91391,11 +91442,14 @@ W.HELENA_JOIN = { linkFor:linkFor };
     if(!sec || id === stepWas) return;
     stepWas = id;
     try{ var top = sec.getBoundingClientRect().top - fd.getBoundingClientRect().top + fd.scrollTop - 44; fd.scrollTo({ top:Math.max(0, top), behavior:"smooth" }); }catch(e){}
+    /* 11-28: then the step's glowing press (cinder-zn-guide.js) is brought into view, once the smooth scroll has settled */
+    setTimeout(function(){ try{ if(window.CINDER_GUIDE && CINDER_GUIDE.reveal) CINDER_GUIDE.reveal(); }catch(e){} }, 500);
   }
   setInterval(follow, 300);
   setInterval(tick, 250);
   if(typeof MutationObserver === "function") document.addEventListener("DOMContentLoaded", function(){ var f = fold(); if(f) new MutationObserver(tick).observe(f, { childList:true, subtree:true, attributes:true, attributeFilter:["class"] }); });
-  window.CINDER_ATKFOCUS = { tick:tick };
+  /* 11-28 (Howl): the roll's Done (cinder-zn-guide.js) ends the attack - the turn order comes back whole, Next turn in view */
+  window.CINDER_ATKFOCUS = { tick:tick, done:function(){ atkLive = false; lifted = null; tick(); } };
 })();
 </script>
 <script data-suite="cinder-zl-fightlog">/* game night 11-25 (Howl): THE COMBAT LOG ON CINDER'S FIGHT TAB, on the right above the Quick jab and the Mysterious Stranger.
@@ -91468,6 +91522,158 @@ W.HELENA_JOIN = { linkFor:linkFor };
   }
   window.CINDER_FIGHTLOG = { paint:paint };
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+</script>
+<script data-suite="cinder-zn-guide">/* 11-28 (Howl): THE NEXT PRESS GLOWS.  "For combat, have glowing, flashing buttons for what players should press ... big glowing
+   buttons on what options a player should push to advance in the roll."  In a fight, on the device whose move it is (the Overseer,
+   Solo, or the player holding the sheet whose turn it is), the one press that moves the fight on pulses (.cl-press: bigger, a slow
+   amber pulse, under one flash a second; steady for prefers-reduced-motion) and the other ways on glow still (.cl-press-opt):
+     no fight          the Overseer's Start combat
+     a turn            Cinder's weapon buttons (no window open) / the row's Attack; once the major is spent, Next turn (the
+                       Overseer) or Ready - pass it on (a player), or Cinder's END TURN
+     an attack card   Declare it
+     the roll          each step's own way on: the step's main button pulses (Roll, Resolve the test, Roll the damage, Apply the
+                       damage), its alternatives glow (No extra dice, No assist, the damage re-roll); never "Change the assist" or
+                       "Another test"
+     the roll done     Bank the AP, then (Cinder) "Done - back to the turn order", which shuts the roll and opens the turn order:
+                       the attack runs from the weapon to the next turn without leaving the windows
+     the fight over    Won / Retreated / Neither
+   Both views (the turn order and the roll are shared tools); the weapon bar and Done are Cinder's.  Nothing here changes a rule
+   or a number: it only marks buttons that already exist (and adds Done, which only shuts and opens windows).
+   window.CINDER_GUIDE = { tick(), pick() -> { strong:[el], soft:[el] }, reveal() (the roll's step-follow calls it once it settles) } */
+(function(){
+  "use strict";
+  var STRONG = "cl-press", SOFT = "cl-press-opt", marked = [];
+  var SKIP = { "gp-back":1, "gp-again":1 };
+  function $(id){ return document.getElementById(id); }
+  /* on screen, by its box: Cinder's windows show panes that still carry [hidden] (cinder-0-shell.css), so the attribute is not asked */
+  function vis(e){ if(!e || e.disabled) return false; var r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }
+  function cinder(){ var B = document.body; return !!B && B.classList.contains("view-cinder"); }
+  function onFightTab(){ return cinder() && document.body.getAttribute("data-cl-tab") === "fight"; }
+  function win(k){ try{ return !!(window.CINDER && CINDER.win && CINDER.win.isOpen(k)); }catch(e){ return false; } }
+  function snap(){ try{ var C = window.HELENA_TURN && window.HELENA_TURN.cinder; return C && C.snap ? C.snap() : null; }catch(e){ return null; } }
+  /* whose move it is: the Overseer (and Solo) runs every row; a player, the row of the sheet this device holds (SUITE_MINE) */
+  function mine(s){
+    if(!s || !s.cur) return false;
+    if(s.gm) return true;
+    try{ var m = window.SUITE_MINE && typeof SUITE_MINE.id === "function" ? SUITE_MINE.id() : null; return !!m && "c:" + m === s.cur; }catch(e){ return false; }
+  }
+  function curRow(s){ var r = null; (s && s.rows || []).forEach(function(x){ if(x && x.id === s.cur) r = x; }); return r; }
+  function majorLeft(r){ var u = r && r.used || {}; return (+u.major || 0) < Math.max(1, +(r && r.cap) || 1); }
+  function byText(root, re){ return root ? [].slice.call(root.querySelectorAll("button")).filter(function(b){ return re.test(b.textContent.trim()) && vis(b); }) : []; }
+
+  /* ---- the roll (src/dice-roller.html's steps) ---- */
+  function step(){
+    var s7 = $("gp-s7");
+    if(s7 && !s7.classList.contains("hidden") && (vis($("gp-dmg-roll")) || vis($("gp-dmg-send")))) return s7;
+    var fd = $("fold-dice"); return fd ? fd.querySelector(".gp-step:not(.locked):not(.done):not(.hidden)") : null;
+  }
+  function rollDone(){ var s6 = $("gp-s6"), st = step(); return !st && !!s6 && !s6.classList.contains("locked"); }
+  function rolling(){
+    var fd = $("fold-dice"); if(!fd || !vis($("gp-panel") || fd)) return false;
+    if(cinder() && !win("dice")) return false;                     /* on Cinder the roll is its window */
+    var st = step();
+    return st ? !/^gp-s[01]$/.test(st.id) : rollDone() && (win("dice") || vis($("gp-bank")));
+  }
+  function pickRoll(out){
+    var st = step();
+    if(st){
+      var bs = [].slice.call(st.querySelectorAll("button.gp-b, #gp-dmg-send, #gp-dmg-luck")).filter(function(b){ return vis(b) && !SKIP[b.id]; });
+      var main = bs.filter(function(b){ return b.classList.contains("go") || b.id === "gp-dmg-send"; });
+      /* a step with no main button (2: buy dice, 3: an assist) moves on by its skip unless the player chose otherwise: extra dice
+         picked in step 2 make "Buy the dice" the press; an assist is the helper's to offer, so "No assist" stays the press */
+      if(!main.length){
+        var extra = st.id === "gp-s2" && [].slice.call(st.querySelectorAll('.gp-cost[data-buy][aria-pressed="true"]')).some(function(c){ return +c.getAttribute("data-buy") > 0; });
+        main = bs.filter(function(b){ return extra ? !b.classList.contains("ghost") : b.classList.contains("ghost"); }).slice(0, 1);
+        if(!main.length) main = bs.slice(0, 1);
+      }
+      bs.forEach(function(b){ (main.indexOf(b) >= 0 ? out.strong : out.soft).push(b); });
+      return;
+    }
+    var bank = $("gp-bank"), done = $("cl-roll-done");
+    if(vis(bank)){ out.strong.push(bank); if(vis(done)) out.soft.push(done); }
+    else if(vis(done)) out.strong.push(done);
+  }
+
+  /* ---- the turn order ---- */
+  function pickTurn(out, s){
+    var f = $("fold-turn"); if(!f || !vis(f)) return false;
+    var go = $("tt-atk-go"); if(vis(go)){ out.strong.push(go); return true; }
+    var ends = [].slice.call(f.querySelectorAll("[data-adren-end]")).filter(vis);
+    if(ends.length){ ends.forEach(function(b){ out.strong.push(b); }); return true; }
+    if(!s) return false;
+    if(s.phase === "idle"){ var bg = $("tt-begin"); if(s.gm && vis(bg)){ out.strong.push(bg); return true; } return false; }
+    if(!mine(s)) return false;
+    var r = curRow(s), row = null;
+    [].slice.call(f.querySelectorAll(".row[data-id]")).forEach(function(x){ if(x.getAttribute("data-id") === s.cur) row = x; });
+    var atk = byText(row, /^Attack$/)[0] || null;
+    var pass = s.gm ? ($("tt-next") && vis($("tt-next")) ? $("tt-next") : $("tt-ready")) : $("tt-ready");
+    if(!vis(pass)) pass = null;
+    if(r && majorLeft(r) && atk){ out.strong.push(atk); if(pass) out.soft.push(pass); }
+    else if(pass) out.strong.push(pass);
+    return true;
+  }
+
+  /* ---- Cinder's fight bar (the weapon menu), when no window is open over the map ---- */
+  function pickBar(out, s){
+    if(!onFightTab() || !s || s.phase === "idle" || !mine(s)) return;
+    var bar = $("cl-bar"); if(!bar || !vis(bar)) return;
+    var r = curRow(s);
+    if(r && majorLeft(r)) [].slice.call(bar.querySelectorAll(".cl-slot:not(.cl-douse)")).filter(vis).forEach(function(b){ out.strong.push(b); });
+    else if(s.gm){ var e = bar.querySelector(".cl-end"); if(vis(e)) out.strong.push(e); }
+  }
+
+  function pick(){
+    var out = { strong:[], soft:[] }, s = snap();
+    if(rolling()){ pickRoll(out); return out; }
+    if(!(cinder() && !win("turn"))){ if(pickTurn(out, s)) return out; }
+    if(cinder() && !win("turn") && !win("dice")) pickBar(out, s);
+    return out;
+  }
+
+  /* ---- Done: the end of the roll on Cinder takes the player back to the turn order ---- */
+  var doneBtn = null;
+  function fightRunning(){ var s = snap(); return !!s && s.phase !== "idle"; }
+  function paintDone(){
+    var fd = $("fold-dice"), want = cinder() && win("dice") && !!fd && rollDone();
+    if(want){
+      if(!doneBtn){
+        doneBtn = document.createElement("button"); doneBtn.type = "button"; doneBtn.id = "cl-roll-done"; doneBtn.className = "cl-roll-done";
+        doneBtn.addEventListener("click", function(){
+          var back = fightRunning();
+          try{ if(window.CINDER && CINDER.win) CINDER.win.close("dice"); }catch(e){}
+          try{ if(window.CINDER_ATKFOCUS && CINDER_ATKFOCUS.done) CINDER_ATKFOCUS.done(); }catch(e){}
+          if(back){ try{ if(window.CINDER && typeof CINDER.claimTool === "function") CINDER.claimTool("turn"); }catch(e){} }
+          setTimeout(tick, 0);
+        });
+      }
+      var t = fightRunning() ? "Done — back to the turn order" : "Done";
+      if(doneBtn.textContent !== t) doneBtn.textContent = t;
+      if(doneBtn.parentNode !== fd) fd.appendChild(doneBtn);
+    } else if(doneBtn && doneBtn.parentNode) doneBtn.parentNode.removeChild(doneBtn);
+  }
+
+  function tick(){
+    paintDone();
+    var p = pick(), want = [];
+    p.strong.forEach(function(e){ want.push([e, STRONG]); });
+    p.soft.forEach(function(e){ if(p.strong.indexOf(e) < 0) want.push([e, SOFT]); });
+    marked.forEach(function(m){
+      var keep = want.some(function(w){ return w[0] === m[0] && w[1] === m[1]; });
+      if(!keep && m[0].classList.contains(m[1])) m[0].classList.remove(m[1]);
+    });
+    want.forEach(function(w){ if(!w[0].classList.contains(w[1])) w[0].classList.add(w[1]); });
+    marked = want;
+    /* a new press inside a window is brought into view once (a phone shows a third of the roll): only when it changes, so a
+       player scrolling back to read is not pulled away again; its scroll margins (the css) keep it clear of the sticky header and Done */
+    var first = p.strong[0] || null;
+    if(first !== lastFirst){ lastFirst = first; reveal(); }
+  }
+  var lastFirst = null;
+  function reveal(){ var e = lastFirst; if(e && e.closest && e.closest(".cl-win") && vis(e)){ try{ e.scrollIntoView({ block:"nearest" }); }catch(x){} } }
+  setInterval(tick, 300);
+  document.addEventListener("click", function(){ setTimeout(tick, 80); }, true);
+  window.CINDER_GUIDE = { tick:tick, pick:pick, reveal:reveal };
 })();
 </script>
 <script data-suite="cinder-zo-quick">/* game night 11-25 (Howl): THE OVERSEER'S QUICK BOX on Cinder's Fight tab (top right, shut until pressed).  Tick who, then:
