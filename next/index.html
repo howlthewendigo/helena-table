@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helena Suite — Fallout 2d20 table tools</title>
-<script data-suite="build">window.SUITE_BUILD={id:"261c7f1d",at:"2026-11-29 08:27 UTC"};</script>
+<script data-suite="build">window.SUITE_BUILD={id:"a6695a74",at:"2026-11-30 09:13 UTC"};</script>
 <!-- Built by build-suite.js. Do not hand-edit: change the file under src/ (or the
      zone map generator in its own folder) and re-run `node build-suite.js`. -->
 <style>
@@ -6853,7 +6853,7 @@ html body #tool-char .cs-rollopts > label.cs-lab{ min-width:0; max-width:100%; }
 <header class="suite-bar" role="tablist" aria-label="Modes">
   <div class="suite-brand"><b>Helena Suite</b><span>Alt+1&hellip;9, Alt+0 to switch</span></div>
   <!-- Z037 H: the room (a button to the rail's Table box), Rejoin while Solo, and this page's build -->
-  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Solo: open the Table box to join a room">Solo</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-11-29 08:27 UTC">261c7f1d</small></div>
+  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Solo: open the Table box to join a room">Solo</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-11-30 09:13 UTC">a6695a74</small></div>
     <button class="suite-mode" role="tab" id="mode-suite-fight" data-mode="fight" aria-controls="suite-stage" aria-selected="true">Fight<small>Turn order</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-map" data-mode="map" aria-controls="suite-stage" aria-selected="false">Map<small>The zone map</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-enc" data-mode="enc" aria-controls="suite-stage" aria-selected="false">Encounter<small>Encounter builder, stat blocks</small></button>
@@ -24369,7 +24369,13 @@ try{
       else {
         if(!said){ said = true; SYNC.note(r.denied ? "That sheet belongs to someone else — your edit was not saved"
                                                     : "Someone else changed this first — their version is shown"); }
-        if(r.denied || round.retry) dropped(round.id);
+        /* MASTER MERGE 11-30 (waveI-skeptic §7, the Restore red): a round already re-run once, for ANOTHER of its slices
+           refused a moment before, whose re-run left nothing in this lane (it saw this slice as its own write still in
+           flight, so it pushed nothing here), has lost this slice too: the room's copy is taken above, so it is dropped
+           and whenWon hears false.  It was counted as won: the GM read "Restored" with the backup's Zoe gone. */
+        var rerun = false;
+        for(var j = 0; j < all.length; j++) if(all[j] !== e && all[j].round.id === round.id && all[j].round.retry) rerun = true;
+        if(r.denied || round.retry || (round.done && !rerun)) dropped(round.id);
       }
       landDone(round.id);                   // after the re-run, whose own pushes the round now waits on
     }
