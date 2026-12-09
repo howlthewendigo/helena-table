@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helena Suite — Fallout 2d20 table tools</title>
-<script data-suite="build">window.SUITE_BUILD={id:"27956a49",at:"2026-12-09 15:52 UTC"};</script>
+<script data-suite="build">window.SUITE_BUILD={id:"6e082e72",at:"2026-12-09 16:28 UTC"};</script>
 <!-- Built by build-suite.js. Do not hand-edit: change the file under src/ (or the
      zone map generator in its own folder) and re-run `node build-suite.js`. -->
 <style>
@@ -9654,7 +9654,7 @@ html.s055-nopull, html.s055-nopull body{ overscroll-behavior-y:contain; }
 <header class="suite-bar" role="tablist" aria-label="Modes">
   <div class="suite-brand"><b>Helena Suite</b><span>Alt+1&hellip;9, Alt+0 to switch</span></div>
   <!-- Z037 H: the room (a button to the rail's Table box), Rejoin while Solo, and this page's build -->
-  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-09 15:52 UTC">27956a49</small></div>
+  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-09 16:28 UTC">6e082e72</small></div>
     <button class="suite-mode" role="tab" id="mode-suite-fight" data-mode="fight" aria-controls="suite-stage" aria-selected="true">Fight<small>Turn order</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-map" data-mode="map" aria-controls="suite-stage" aria-selected="false">Maps<small>The zone map</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-enc" data-mode="enc" aria-controls="suite-stage" aria-selected="false">Encounter<small>Encounter builder, stat blocks</small></button>
@@ -27776,6 +27776,29 @@ function setPool(which, v){
       : ("Save: your personal sheets, " + n + (n === 1 ? " sheet" : " sheets") +
          ". Connecting to a table switches to that table's save; it does not overwrite this one.");
   }
+  /* Z083 (12-09): THE SECOND HALF OF JOINING, ONE COPY.  SUITE_SYNC.connect() only opens the line; the room's table and sheets come into
+     this page here (syncJoin: the room's own save, its sheets in place of this device's).  The join link's card and the title's
+     Continue / Join the game called connect() alone, so a device showed its own (or the starter) party while the header said it had
+     joined, and what it changed could go out over the room's sheets.  Every way in now goes through entered(): Connect above all,
+     and SUITE_TABLEBOX.enter(config) for the others, which resolves once the room is in the page and rejects as connect() does. */
+  function entered(res){
+    S.syncJoin(res);
+    keepRoom(SYNC.config());              /* Z037 H: the last room joined (code and mode only), for Rejoin */
+    /* PROJECT G, TRACK S (S-R2): the room's last 200 join this device's record of the room — by id, once
+       the room's scope (and its session) is in force, so nothing lands in the personal record */
+    try{ if(window.SUITE_LOG && typeof window.SUITE_LOG.merge === "function") window.SUITE_LOG.merge(); }catch(e){}
+    SYNC.configure({ auto:true }); SYNC.emit("join", {});
+    /* PROJECT H, TRACK N (O-R2): the product file notes the room it joined, so a reload rejoins it (the table's file writes nothing) */
+    try{ if(S && typeof S.tableJoined === "function") S.tableJoined(SYNC.config()); }catch(e){}
+    /* SKEPTIC 2: the name question answered - the rail it opened goes back (SUITE_RAIL.answered) */
+    try{ if(window.SUITE_RAIL && typeof window.SUITE_RAIL.answered === "function") window.SUITE_RAIL.answered(); }catch(e){}
+  }
+  function enter(patch){
+    if(patch) SYNC.configure(patch);
+    els.connect.disabled = true;
+    var done = function(){ els.connect.disabled = false; renderStatus(); renderTicker(); };
+    return Promise.resolve(SYNC.connect()).then(function(res){ if(!(res && res.solo)) entered(res); done(); return res; }, function(e){ done(); throw e; });
+  }
   function connect(){
     var mode = els.mode.value;
     /* PROJECT H, TRACK T (T-R3): A SECRET KEY IS REFUSED BY NAME AND NOTHING IS STORED.  Checked here, before the device's
@@ -27808,17 +27831,7 @@ function setPool(which, v){
     SYNC.setPin(els.pin.value); els.pin.value = "";
     /* Z037 H: the promise is handed back, so the headers' Rejoin can open the rail on a join that failed */
     return SYNC.connect()
-      .then(function(res){
-              S.syncJoin(res);
-              keepRoom(SYNC.config());              /* Z037 H: the last room joined (code and mode only), for Rejoin */
-              /* PROJECT G, TRACK S (S-R2): the room's last 200 join this device's record of the room — by id, once
-                 the room's scope (and its session) is in force, so nothing lands in the personal record */
-              try{ if(window.SUITE_LOG && typeof window.SUITE_LOG.merge === "function") window.SUITE_LOG.merge(); }catch(e){}
-              SYNC.configure({ auto:true }); SYNC.emit("join", {});
-              /* PROJECT H, TRACK N (O-R2): the product file notes the room it joined, so a reload rejoins it (the table's file writes nothing) */
-              try{ if(S && typeof S.tableJoined === "function") S.tableJoined(SYNC.config()); }catch(e){}
-              /* SKEPTIC 2: the name question answered - the rail it opened goes back (SUITE_RAIL.answered) */
-              try{ if(window.SUITE_RAIL && typeof window.SUITE_RAIL.answered === "function") window.SUITE_RAIL.answered(); }catch(e){} },
+      .then(entered,
             function(){ /* the status line already says why */ })
       .then(function(){ els.connect.disabled = false; renderStatus(); renderTicker(); });
   }
@@ -28057,6 +28070,7 @@ function setPool(which, v){
     copySchema: copySchema, copyInvite: copyInvite, readInvite: readInvite, invite: inviteNow, schema: schemaText,
     /* Z037 H: the headers' room button and Rejoin (the same presses) */
     open: openBox, rejoin: rejoinLast, last: lastRoom, where: where,
+    enter: enter,                                   /* Z083: the one way into a room for the join card and the title */
     show: function(mode){
       if(SYNC.status().connected) return false;
       if(mode === "none" || mode === "broadcast" || mode === "supabase") els.mode.value = mode;
@@ -41107,7 +41121,9 @@ function renderTabs(){
   var host = $("cs-tabs"), c0 = me();
   var MN = typeof window !== "undefined" && window.SUITE_MINE ? window.SUITE_MINE : null, mineNow = null, mineHeld = [];
   try{ if(MN && typeof MN.held === "function"){ mineHeld = MN.held() || []; mineNow = MN.id(); } }catch(e){ mineNow = null; mineHeld = []; }
-  host.innerHTML = "";
+  /* Z083 (12-09): in a room the presence beat called this every couple of seconds and the tabs were thrown away and rebuilt each time
+     (a flicker, and a tap could land on a tab that was just removed).  Built first, and swapped in only when a tab's words change. */
+  var made = [], sig = "";
   chars().forEach(function(c){
     var b = document.createElement("button");
     b.className = "cs-tab"; b.setAttribute("role", "tab");
@@ -41130,8 +41146,11 @@ function renderTabs(){
                (play ? ' title="' + (play === "playing" ? "Your quick bar and the party's eat and heal start on this sheet" : "You hold this sheet too: tap to play it") + '"' : "") + ">" +
                esc(o.text) + (play ? " · " + play : "") + "</span>"; })(ownerInfo(c.id)) : "");
     b.onclick = function(){ var moved = MN && typeof MN.pick === "function" ? MN.pick(c.id) : false; select(c.id); if(moved) renderTabs(); };
-    host.appendChild(b);
+    made.push(b); sig += JSON.stringify([c.id, !!(c0 && c.id === c0.id), tabName, b.innerHTML]);
   });
+  if(made.length && host.csTabSig === sig && host.children && host.children.length === made.length) return;
+  host.csTabSig = sig; host.innerHTML = "";
+  made.forEach(function(b){ host.appendChild(b); });
   if(!chars().length) host.innerHTML = '<span class="cs-empty">No sheets yet — press New.</span>';
 }
 
@@ -89543,6 +89562,33 @@ if(W.CINDER.on()) tab(start); else cur = start;
   if(D.readyState === "loading") D.addEventListener("DOMContentLoaded", start); else start();
 })();
 </script>
+<script data-suite="cinder-0d-slot">/* Z083 (Howl, game day 12-09: "The rules/party overseer button keeps swapping spots.  The character tab has some flashing stuck areas"):
+   ONE ORDER FOR PIECES THAT SHARE A SPOT.  Each piece, built alone, put itself "directly after X" once a second; two pieces after the
+   same X took turns throwing each other out for ever (the header's Rules and AP box; the sheet's dials, skills and summary; the pack's
+   grid, belt, load and Repair all; the desk's cards), and each move made the Cinder sheet redraw its figure and perks, light, then dark.
+   after(el, x) / before(el, x): el stands beside x, in the order below among the pieces already there, and is moved only when it is
+   not where it belongs.  A piece not listed stands directly beside x.  Returns true when it moved el.  Add a new piece's id here. */
+(function(){
+  "use strict";
+  var AFTER = ["w15-c", "l06-c", "l16-c", "l17-c", "a08-c", "b14-c", "t02-btn-c", "w15-k", "l06-k", "l16-k", "l17-k", "a08-k", "b14-k",
+    "e16-summary", "e13-changed", "e10-dials", "e11-skills", "m09-ask", "m13-xp"];
+  var BEFORE = ["e14-carry", "f06-belt", "f01-grid", "h15-repair", "m01-desk", "m09-ask", "m13-xp"];
+  function rank(list, n){ return n && n.nodeType === 1 && n.id ? list.indexOf(n.id) : -1; }
+  function after(el, x){
+    var p = x.parentNode, ref = x, me = rank(AFTER, el), n = x.nextSibling;
+    while(n){ if(n !== el){ var r = rank(AFTER, n); if(r < 0 || r > me) break; ref = n; } n = n.nextSibling; }
+    if(el.parentNode === p && el.previousSibling === ref) return false;
+    p.insertBefore(el, ref.nextSibling); return true;
+  }
+  function before(el, x){
+    var p = x.parentNode, ref = x, me = rank(BEFORE, el), n = x.previousSibling;
+    while(n && me >= 0){ if(n !== el){ var r = rank(BEFORE, n); if(r < 0 || r < me) break; ref = n; } n = n.previousSibling; }
+    if(el.parentNode === p && el.nextSibling === ref) return false;
+    p.insertBefore(el, ref); return true;
+  }
+  window.HELENA_SLOT = { after:after, before:before };
+})();
+</script>
 <script data-suite="cinder-1-combat">/* Z032 (2026-10-23) — THE CINDER LEDGER'S COMBAT LOOP (zoe/CINDER_LEDGER_BRIEF.md §A, amendments A1/A4/A5/A6).
    Initiative Ribbon, Party Frames, Action Bar, Monster Turn Card, range washes, cover shields, the move-spend prompt and the
    loot bag.  Everything it DOES is the turn order's own action, pressed through window.HELENA_TURN.cinder (turn-tracker.html,
@@ -90875,9 +90921,12 @@ window.CINDER_COMBAT = { paint:function(){ paint(true); }, select:pick, selected
       '<path class="' + z("Right leg") + '" d="M80 164h38l-4 124h-26z"/><text x="101" y="214" text-anchor="middle">18-20</text>' +
       '<path class="' + z("Left leg") + '" d="M122 164h38l-8 124h-26z"/><text x="139" y="256" text-anchor="middle">15-17</text></svg>';
   }
+  /* Z083 (Howl, 12-09: "the character tab has some flashing stuck areas"): these cards were rewritten whole on every change of the body's
+     classes, about once a second, light until Night Shift darkened them again.  A card is written only when its words change. */
+  function putCard(box, html){ if(box.cxHtml === html && box.firstChild) return; box.cxHtml = html; box.innerHTML = html; }
   function paintDoll(c, m){
     var d = $("cx-doll"); if(!d) return;
-    if(!c){ d.innerHTML = '<p class="cs-hint">No character on this sheet yet.</p>'; return; }
+    if(!c){ putCard(d, '<p class="cs-hint">No character on this sheet yet.</p>'); return; }
     var a = c.armour || {}, mx = plateMax(a, c), hp = +a.hp || 0, robot = !!c.robot;
     var ws = wounds(c, m), hurt = {};
     ws.forEach(function(w){ if(w && w.loc) (hurt[w.loc] = hurt[w.loc] || []).push(w); });
@@ -90897,7 +90946,7 @@ window.CINDER_COMBAT = { paint:function(){ paint(true); }, select:pick, selected
           '<div class="cx-part">' + (L.part ? esc(L.part) + (L.damaged ? " &middot; damaged" : "") : "no part &mdash; counts as Torso") + "</div>" +
           (hurt[L.loc] && L.hurt ? hurt[L.loc] : []).map(function(w){ return '<div><span class="cx-stamp">' + (w.treated ? "treated" : "injured") + "</span>" + (w.note ? " " + esc(w.note) : "") + "</div>"; }).join("") + "</div>";
       });
-      d.innerHTML = html + "</div>";
+      putCard(d, html + "</div>");
       return;
     }
     LOCS.forEach(function(L){
@@ -90905,7 +90954,7 @@ window.CINDER_COMBAT = { paint:function(){ paint(true); }, select:pick, selected
       html += '<div class="cx-loc' + (h.length ? " hurt" : "") + '"><b>' + esc(robot ? L.bot + (L.bot === "Arms" ? (L.loc.charAt(0) === "L" ? " (L)" : " (R)") : L.bot === "Thrusters" ? (L.loc.charAt(0) === "L" ? " (L)" : " (R)") : "") : L.loc) + '</b><span class="cx-rng">' + L.lo + "&ndash;" + L.hi + "</span>" +
         h.map(function(w){ return '<div><span class="cx-stamp">' + (w.treated ? "treated" : "injured") + "</span>" + (w.note ? " " + esc(w.note) : "") + "</div>"; }).join("") + "</div>";
     });
-    d.innerHTML = html + "</div>";
+    putCard(d, html + "</div>");
   }
   function paintPortrait(c){
     var p = $("cx-portrait"); if(!p) return;
@@ -90915,21 +90964,21 @@ window.CINDER_COMBAT = { paint:function(){ paint(true); }, select:pick, selected
   function paintPerks(c){
     var box = $("cx-perks"); if(!box) return;
     var P = window.HELENA_PERKS, list = c && Array.isArray(c.perks) ? c.perks.filter(function(p){ return p && String(p.name || "").trim(); }) : [];
-    if(!list.length){ box.innerHTML = '<h3 class="cx-h">Perk cards</h3><p class="cs-hint">No perks taken yet.</p>'; return; }
-    box.innerHTML = '<h3 class="cx-h">Perk cards</h3><div class="cx-perks">' + list.map(function(p){
+    if(!list.length){ putCard(box, '<h3 class="cx-h">Perk cards</h3><p class="cs-hint">No perks taken yet.</p>'); return; }
+    putCard(box, '<h3 class="cx-h">Perk cards</h3><div class="cx-perks">' + list.map(function(p){
       var f = null; try{ f = P && typeof P.find === "function" ? P.find(p.name) : null; }catch(e){ f = null; }
       var text = (f && f.text) || p.text || "", folio = f && f.folio ? f.folio : "";
       return '<div class="cx-perk"><b>' + esc(p.name) + (+p.rank > 1 ? " &middot; rank " + (+p.rank) : "") + "</b>" +
         (folio ? '<div class="cx-folio">Part X &middot; p.' + esc(folio) + "</div>" : "") + "<div>" + esc(text) + "</div></div>";
-    }).join("") + "</div>";
+    }).join("") + "</div>");
   }
   function paintRep(){
     var box = $("cx-rep"); if(!box) return;
     var sel = $("cs-skill-rep"), rows = [];
     if(sel) Array.prototype.forEach.call(sel.options, function(o){ if(o.value) rows.push(o.textContent); });
-    box.innerHTML = '<h3 class="cx-h">Reputation</h3>' + (rows.length
+    putCard(box, '<h3 class="cx-h">Reputation</h3>' + (rows.length
       ? '<div class="cx-rep">' + rows.map(function(t){ return "<div>" + esc(t) + "</div>"; }).join("") + "</div>"
-      : '<p class="cs-hint">No factions yet &mdash; the Overseer adds them in Quests.</p>');
+      : '<p class="cs-hint">No factions yet &mdash; the Overseer adds them in Quests.</p>'));
   }
   function paint(){
     paintQ = false;
@@ -92472,7 +92521,7 @@ last = get(); follow();
         if(g){ el.type = "button"; el.addEventListener("click", function(e){ e.stopPropagation(); safe(function(){ set(!locked()); }); }); }
         sigs[v] = "";
       }
-      if(el.previousSibling !== anchor) anchor.parentNode.insertBefore(el, anchor.nextSibling);
+      W.HELENA_SLOT.after(el, anchor);
       var sig = [g, on].join(); if(sigs[v] === sig) return; sigs[v] = sig;
       var words = g ? (on ? "Unlock table (now locked: nobody new can join)" : "Lock table (nobody new can join until it's unlocked)") : "The Overseer has locked the table: nobody new can join";
       el.classList.toggle("on", on);
@@ -93295,8 +93344,8 @@ last = get(); follow();
       if(!v || !anchor){ if(el) el.remove(); return; }
       if(!el){ el = D.createElement("div"); el.id = "b14-" + k; el.className = "b14";
         el.addEventListener("click", function(e){ var b = e.target && e.target.closest ? e.target.closest(".b14-btn") : null; if(!b) return; open[k] = !open[k]; el.removeAttribute("data-sig"); paint(); });
-        anchor.parentNode.insertBefore(el, anchor.nextSibling); }
-      else if(el.previousSibling !== anchor) anchor.parentNode.insertBefore(el, anchor.nextSibling);
+        }
+      W.HELENA_SLOT.after(el, anchor);
       var sig = JSON.stringify([v, flash.pc, flash.dm, open[k]]); if(el.getAttribute("data-sig") === sig) return; el.setAttribute("data-sig", sig);
       el.innerHTML = '<button type="button" class="b14-btn" aria-expanded="' + open[k] + '" aria-label="Action Points: the party ' + v.pc + " of " + CAP + ", the Overseer " + v.dm + '. Tap for what AP buys">' +
         '<span class="b14-row"><small>PARTY</small>' + pips(v.pc, CAP, "pc", flash.pc) + "</span>" +
@@ -95815,7 +95864,7 @@ last = get(); follow();
         var sk = b.getAttribute("data-e10s"); if(sk === "x"){ picking = ""; sig = ""; paint(); return; }
         roll(cc.id, CODE[picking], sk); picking = ""; sig = ""; paint(); }); }); sig = ""; }
     var dep = D.getElementById("e9-depth"), bar = f.querySelector(":scope > .suite-fold-bar"), after = dep && dep.parentNode === f ? dep : bar;
-    if(el.parentNode !== f || el.previousSibling !== after) f.insertBefore(el, after ? after.nextSibling : f.firstChild);
+    if(after) W.HELENA_SLOT.after(el, after); else if(el.parentNode !== f) f.insertBefore(el, f.firstChild);
     var sp = c.special, sk = c.skills || {}, g = JSON.stringify([c.id, sp, picking, picking ? sk : null]); if(g === sig) return; sig = g;
     var h = '<div class="e10-row" role="group" aria-label="S.P.E.C.I.A.L.">' + ORDER.map(function(k){ var v = Math.round(+sp[k] || 0);
       return '<button type="button" class="e10-d' + (picking === k ? " on" : "") + '" data-e10="' + k + '" aria-label="' + NAME[k] + " " + v + ': roll it with a skill" title="' + NAME[k] + '"><svg viewBox="0 0 40 40" aria-hidden="true">' + arc(v) +
@@ -95866,7 +95915,7 @@ last = get(); follow();
     if(!el){ el = D.createElement("details"); el.id = "e11-skills"; el.className = "e11-skills"; el.open = true;
       el.addEventListener("click", function(e){ safe(function(){ var b = e.target && e.target.closest ? e.target.closest("[data-e11]") : null; if(!b) return; var cc = me(); if(cc) roll(cc.id, b.getAttribute("data-e11")); }); }); sig = ""; }
     var prev = D.getElementById("e10-dials") || D.getElementById("e9-depth") || f.querySelector(":scope > .suite-fold-bar");
-    if(prev && prev.parentNode === f){ if(el.previousSibling !== prev) f.insertBefore(el, prev.nextSibling); } else if(el.parentNode !== f) f.insertBefore(el, f.firstChild);
+    if(prev && prev.parentNode === f)W.HELENA_SLOT.after(el, prev); else if(el.parentNode !== f) f.insertBefore(el, f.firstChild);
     var t = table(), g = JSON.stringify([c.id, c.special, c.skills]); if(g === sig) return; sig = g;
     t.sort(function(a, b){ return a.n.localeCompare(b.n); });
     el.innerHTML = "<summary>Roll a skill <small>the TN is attribute + rank</small></summary><div class=\"e11-grid\">" + t.map(function(s){ var r = c.skills && c.skills[s.n] || {};
@@ -95924,7 +95973,7 @@ last = get(); follow();
     if(!f || !list.length || plain()){ if(el) el.parentNode.removeChild(el); sig = ""; return; }
     if(!el){ el = D.createElement("div"); el.id = "e13-changed"; el.className = "e13-changed"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite"); sig = ""; }
     var prevEl = D.getElementById("e9-depth") || f.querySelector(":scope > .suite-fold-bar");
-    if(el.parentNode !== f || el.previousSibling !== prevEl) f.insertBefore(el, prevEl && prevEl.parentNode === f ? prevEl.nextSibling : f.firstChild);
+    if(prevEl && prevEl.parentNode === f) W.HELENA_SLOT.after(el, prevEl); else if(el.parentNode !== f) f.insertBefore(el, f.firstChild);
     var g = JSON.stringify(list.map(function(x){ return [x.k, x.from, x.to, x.at]; })); if(g === sig) return; sig = g;
     el.innerHTML = '<b class="e13-h">What changed</b>' + list.map(function(x){ var up = x.to > x.from;
       return '<div class="e13-l' + (x.fresh ? " e13-flash" : "") + '"><span class="e13-what">' + esc(label(x.k)) + " " + x.from + ' → <b class="' + (up ? "up" : "down") + '">' + x.to + "</b></span><small>" + esc(x.why) + "</small></div>"; }).join("");
@@ -95967,7 +96016,7 @@ last = get(); follow();
     var o = c ? of(c) : null;
     if(!grid || !o){ if(el) el.parentNode.removeChild(el); sig = ""; return; }
     if(!el){ el = D.createElement("div"); el.id = "e14-carry"; el.className = "e14-carry"; el.setAttribute("role", "status"); sig = ""; }
-    if(el.nextSibling !== grid) grid.parentNode.insertBefore(el, grid);
+    W.HELENA_SLOT.before(el, grid);
     var g = JSON.stringify([c.id, o]); if(g === sig) return; sig = g;
     el.className = "e14-carry " + o.state;
     el.innerHTML = packSvg(o.used / o.cap, o.state) + '<div class="e14-t"><b>' + o.used + " of " + o.cap + " slots</b>" +
@@ -96076,7 +96125,7 @@ last = get(); follow();
     if(!f || !c){ if(el) el.parentNode.removeChild(el); sig = ""; return; }
     if(!el){ el = D.createElement("p"); el.id = "e16-summary"; el.className = "e16-summary"; el.setAttribute("role", "status"); sig = ""; }
     var prev = D.getElementById("e9-depth") || f.querySelector(":scope > .suite-fold-bar");
-    if(el.parentNode !== f || el.previousSibling !== prev) f.insertBefore(el, prev && prev.parentNode === f ? prev.nextSibling : f.firstChild);
+    if(prev && prev.parentNode === f) W.HELENA_SLOT.after(el, prev); else if(el.parentNode !== f) f.insertBefore(el, f.firstChild);
     var l = of(c), g = JSON.stringify([c.id, l]); if(g === sig) return; sig = g;
     el.className = "e16-summary" + (l.some(function(x){ return x.bad > 1; }) ? " bad" : l.length ? " some" : "");
     el.innerHTML = "<b>" + esc(c.name || "") + ":</b> " + (l.length ? esc(l.map(function(x, i){ var s = x.w; return i === 0 ? s.charAt(0).toUpperCase() + s.slice(1) : s; }).join(", ")) : "Fine") + ".";
@@ -96465,7 +96514,7 @@ last = get(); follow();
     var h3 = table.previousElementSibling && table.previousElementSibling.tagName === "H3" ? table.previousElementSibling : table;
     if(!box){ box = D.createElement("details"); box.id = "f01-grid"; box.className = "f01-grid"; box.open = true;
       box.addEventListener("click", function(e){ var t = e.target && e.target.closest ? e.target.closest("[data-f01]") : null; if(!t) return; jump(t.getAttribute("data-f01")); }); }
-    if(box.nextSibling !== h3) h3.parentNode.insertBefore(box, h3);
+    W.HELENA_SLOT.before(box, h3);
     if(!box.querySelector(".f01-body")){ box.innerHTML = '<summary>The pack at a glance <small class="f01-count"></small></summary>' + barHtml() + '<div class="f01-body"></div>'; bar(box); sig = ""; }
     var g = groups(c), s = JSON.stringify([c.id, g, view, c.packmarks || null]); if(s === sig) return; sig = s;   /* F-12: a star or a lock repaints */
     var n = 0; KINDS.forEach(function(k){ n += g[k[0]].length; });
@@ -96818,7 +96867,7 @@ last = get(); follow();
     var ks = c ? kinds(c) : [];
     if(!anchor || !ks.length){ if(el) el.remove(); sig = ""; return; }
     if(!el){ el = D.createElement("div"); el.id = "f06-belt"; el.className = "f06-belt"; el.setAttribute("role", "group"); el.setAttribute("aria-label", "Ammunition"); }
-    if(el.nextSibling !== anchor) anchor.parentNode.insertBefore(el, anchor);
+    W.HELENA_SLOT.before(el, anchor);
     var s = JSON.stringify(ks); if(s === sig) return; sig = s;
     el.innerHTML = '<div class="f06-h">Ammunition</div><div class="f06-row">' + ks.map(function(k){
       return '<div class="f06-k' + (k.own ? " own" : "") + '" title="' + esc(k.name) + '">' + CART + '<div class="f06-t"><b>' + esc(k.name) + "</b>" +
@@ -98742,7 +98791,7 @@ last = get(); follow();
      what the file holds.  A device that joins later hears the station from the next change.
    THE AMBIENCE, made in code: wind on the road, a crowd murmur in town, a crackling fire while the Camp card is on screen (the state keeps no camp place), a hum when the
    place's name says Vault.  A rad storm (the scene's weather, radstorm) tints the screen green and adds static.  It follows the
-   party's place (HELENA_TRAVEL.place) and fades across a change.  Its own switch (Settings > Feel > Ambience, on) and the master
+   party's place (HELENA_TRAVEL.place) and fades across a change.  Its own switch (Settings > Feel > Ambience, OFF since Z083) and the master
    Sound switch silence it; it plays on the Music volume.
    THE RECAP: when this device connects to a room (and at Continue), a card, "Last time…", with up to six lines of the last
    session's log (SUITE_LOG; hits, injuries, kills, loot and travel; no rolls or AP), once per session number per page.
@@ -98755,13 +98804,13 @@ last = get(); follow();
   function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function ls(k, v){ try{ if(arguments.length > 1){ if(v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); return v; } return localStorage.getItem(k); }catch(e){ return null; } }
   function ss(k, v){ try{ if(arguments.length > 1){ sessionStorage.setItem(k, v); return v; } return sessionStorage.getItem(k); }catch(e){ return null; } }
-  function mine(){ var p = {}; try{ p = JSON.parse(ls("helena-feel") || "{}") || {}; }catch(e){} return { amb:p.amb !== false }; }
+  function mine(){ var p = {}; try{ p = JSON.parse(ls("helena-feel") || "{}") || {}; }catch(e){} return { amb:p.amb2 === true }; }   /* Z083 (Howl, 12-09): OFF until someone turns it on here; a new key, so no device keeps the old default */
   var JOIN = /[#&]join=/.test(String(W.location.hash || ""));   /* read before the join file wipes the address bar */
 
   /* ================================================================ THE TITLE SCREEN */
   var box = null, armed = false;
   function canSkip(){ if(JOIN) return true; if(F() && F().plain) return true; if(ss("helena-title-seen") === "1") return true; try{ if(W.navigator.webdriver && ls("helena-title-force") !== "1") return true; }catch(e){} return false; }
-  function lastRoom(){ return safe(function(){ var c = W.SUITE_SYNC && W.SUITE_SYNC.config ? W.SUITE_SYNC.config() : null; return c && c.room && c.mode && c.mode !== "off" ? c : null; }); }
+  function lastRoom(){ return safe(function(){ var c = W.SUITE_SYNC && W.SUITE_SYNC.config ? W.SUITE_SYNC.config() : null; return c && c.room && (c.mode === "supabase" || c.mode === "broadcast") ? c : null; }); }
   function show(force){
     if(box || (!force && canSkip()) || !D.body) return;
     ss("helena-title-seen", "1");
@@ -98817,7 +98866,7 @@ last = get(); follow();
     if(k === "cred"){ credits(); return; }
     if(k === "trl"){ safe(function(){ W.HELENA_TRAILER.play(function(){ if(box) { var g = box.querySelector(".t9-go"); if(g) g.focus(); } }); }); return; }
     close();
-    if(k === "cont") safe(function(){ var r = W.SUITE_SYNC.connect(); if(r && r.then) r.then(function(){ setTimeout(function(){ recap(true); }, 1200); }); });
+    if(k === "cont") safe(function(){ var r = W.SUITE_TABLEBOX.enter(); if(r && r.then) r.then(function(){ setTimeout(function(){ recap(true); }, 1200); }); });
     if(k === "ours") safe(function(){ W.HELENA_JOINCARD.open(ours(), true); });
     if(k === "join") safe(function(){ var r = D.getElementById("cinder-room") || D.getElementById("suite-room"); if(r) r.click(); });
     if(k === "set") safe(function(){ W.HELENA_MENU.open("display"); });
@@ -98975,7 +99024,7 @@ last = get(); follow();
     var look = D.getElementById("feel-look"), board = D.getElementById("feel-board");
     if(board && board.parentNode === pg) pg.insertBefore(rbox, board); else if(look && look.nextSibling) pg.insertBefore(rbox, look.nextSibling); else pg.appendChild(rbox);
     rbox.addEventListener("click", function(e){ var b = e.target && e.target.closest ? e.target.closest("[data-st]") : null; if(b){ setStation(b.getAttribute("data-st")); return; }
-      var s = e.target && e.target.closest ? e.target.closest("#feel-amb-sw") : null; if(s){ var f = F(); if(f) f.set("amb", !mine().amb); ambKey = ""; ambience(); paintRadio(); } });
+      var s = e.target && e.target.closest ? e.target.closest("#feel-amb-sw") : null; if(s){ var f = F(); if(f) f.set("amb2", !mine().amb); ambKey = ""; ambience(); paintRadio(); } });
     paintRadio();
   }
   function paintRadio(){
@@ -101464,8 +101513,8 @@ function openCard(line, now){
         go.disabled = true; said.textContent = "Joining room " + inv.room + "…";
         try{
           if(st && st.connected && typeof S.disconnect === "function") S.disconnect();
-          S.configure({ mode:"supabase", url:inv.url, key:inv.key, room:inv.room, nick:n, auto:true });
-          Promise.resolve(S.connect()).then(function(){
+          /* Z083: through the Table box's own way in, which also brings the room's table and sheets into this page */
+          W.SUITE_TABLEBOX.enter({ mode:"supabase", url:inv.url, key:inv.key, room:inv.room, nick:n }).then(function(){
             var s2 = S.status();
             if(s2 && s2.connected){
               said.textContent = "Joined room " + s2.room + ". Tap your character.";
@@ -103185,14 +103234,13 @@ W.HELENA_JOIN = { linkFor:linkFor, list:listVeil, remembered:function(){ return 
     ["c", "k"].forEach(function(v){
       var row = D.getElementById("w15-" + v), btn = D.getElementById("l06-" + v);
       if(!row || plain() || !st().connected){ if(btn) btn.remove(); return; }
-      if(btn && btn.previousSibling === row) return;
       if(!btn){ btn = D.createElement("div"); btn.id = "l06-" + v; btn.className = "l06";
         btn.innerHTML = '<button type="button" class="l06-open" aria-expanded="false" title="React" aria-label="React">' + svg("laugh") + "</button>" +
           '<div class="l06-menu" hidden>' + KINDS.map(function(k){ return '<button type="button" data-l06="' + k + '" title="' + NAME[k] + '" aria-label="' + NAME[k] + '">' + svg(k) + "</button>"; }).join("") + "</div>";
         btn.addEventListener("click", function(e){ safe(function(){ var b = e.target.closest && e.target.closest("button"); if(!b) return; var m = btn.querySelector(".l06-menu"), o = btn.querySelector(".l06-open");
           if(b === o){ m.hidden = !m.hidden; o.setAttribute("aria-expanded", String(!m.hidden)); return; }
           var k = b.getAttribute("data-l06"); if(k){ send(k); m.hidden = true; o.setAttribute("aria-expanded", "false"); } }); }); }
-      row.parentNode.insertBefore(btn, row.nextSibling);
+      W.HELENA_SLOT.after(btn, row);
     });
   }
   setInterval(function(){ safe(paint); }, 1500);
@@ -103893,7 +103941,7 @@ W.HELENA_JOIN = { linkFor:linkFor, list:listVeil, remembered:function(){ return 
         el.querySelector(".l16-form").addEventListener("submit", function(e){ e.preventDefault(); safe(function(){ var f = el.querySelector(".l16-form"), i = f.querySelector("input"), r = send(f.querySelector("select").value, i.value);
           f.querySelector(".l16-said").textContent = r.ok ? "Sent." : r.note; if(r.ok) i.value = ""; }); }); }
       var anchor = D.getElementById("l06-" + v) || row;
-      if(el.previousSibling !== anchor) anchor.parentNode.insertBefore(el, anchor.nextSibling);
+      W.HELENA_SLOT.after(el, anchor);
     });
   }
   function fill(el){ var sel = el.querySelector("select"), was = sel.value, ps = peers();
@@ -103951,7 +103999,7 @@ W.HELENA_JOIN = { linkFor:linkFor, list:listVeil, remembered:function(){ return 
         el.querySelector(".l16-form").addEventListener("submit", function(e){ e.preventDefault(); safe(function(){ var f = el.querySelector(".l16-form"), i = f.querySelector("input"), r = send(i.value);
           f.querySelector(".l16-said").textContent = r.ok ? "Passed." : r.note; if(r.ok) i.value = ""; }); }); }
       var anchor = D.getElementById("l06-" + v) || row;
-      if(el.previousSibling !== anchor) anchor.parentNode.insertBefore(el, anchor.nextSibling);
+      W.HELENA_SLOT.after(el, anchor);
     });
   }
   setInterval(function(){ safe(paint); }, 1500);
@@ -104407,7 +104455,7 @@ W.HELENA_JOIN = { linkFor:linkFor, list:listVeil, remembered:function(){ return 
     if(!el){ el = D.createElement("section"); el.id = "m01-desk"; el.className = "card m01";
       el.addEventListener("click", function(e){ var b = e.target && e.target.closest ? e.target.closest("[data-m01]") : null; if(b && !b.disabled) safe(function(){ press(b.getAttribute("data-m01")); }); }); }
     var g = D.getElementById("m02-glance");
-    if(g && g.parentNode === host){ if(el.nextSibling !== g || el.parentNode !== host) host.insertBefore(el, g); } else if(el.parentNode !== host) host.insertBefore(el, host.firstChild);
+    if(g && g.parentNode === host)W.HELENA_SLOT.before(el, g); else if(el.parentNode !== host) host.insertBefore(el, host.firstChild);
     if(h !== sig){ var fk = el.contains(D.activeElement) && D.activeElement.getAttribute ? D.activeElement.getAttribute("data-m01") : null;
       sig = h; el.innerHTML = h;
       if(fk){ var f = el.querySelector('[data-m01="' + fk + '"]'); if(f) safe(function(){ f.focus({ preventScroll:true }); }); } }   /* focus kept on the button pressed */
@@ -104578,7 +104626,7 @@ W.HELENA_JOIN = { linkFor:linkFor, list:listVeil, remembered:function(){ return 
         var r = ask(ids, form.skill, form.attr, form.d);
         var n = D.getElementById("m09-note"); if(n) n.textContent = r.ok ? "Sent." : r.note; }); }
     var after = D.getElementById("m01-desk");
-    if(after && after.parentNode === host){ if(after.nextSibling !== el) host.insertBefore(el, after.nextSibling); } else if(el.parentNode !== host) host.insertBefore(el, host.firstChild);
+    if(after && after.parentNode === host)W.HELENA_SLOT.after(el, after); else if(el.parentNode !== host) host.insertBefore(el, host.firstChild);
     var cs = chars(), rows = asks.map(function(a){ return '<li><b>' + esc(a.attr + " + " + a.skill) + "</b>, difficulty " + a.d + ": " + a.chars.map(function(id){ var c = charOf(id), r = a.answers[id];
       return esc(c ? c.name : id) + " " + (r ? (r.passed ? "passed" : "failed") + " (" + r.s + (r.s === 1 ? " success)" : " successes)") : "waiting"); }).join(" · ") + total(a) + "</li>"; }).join("");
     var s = JSON.stringify([cs.map(function(c){ return [c.id, c.name]; }), asks]);
@@ -104648,7 +104696,7 @@ W.HELENA_JOIN = { linkFor:linkFor, list:listVeil, remembered:function(){ return 
         var r = id === "m13-undo" ? undo() : give(id === "m13-all" ? chars().map(function(c){ return String(c.id); }) : Object.keys(pick).filter(function(k){ return pick[k]; }), D.getElementById("m13-n").value, D.getElementById("m13-why").value);
         said = r.note || ""; sig = ""; safe(paint); }); }
     var after = D.getElementById("m09-ask") || D.getElementById("m01-desk");
-    if(after && after.parentNode === host){ if(after.nextSibling !== el) host.insertBefore(el, after.nextSibling); } else if(el.parentNode !== host) host.insertBefore(el, host.firstChild);
+    if(after && after.parentNode === host)W.HELENA_SLOT.after(el, after); else if(el.parentNode !== host) host.insertBefore(el, host.firstChild);
     var cs = chars(), s = JSON.stringify([cs.map(function(c){ return [c.id, c.name, c.xp]; }), !!last, said]);
     if(s === sig || el.contains(D.activeElement)) return; sig = s;
     var n = D.getElementById("m13-n"), w = D.getElementById("m13-why"), nv = n ? n.value : "", wv = w ? w.value : "";
@@ -110377,7 +110425,7 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
       if(!anchor){ if(b) b.remove(); return; }
       if(!b){ b = D.createElement("button"); b.type = "button"; b.id = id; b.className = "feel-mute t02-btn"; b.textContent = "Rules"; b.setAttribute("aria-label", "The rules drawer");
         b.addEventListener("click", function(){ if(isOpen()) close(); else open(); }); }
-      if(b.previousSibling !== anchor) anchor.parentNode.insertBefore(b, anchor.nextSibling);
+      W.HELENA_SLOT.after(b, anchor);
       b.setAttribute("aria-expanded", String(isOpen()));
     });
   }
@@ -111274,6 +111322,7 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
   /* Z079 C7 (12-09): the first ship after 11-29 carries the whole backlog, the things a player sees first at the top.  A new id,
      so every device shows it once per session as before. */
   var RELEASE = { id:"ship-2026-12-09", name:"New since the last game", lines:[
+    "Fixed: joining always shows the table's real characters, the background noise is off, and the header and Character tab hold still.",
     "Join the game works on any device now, with no link: press it, then tap your character.",
     "The menu now opens by itself: Join the game is the glowing green button at the top. Watch the trailer from the same menu, or from Settings › Display.",
     "The table moves and sounds alive: health bars, rising numbers, hit effects, a title screen and sounds, all made in code. Settings › Feel turns any of it down or off.",
