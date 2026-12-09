@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helena Suite — Fallout 2d20 table tools</title>
-<script data-suite="build">window.SUITE_BUILD={id:"1494567c",at:"2026-12-09 19:20 UTC"};</script>
+<script data-suite="build">window.SUITE_BUILD={id:"9aa2e9b5",at:"2026-12-09 20:03 UTC"};</script>
 <!-- Built by build-suite.js. Do not hand-edit: change the file under src/ (or the
      zone map generator in its own folder) and re-run `node build-suite.js`. -->
 <style>
@@ -6387,13 +6387,6 @@ html.feel-off .hp1, html.feel-off #hp1-sheet{ display:none !important; }
 #hp1-sheet .hp1 > .hp1-plate{ top:-6px; height:4px; }
 #hp1-sheet .hp1-n{ position:absolute; right:6px; top:-1px; font:700 11px/12px system-ui, sans-serif; color:#fff; text-shadow:0 0 2px #000, 0 1px 0 #000; }
 </style>
-<style data-suite="cinder-zf10-alljunk">/* F-10 · Junk into parts (src/cinder-zf10-alljunk.js): the all-the-junk button in the Craft pane's Salvage card */
-.f10-all{ margin-top:8px; }
-.f10-all button{ min-height:44px; padding:0 12px; }
-.f10-say{ margin:4px 0; }
-.f10-row{ display:flex; gap:8px; flex-wrap:wrap; }
-.f10-none{ color:var(--dim, #bfae8a); font-size:var(--fs-sm); }
-</style>
 <style data-suite="cinder-zf11-junk">/* F-11 (Bible W2, shelf): Sell the junk (cinder-zf11-junk.js). */
 .f11-junk{ display:flex; flex-direction:column; align-items:flex-start; gap:2px; width:100%; min-height:44px; margin:4px 0 8px; padding:6px 10px; border:1px dashed #c8a040; border-radius:4px; background:rgba(200,160,64,.1); color:inherit; font:inherit; cursor:pointer; text-align:left; }
 .f11-junk b{ font-size:var(--fs-base); } .f11-junk span{ font-size:var(--fs-sm); opacity:.85; }
@@ -7162,20 +7155,6 @@ html.feel-plain .h22-ask{ animation:none; } @media (prefers-reduced-motion: redu
 .i11-warn{ margin:6px 0; padding:6px 8px; border-left:3px solid #e0a030; background:rgba(224,160,48,.12); color:inherit; }
 .i11-warn b{ color:#e0a030; font-size:var(--fs-sm); }
 .i11-warn p{ margin:2px 0 0; font-size:var(--fs-sm); }
-</style>
-<style data-suite="cinder-zi14-survival">/* I-14 · Survival summary (src/cinder-zi14-survival.js): the strip above the open sheet */
-.i14-strip{ margin:6px 0 8px; padding:6px 8px; border:1px solid rgba(156,122,60,.55); border-radius:10px; background:rgba(34,28,23,.92); color:#f2e6c8; }
-.i14-party{ display:flex; flex-wrap:wrap; gap:12px; font-size:var(--fs-sm); color:#bfae8a; margin-bottom:4px; }
-.i14-party b{ color:#f2e6c8; }
-.i14-cells{ display:flex; flex-wrap:wrap; gap:6px; }
-.i14-cell{ display:flex; flex-direction:column; align-items:flex-start; gap:2px; min-width:110px; min-height:44px; padding:4px 8px; border:1px solid #6a5a3a; border-radius:8px; background:#2b241d; color:inherit; font:inherit; font-size:var(--fs-xs); cursor:pointer; text-align:left; }
-.i14-cell b{ font-size:var(--fs-sm); }
-.i14-rest.tired{ color:#e0a030; }
-.i14-rad{ display:block; width:90px; height:6px; border-radius:3px; background:#3e3326; overflow:hidden; }
-.i14-rad i{ display:block; height:100%; background:#5fbf4a; }
-.i14-rad[data-state="amber"] i{ background:#e0a030; }
-.i14-rad[data-state="red"] i{ background:#e05c4b; }
-@media (max-width:600px){ .i14-cell{ min-width:calc(50% - 6px); } }
 </style>
 <style data-suite="cinder-zi16-worn">/* I-16 (Bible W2, shelf): a worn character's look (cinder-zi16-worn.js).  Drooping: a sag and a little grey.  Hollow: sunken, pale,
    a dark ring inside the frame.  A slow sway only where motion is allowed. */
@@ -8969,6 +8948,45 @@ html body #tool-char .cs-rollopts > label.cs-lab{ min-width:0; max-width:100%; }
 #trl9.still .trl-shot.on img, #trl9.still .trl-ttl.in, #trl9.still .trl-screen.shake, #trl9.still .trl-flash.go{ animation:none; }
 @media (prefers-reduced-motion: reduce){ #trl9 .trl-shot.on img, #trl9 .trl-ttl.in, #trl9 .trl-screen.shake, #trl9 .trl-flash.go{ animation:none; } }
 </style>
+<style data-suite="cinder-zz85-junk">/* Z085: the junk row on the party ledger (src/cinder-zz85-junk.js) */
+.z85-junk{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:4px 0; font-size:var(--fs-md); }
+.z85-junk input{ width:64px; }
+.z85-junk button{ min-height:32px; min-width:32px; }
+.z85-junk .msg{ margin:0; flex-basis:100%; }
+.z85-junk .msg:empty{ display:none; }
+</style>
+<style data-suite="cinder-zz85-portrait">/* Z085: character pictures (src/cinder-zz85-portrait.js) */
+.z85-pic{ position:relative; display:inline-block; width:72px; height:72px; margin:0 0 6px; }
+.z85-pic-b{ width:100%; height:100%; padding:0; border:2px solid currentColor; border-radius:6px; background-color:rgba(128,128,128,.12); background-position:center !important; background-size:cover !important; background-repeat:no-repeat !important; color:inherit; font-size:var(--fs-xs); opacity:.85; cursor:pointer; }
+.z85-pic-b:hover{ opacity:1; }
+.z85-pic-x{ position:absolute; top:-8px; right:-8px; width:26px; height:26px; min-height:0; padding:0; border:1px solid currentColor; border-radius:50%; background:#1b1812; color:#f0e6d0; font-size:var(--fs-lg); line-height:1; cursor:pointer; }
+.z85-pic-x[hidden]{ display:none; }
+/* Cinder draws its own square (#cx-portrait): the Classic one stays out of it */
+body.view-cinder .z85-pic{ display:none; }
+.cx-portrait{ position:relative; cursor:pointer; background-position:center !important; background-size:cover !important; background-repeat:no-repeat !important; }
+.cx-portrait .z85-pic-x{ top:4px; right:4px; font-family:inherit; }
+/* a character's picture on its fight disc */
+.cl-disc.cl-disc-pic{ padding:0; overflow:hidden; }
+.cl-disc.cl-disc-pic img{ width:100%; height:100%; object-fit:cover; border-radius:50%; display:block; image-rendering:auto; }
+@media print{ .z85-pic-x{ display:none !important; } .z85-pic:not(:has(.z85-pic-b[style*="url"])){ display:none; } }
+</style>
+<style data-suite="cinder-zz85-quiet">/* Z085 (Howl, game day 12-09: "Its clutter. The rules exist for a reason to be read."): NO EXPLAINERS ON THE PANES.
+   Every "why" fold and every long hint is off the screen and off the printed sheet, in both views.  The markup stays where it was
+   (the rules' own words are still in the file); players' own notes, item notes and live numbers are untouched.
+   - the folds: the sheet's (details.cs-why), Craft's and the Trader's (details.why), the map's, the turn order's, the dice pane's,
+     the road's and the quests'
+   - the sheet's long hints: .cs-xpl (marked in src/character-sheet.html) and the ones a script writes, by id
+   - the perk hint shows only while it carries a refusal ("Not added: ...")
+   - Craft's own Salvage card: salvage is on the party ledger, beside the junk (src/cinder-zz85-junk.js) */
+details.cs-why, details.why, details.zm-why, details.tt-why, details.gp-why, #tv-why, #qs-why,
+.cs-xpl, #cs-imp-note, #cs-inj-hint, #cs-frame-hint, #cs-x-tainted, #cs-cp-files-line, #cs-cp-perk-hint,
+#cs-perk-hint:not(:has(.cs-perk-say)),
+.cf-salv{ display:none !important; }
+/* the character tabs: rads and exhaustion, only while above 0 */
+.cs-tab small.cs-tab-x{ color:var(--amber, #e0a030); }
+/* the turn order's note holds only a "why" during a round; it keeps a width, because the "what can I do" strip (B-15) stands on it */
+#tt-note{ min-width:1px; }
+</style>
 <style data-suite="spark-0-switches">/* Z075 §4: Settings › Sparks (src/spark-0-switches.js) */
 #zs-menu .spark-meta{ display:block; font-size:var(--fs-sm, 12px); opacity:.75; letter-spacing:.04em; }
 #zs-menu .spark-status{ display:block; font-style:italic; }
@@ -9648,7 +9666,7 @@ html.s055-nopull, html.s055-nopull body{ overscroll-behavior-y:contain; }
 <header class="suite-bar" role="tablist" aria-label="Modes">
   <div class="suite-brand"><b>Helena Suite</b><span>Alt+1&hellip;9, Alt+0 to switch</span></div>
   <!-- Z037 H: the room (a button to the rail's Table box), Rejoin while Solo, and this page's build -->
-  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-09 19:20 UTC">1494567c</small></div>
+  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-09 20:03 UTC">9aa2e9b5</small></div>
     <button class="suite-mode" role="tab" id="mode-suite-fight" data-mode="fight" aria-controls="suite-stage" aria-selected="true">Fight<small>Turn order</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-map" data-mode="map" aria-controls="suite-stage" aria-selected="false">Maps<small>The zone map</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-enc" data-mode="enc" aria-controls="suite-stage" aria-selected="false">Encounter<small>Encounter builder, stat blocks</small></button>
@@ -10815,7 +10833,7 @@ end $$;
           <!-- the Initiative arithmetic, printed the way the turn tracker prints it, so a
                player can see where an encumbered number went (CRB p.48). -->
           <div class="cs-enc" id="cs-init-line"></div>
-          <div class="cs-hint">Damage bonus &mdash; for whatever attribute the attack used (this table's rule). Melee uses STR's; the chips show every attribute's:</div>
+          <div class="cs-hint cs-xpl">Damage bonus &mdash; for whatever attribute the attack used (this table's rule). Melee uses STR's; the chips show every attribute's:</div>
           <div class="cs-lane" id="cs-lane"></div>
         </details>
 
@@ -10950,7 +10968,7 @@ end $$;
 
         <details class="cs-card cs-fold" id="cs-f-cond" data-card="cond">
           <summary><span class="cs-rib" style="--c:var(--red)">Conditions</span><span class="cs-fold-n" id="cs-fn-cond"></span></summary>
-          <h3>Injuries <span class="cs-hint" style="display:inline;margin-left:4px;text-transform:none;letter-spacing:0">shared with Encounter and the Medical board</span></h3>
+          <h3>Injuries <span class="cs-hint cs-xpl" style="display:inline;margin-left:4px;text-transform:none;letter-spacing:0">shared with Encounter and the Medical board</span></h3>
           <div id="cs-injuries"></div>
           <!-- WAVE 10 ITEM 12 (2026-09-23): "Injuries still can't be manually typed out and needs
                an option to do so."  The rolled path is unchanged and still owns the d20 — "no
@@ -11017,7 +11035,7 @@ end $$;
           <!-- Z051 P1, CORE (house rule): the six triggers, the in-camp / bedding ticks, Roll sickness now and the owed check are
                RETIRED — disease is tested AT ONCE (tainted food, an animal's first damaging hit in a fight) in the dice drawer.  The
                two buttons stay for a test opened with no dice drawer on the page: roll it by hand and say which way it went. -->
-          <h3>Sickness <span class="cs-hint" style="display:inline;margin-left:4px;text-transform:none;letter-spacing:0">tested at once: tainted food, an animal&rsquo;s attack</span></h3>
+          <h3>Sickness <span class="cs-hint cs-xpl" style="display:inline;margin-left:4px;text-transform:none;letter-spacing:0">tested at once: tainted food, an animal&rsquo;s attack</span></h3>
           <div class="cs-hint" id="cs-x-tainted">Tainted: raw meat, dirty or irradiated water, and anything spoiled &mdash; nothing spoils by itself: put &ldquo;spoiled&rdquo; in a pack row&rsquo;s name, or in a party ledger row&rsquo;s note, to mark it.</div>
           <div class="cs-dmg-out" id="cs-x-msg"></div>
           <div class="cs-row" id="cs-x-result" style="margin-top:6px" hidden>
@@ -11115,7 +11133,7 @@ end $$;
     <!-- ================= companion: one per character (Part I), modelled on the Dogmeat sheet ================= -->
     <details class="cs-card cs-fold" id="cs-companion" data-card="comp">
       <summary><span class="cs-rib" style="--c:var(--violet)">Companion</span><span class="cs-fold-n" id="cs-fn-comp"></span></summary>
-      <div class="cs-hint" style="margin-top:0">One companion per character (Part I). Its level is yours &mdash; <b id="cs-cp-level">1</b>. A creature or robot carries Body / Mind; a character companion carries S.P.E.C.I.A.L.</div>
+      <div class="cs-hint cs-xpl" style="margin-top:0">One companion per character (Part I). Its level is yours &mdash; <b id="cs-cp-level">1</b>. A creature or robot carries Body / Mind; a character companion carries S.P.E.C.I.A.L.</div>
       <!-- GAME DAY (2026-10-02): THE COMPANION TRAVELS IN ITS OWN FILE.  Zoe's Minima has to land tonight,
            and Zoe's player imports Zoe's old character file first - which replaces the whole sheet,
            companion and all.  So the card carries its own file, first thing inside it, no hunting:
@@ -41140,6 +41158,10 @@ function renderTabs(){
     b.innerHTML = '<b><span class="cs-tn">' + esc(tabName) + "</span>" +
       (c.unfilled ? '<span class="cs-q" title="stats not filled in">?</span>' : "") + "</b>" +
       '<small class="' + hpClass(c.hp, max) + '">' + c.hp + "/" + max + " hp</small>" +
+      /* Z085 (Howl 12-09): one character strip.  The second (I-14's) is gone; its rads and exhaustion are here, only while above 0 */
+      (function(){ var rd = Math.max(0, Math.round(+c.rads || 0)), ex = 0; try{ ex = Math.max(0, Math.round(+CH.exhaustOf(c) || 0)); }catch(e){ ex = 0; }
+        var w = []; if(rd > 0) w.push(rd + " rads"); if(ex > 0) w.push(ex + " exh");
+        return w.length ? '<small class="cs-tab-x" title="' + (rd > 0 ? rd + " rads" : "") + (rd > 0 && ex > 0 ? ", " : "") + (ex > 0 ? ex + " exhaustion" : "") + '">' + w.join(" · ") + "</small>" : ""; })() +
       (roomOn() ? (function(o){
         /* CMD Z054 (the two-sheets ruling's addition): a player holding more than one sheet sees which is theirs to play (the quick
            bar, the pool's eater and the Attack panel start on it), and a tap on the other's tab switches */
@@ -43287,7 +43309,7 @@ function modCard(kind, idx, obj, c){
     sum = '<div class="cs-hint" style="margin-top:2px">' +
       (t.known ? "Worth <b>" + t.value + "c</b> (" + t.base + "c + " + t.part + "c of parts). "
                : "Parts total <b>" + t.part + "c</b>; this thing has no catalogue row, so its own value is unknown. ") +
-      repair + ". <b>No rarity</b> &mdash; Chapter VII prints none for any mod." +
+      '<span class="cs-xpl">' + repair + ". <b>No rarity</b> &mdash; Chapter VII prints none for any mod.</span>" +
       (t.rolls.length ? " Bends a roll: <b>" + esc(t.rolls.join(", ")) + "</b>." : "") +
       "</div>";
   }
@@ -85472,8 +85494,18 @@ function drawLayer(){
         c.setAttribute("stroke", "#e05c4b"); c.setAttribute("stroke-width", "2.2");
       }
       var spr = t.kind === "enemy" ? spriteOf(t.ref) : null;   /* OV6: the creature's picture over its disc; its initials stay, out of sight */
-      if(spr) tx.setAttribute("visibility", "hidden");
+      /* Z085 (Howl 12-09): a character's own picture (HELENA_PORTRAIT: an image data: URL kept on the sheet) fills its disc, cut round;
+         the disc's colour stays as its rim.  A free name behind typeof, as drawLayer is lifted by tests. */
+      var pic = ch && typeof picOf === "function" ? picOf(t.ref) : null;
+      if(spr || pic) tx.setAttribute("visibility", "hidden");
       tg.appendChild(c); tg.appendChild(tx); tg.appendChild(ti); g.appendChild(tg);
+      if(pic){
+        var pim = document.createElementNS(NS, "image");
+        pim.setAttribute("href", pic); pim.setAttribute("x", "-9.5"); pim.setAttribute("y", "-9.5"); pim.setAttribute("width", "19"); pim.setAttribute("height", "19");
+        pim.setAttribute("preserveAspectRatio", "xMidYMid slice"); pim.setAttribute("class", "zm-pic"); pim.setAttribute("pointer-events", "none");
+        pim.setAttribute("style", "clip-path:circle(50%)");
+        tg.insertBefore(pim, tx);
+      }
       if(spr){
         var im = document.createElementNS(NS, "image");
         im.setAttribute("href", tg.getAttribute("data-dead") && spriteOf("heap") ? spriteOf("heap") : spr); im.setAttribute("x", "-14"); im.setAttribute("y", "-16"); im.setAttribute("width", "28"); im.setAttribute("height", "28");   /* a touch past the disc: it reads at the map's fit zoom */
@@ -85569,6 +85601,10 @@ function hpBar(tg, t, h, nCells, ctx){
 }
 function spriteOf(ref){
   try{ var SP = root.SPRITES_OFF ? null : root.HELENA_SPRITES; return SP && typeof SP.of === "function" ? SP.of(ref) : null; }catch(e){ return null; }
+}
+/* Z085: a character's picture off its sheet, or null.  HELENA_PORTRAIT.of answers only an image data: URL of a sane size. */
+function picOf(ref){
+  try{ var P = root.HELENA_PORTRAIT; var u = P && typeof P.of === "function" ? P.of(ref) : null; return typeof u === "string" && /^data:image\/(jpeg|png|webp);base64,/.test(u) ? u : null; }catch(e){ return null; }
 }
 function whoFill(id){
   try{ var W = root.SUITE_WHO; if(W && typeof W.of === "function"){ var c = W.of(id); if(c) return c; } }catch(e){}
@@ -89694,9 +89730,12 @@ function pick(id){ sel = sel === id ? null : id; var b = B(); if(b) try{ if(sel)
    the initials stay as the accessible name and for every kind without a picture */
 /* OV6 polish 2: the monster card's head carries the creature's sprite */
 function mhSpr(a){ var u = null; try{ if(a && a.kind !== "char" && window.HELENA_SPRITES) u = HELENA_SPRITES.of(a.ref); }catch(e){} return u ? '<img class="cl-mh-spr" src="' + u + '" alt="" aria-hidden="true">' : ""; }
+function picUrl(id){ var u = null; try{ u = window.HELENA_PORTRAIT ? window.HELENA_PORTRAIT.of(id) : null; }catch(e){ u = null; } return typeof u === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(u) ? u : null; }
 function discHtml(r){
   var u = null;
   try{ if(r && r.kind !== "char" && window.HELENA_SPRITES) u = HELENA_SPRITES.of(r.ref); }catch(e){}
+  var pu = r && r.kind === "char" ? picUrl(r.ref) : null;   /* Z085: a character's own picture */
+  if(pu) return '<span class="cl-disc cl-disc-pic" title="' + esc(r.name) + '"><img src="' + pu + '" alt="' + esc(initials(r.name)) + '"></span>';
   return u ? '<span class="cl-disc cl-disc-spr" title="' + esc(r.name) + '"><img src="' + u + '" alt="' + esc(initials(r.name)) + '"></span>'
            : '<span class="cl-disc">' + esc(initials(r.name)) + "</span>";
 }
@@ -89763,7 +89802,7 @@ function paintParty(){
     var p = plateOf(c), ex = exhOfC(c), inj = ((m.injuries || {})[c.name] || []).length > 0, rid = "c:" + c.id;
     var isCur = snap && snap.cur === rid;
     h += '<div class="cl-frame' + (isCur ? " cur" : "") + (sel === rid ? " sel" : "") + '" data-row="' + esc(rid) + '" style="--ring:' + ringOf(c.id) + '" title="' + esc(c.name) + '">' +
-      '<span class="cl-disc">' + esc(initials(c.name)) + "</span>" + (inj ? '<span class="cl-inj" title="injured"></span>' : "") +
+      (picUrl(c.id) ? '<span class="cl-disc cl-disc-pic"><img src="' + picUrl(c.id) + '" alt="' + esc(initials(c.name)) + '"></span>' : '<span class="cl-disc">' + esc(initials(c.name)) + "</span>") + (inj ? '<span class="cl-inj" title="injured"></span>' : "") +
       ((+c.rads || 0) > 0 ? '<span class="cl-rad" title="' + c.rads + ' rads"></span>' : "") +
       '<div class="cl-nm">' + esc(c.name) + "</div>" + apMark(c.id) +
       '<div class="cl-hp2">' + (p ? '<i class="plate" style="width:' + Math.round(100 * p.now / p.max) + '%"></i>' : "") +
@@ -90986,7 +91025,14 @@ window.CINDER_COMBAT = { paint:function(){ paint(true); }, select:pick, selected
   function paintPortrait(c){
     var p = $("cx-portrait"); if(!p) return;
     var n = c && c.name ? String(c.name).trim().charAt(0).toUpperCase() : "?";
-    if(p.textContent !== n) p.textContent = n;
+    /* Z085: the character's picture (HELENA_PORTRAIT, src/cinder-zz85-portrait.js) fills the square; the letter shows without one */
+    var u = null; try{ u = c && window.HELENA_PORTRAIT ? window.HELENA_PORTRAIT.of(c.id) : null; }catch(e){ u = null; }
+    var bg = u ? 'url("' + u + '")' : "";
+    if(p.getAttribute("data-pic") !== bg){ p.setAttribute("data-pic", bg); if(bg) p.style.setProperty("background-image", bg, "important"); else p.style.removeProperty("background-image"); }
+    if(u) n = "";
+    var tn = null; for(var i = 0; i < p.childNodes.length; i++) if(p.childNodes[i].nodeType === 3){ tn = p.childNodes[i]; break; }
+    if(!tn){ tn = document.createTextNode(""); p.insertBefore(tn, p.firstChild); }
+    if(tn.nodeValue !== n) tn.nodeValue = n;
   }
   function paintPerks(c){
     var box = $("cx-perks"); if(!box) return;
@@ -96961,48 +97007,6 @@ last = get(); follow();
   W.HELENA_HPBAR = { tick:tick, colour:colour };
 })();
 </script>
-<script data-suite="cinder-zf10-alljunk">/* F-10 · JUNK INTO PARTS (THE HELENA BIBLE, Book F, W3; taken from the shelf 2026-12-05, night shift).  SHOW.
-   "One button turns all junk into its materials, showing what you'll get first."
-   - In the Craft pane's own Salvage card (both views), one button: "All the junk (N)".  Pressed, it shows first what the whole
-     pile would pay, in the pane's own terms: "N junk: N Combat Dice of Common materials (Scrapper pays Uncommon and Rare on
-     Effects), N × 10 minutes, a test of INT + Repair at Difficulty 0" (the card's own "why", Guide p.cclxxviii), with
-     "Salvage it all" and "Not now".
-   - "Salvage it all" fills the card's own count with every junk unit on the counter and presses its own Declare (#cf-sgo): the test
-     goes to the dice drawer and the materials are rolled back on the pane exactly as one salvage always is.  Nothing is computed
-     here: the yield is the pane's own roll.
-   - The junk is the ledger's junk count (materials), not the party shelf's named rows, so F-12's locks (names) are not touched.
-   - Not a Feel piece (a working control).  Wrapped: its errors cannot stop a roll, a save or a join.
-   window.HELENA_ALLJUNK = { count(), go() } */
-(function(){
-  "use strict";
-  var W = window, D = document;
-  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
-  function count(){ var m = safe(function(){ return W.HELENA_LEDGER.materialsOf(W.HELENA_CRAFT.slice()); }); return m ? Math.max(0, Math.round(+m.junk || 0)) : null; }
-  var asking = false, sig = "";
-  function go(){
-    var n = count(), box = D.getElementById("cf-sjunk"), btn = D.getElementById("cf-sgo"); if(!n || !box || !btn) return false;
-    box.value = String(n); safe(function(){ box.dispatchEvent(new Event("input", { bubbles:true })); box.dispatchEvent(new Event("change", { bubbles:true })); });
-    asking = false; sig = ""; safe(paint);
-    btn.click(); return true;
-  }
-  function paint(){
-    var card = D.querySelector(".cf-salv"), acts = card && card.querySelector(".cf-acts"), el = D.getElementById("f10-all"); if(!acts) return;
-    var n = count();
-    if(!el){ el = D.createElement("div"); el.id = "f10-all"; el.className = "f10-all";
-      el.addEventListener("click", function(e){ safe(function(){ var b = e.target && e.target.closest ? e.target.closest("[data-f10]") : null; if(!b) return;
-        var a = b.getAttribute("data-f10"); if(a === "ask") asking = true; else if(a === "no") asking = false; else if(a === "go"){ go(); return; } sig = ""; paint(); }); }); sig = ""; }
-    if(el.parentNode !== acts.parentNode || el.previousSibling !== acts) acts.parentNode.insertBefore(el, acts.nextSibling);
-    var g = [n, asking].join(); if(g === sig) return; sig = g;
-    if(!n){ el.innerHTML = '<p class="f10-none">No junk on the counter to salvage.</p>'; return; }
-    el.innerHTML = asking
-      ? '<p class="f10-say"><b>' + n + " junk:</b> " + n + " Combat Dice of Common materials (the Scrapper perk pays Uncommon and Rare on Effects), " + n + " × 10 minutes, a test of INT + Repair at Difficulty 0 (Guide p.cclxxviii).</p>" +
-        '<div class="f10-row"><button type="button" data-f10="go">Salvage it all</button><button type="button" data-f10="no">Not now</button></div>'
-      : '<button type="button" data-f10="ask">All the junk (' + n + ")</button>";
-  }
-  setInterval(function(){ safe(paint); }, 900);
-  W.HELENA_ALLJUNK = { count:function(){ return safe(count); }, go:function(){ return !!safe(go); } };
-})();
-</script>
 <script data-suite="cinder-zf11-junk">/* F-11 SELL THE JUNK (THE HELENA BIBLE, W2, Book F; taken from the shelf 2026-12-01, night shift).
    "At a trader, one button sells everything marked junk, with the total shown first."
    On the Trader (both views), above the Deal's selling side, one button: "Sell the junk: 4 rows, about 23 caps" - the party shelf's junk
@@ -101375,53 +101379,6 @@ W.HELENA_GEAR = { core:core, suggestFor:suggestFor, accept:accept, sellList:sell
   }
   setInterval(function(){ safe(card); }, 500);
   W.HELENA_ADDICTIVE = { of:function(n){ return safe(function(){ return of(n); }); } };
-})();
-</script>
-<script data-suite="cinder-zi14-survival">/* I-14 · SURVIVAL SUMMARY (THE HELENA BIBLE, Book I, W3; taken from the shelf 2026-12-05, night shift).  SHOW.
-   "One strip across the top of the party view: each character's food, water, rest and rads as four small bars."
-   - Above the open sheet (Character, both views), one strip: the party's Food and Water bowls and HP reserve (HELENA_POOL.read: the
-     house rule keeps food and water as the party's bowls, not per character, R.356), then each character in one cell:
-       rest   the sheet's exhaustion steps (HELENA_CHAR.exhaustOf), "rested" at 0
-       rads   a small bar: the sheet's rads out of its maximum HP before rads (HELENA_CHAR.effMax + rads), green / amber / red
-     Only rads is a bar (R.358): exhaustion and the bowls have no printed maximum, so they are counts, not invented scales.
-   - Tap a character's cell: their sheet opens (the sheet's own door, HELENA_USE.open: this device's picker).
-   - It reads; it never writes.  A Feel piece: not drawn under #plain.  Wrapped: its errors cannot stop a roll, a save or a join.
-   window.HELENA_SURVSTRIP = { row(c), party() } */
-(function(){
-  "use strict";
-  var W = window, D = document;
-  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
-  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-  function plain(){ var f = W.HELENA_FEEL; return !!(f && f.plain); }
-  function chars(){ return (safe(function(){ return W.SUITE_STATE.get().chars; }) || []).filter(function(c){ return c && c.id != null; }); }
-  function party(){ var p = safe(function(){ return W.HELENA_POOL.read(); }); return p ? { food:+p.food || 0, water:+p.water || 0, hp:+p.hp || 0 } : null; }
-  function row(c){
-    var CH = W.HELENA_CHAR, rads = Math.max(0, Math.round(+c.rads || 0)), eff = Math.max(0, Math.round(+(safe(function(){ return CH.effMax(c); }) || 0)));
-    var full = Math.max(1, eff + rads), f = Math.max(0, Math.min(1, rads / full)), ex = Math.max(0, Math.round(+(safe(function(){ return CH.exhaustOf(c); }) || 0)));
-    return { id:String(c.id), name:String(c.name || "Someone"), ex:ex, rads:rads, full:full, f:f, state:f > .5 ? "red" : f > .25 ? "amber" : "green" };
-  }
-  var sig = "";
-  function paint(){
-    var sheet = D.getElementById("cs-sheet"), el = D.getElementById("i14-strip");
-    if(!sheet || plain()){ if(el) el.parentNode.removeChild(el); sig = ""; return; }
-    var rows = chars().map(row), p = party();
-    if(!el){ el = D.createElement("div"); el.id = "i14-strip"; el.className = "i14-strip"; el.setAttribute("role", "region"); el.setAttribute("aria-label", "Survival at a glance"); sig = ""; }
-    if(sheet.previousSibling !== el) sheet.parentNode.insertBefore(el, sheet);
-    var g = JSON.stringify([rows, p]); if(g === sig) return; sig = g;
-    el.innerHTML = (p ? '<div class="i14-party"><span>Food <b>' + p.food + '</b></span><span>Water <b>' + p.water + '</b></span><span>HP reserve <b>' + p.hp + "</b></span></div>" : "") +
-      '<div class="i14-cells">' + rows.map(function(r){
-        return '<button type="button" class="i14-cell" data-i14="' + esc(r.id) + '" title="' + esc(r.name + ": " + (r.ex ? r.ex + " exhaustion" : "rested") + ", rads " + r.rads + " of " + r.full) + '">' +
-          "<b>" + esc(r.name) + "</b>" +
-          '<span class="i14-rest' + (r.ex ? " tired" : "") + '">' + (r.ex ? r.ex + " exhaustion" : "rested") + "</span>" +
-          '<span class="i14-rad" data-state="' + r.state + '"><i style="width:' + (r.f * 100).toFixed(1) + '%"></i></span><small>rads ' + r.rads + "</small></button>";
-      }).join("") + "</div>";
-  }
-  D.addEventListener("click", function(e){
-    var b = e.target && e.target.closest ? e.target.closest("[data-i14]") : null; if(!b) return;
-    safe(function(){ W.HELENA_USE.open(b.getAttribute("data-i14")); });       /* the sheet's own door: this device's picker */
-  });
-  setInterval(function(){ safe(paint); }, 1000);
-  W.HELENA_SURVSTRIP = { row:function(c){ return safe(function(){ return row(c); }); }, party:function(){ return safe(party); } };
 })();
 </script>
 <script data-suite="cinder-zi16-worn">/* I-16 STARVING LOOKS LIKE IT (THE HELENA BIBLE, W2, Book I; taken from the shelf 2026-12-01, night shift).  SHOW.
@@ -111325,6 +111282,7 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
   /* Z079 C7 (12-09): the first ship after 11-29 carries the whole backlog, the things a player sees first at the top.  A new id,
      so every device shows it once per session as before. */
   var RELEASE = { id:"ship-2026-12-09", name:"New since the last game", lines:[
+    "The why folds and long hints are gone from every pane. Junk has a count and a Salvage button on the party ledger. Tap the portrait square on a sheet to add a picture: it becomes that character's token. Rads and exhaustion show on a character's tab only when above 0.",
     "Ending combat clears burning, Aim and Defend. Tap the AP box to change either pool. Everyone can edit, take control of or remove any sheet. The envelope is now Tell Claude.",
     "Fixed: joining always shows the table's real characters, the background noise is off, and the header and Character tab hold still.",
     "Join the game works on any device now, with no link: press it, then tap your character.",
@@ -112360,6 +112318,210 @@ window.HELENA_TRAILER_IMG = {"01-title":"data:image/jpeg;base64,/9j/4AAQSkZJRgAB
 /* EDITION:begin ourtable */
 window.HELENA_OUR_TABLE = "";
 /* EDITION:end ourtable */
+</script>
+<script data-suite="cinder-zz85-junk">/* Z085 (Howl, game day 12-09): JUNK AND ITS SALVAGE, ON THE PARTY LEDGER.
+   "A counter and a Salvage button beside the junk in the party ledger, and no separate Salvage section on Craft."
+   - Under the party's caps on the party ledger (both views), one row: Junk N, a count (minus, the number, plus; it starts on all
+     of it) and Salvage.
+   - Salvage rolls 1 Combat Die per junk and pays the total in Common materials; the Scrapper perk pays Uncommon and Rare on Effects
+     (Guide p.cclxxviii) at the best rank anyone in the party holds.  The arithmetic is Craft's own (HELENA_CRAFT.cm.salvageYield) and
+     the write is the ledger's own (ops.salvage: refused by name when the junk is not there or the ledger is full).
+   - One press, one log line, one Undo (HELENA_HAUL.begin / keep).  No test is asked for: it was INT + Repair at Difficulty 0.
+   - Craft's own Salvage card is hidden (src/cinder-zz85-quiet.css); F-10's "All the junk" went with it.
+   Not a Feel piece (a working control).  Wrapped: its errors cannot stop a roll, a save or a join.
+   window.HELENA_JUNK = { count(), salvage(n) } */
+(function(){
+  "use strict";
+  var W = window, D = document;
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function int(v){ return Math.max(0, Math.round(+v || 0)); }
+  function chars(){ return (safe(function(){ return W.SUITE_STATE.get().chars; }) || []).filter(function(c){ return c && c.id != null; }); }
+  function count(){
+    var m = safe(function(){ var LG = W.HELENA_LEDGER; return LG.materialsOf(LG.normalise(W.SUITE_TOOLS.get("ledger"))); });
+    return m ? int(m.junk) : null;
+  }
+  var OPS = null;
+  function ops(){
+    var LG = W.HELENA_LEDGER, S = W.SUITE_STATE, TL = W.SUITE_TOOLS;
+    if(!LG || !S || !TL || typeof LG.ops !== "function") return null;
+    if(!OPS) OPS = LG.ops({
+      getLedger:function(){ return TL.get("ledger"); },
+      setLedger:function(s){ return TL.set("ledger", s); },
+      updateChar:function(id, fn){ var hit = false; S.update(function(m){ (m.chars || []).forEach(function(c){ if(!hit && c && String(c.id) === String(id)){ hit = true; fn(c); } }); }); return hit; },
+      chars:function(){ return chars().map(function(c){ return { id:String(c.id), name:c.name || "unnamed", caps:+c.caps || 0 }; }); },
+      canEdit:function(){ return true; },
+      now:function(){ try{ return new Date().toISOString().slice(0, 16).replace("T", " "); }catch(e){ return ""; } },
+      by:function(){ return "junk-salvage"; }
+    });
+    return OPS;
+  }
+  /* the best Scrapper in the party: { rank, name } */
+  function scrapper(){
+    var CM = safe(function(){ return W.HELENA_CRAFT.cm; }), best = { rank:0, name:"" };
+    if(!CM || typeof CM.scrapperRank !== "function") return best;
+    chars().forEach(function(c){ var r = int(safe(function(){ return CM.scrapperRank(c); })); if(r > best.rank) best = { rank:Math.min(2, r), name:String(c.name || "") }; });
+    return best;
+  }
+  function countCD(){
+    var R = W.HELENA_ROLL; if(R && typeof R.countCD === "function") return function(f){ return R.countCD(f); };
+    return function(fs){ var dmg = 0, eff = 0, dice = []; (fs || []).forEach(function(v){ var d = v === 1 ? 1 : v === 2 ? 2 : v <= 4 ? 0 : 1; dmg += d; if(v >= 5) eff++; dice.push({ face:v, damage:d, effect:v >= 5 }); }); return { damage:dmg, effects:eff, dice:dice }; };
+  }
+  function words(y){ return y.common + " Common" + (y.uncommon ? ", " + y.uncommon + " Uncommon" : "") + (y.rare ? ", " + y.rare + " Rare" : ""); }
+  /* salvage(n[, faces]) -> { ok, note, yield }.  `faces` is for the tests; a press rolls its own. */
+  function salvage(n, faces){
+    var have = count(), CM = safe(function(){ return W.HELENA_CRAFT.cm; }), O = ops(), HA = W.HELENA_HAUL;
+    n = int(n);
+    if(!CM || typeof CM.salvageYield !== "function" || !O || typeof O.salvage !== "function") return { ok:false, note:"The party ledger is not on this page. Nothing was salvaged." };
+    if(!n) return { ok:false, note:"Salvage how many junk?" };
+    if(have == null || n > have) return { ok:false, note:"The ledger holds " + int(have) + " junk, not " + n + "." };
+    var sc = scrapper(), f = Array.isArray(faces) ? faces.slice(0, n) : [];
+    while(f.length < n) f.push(1 + Math.floor(Math.random() * 6));
+    var y = CM.salvageYield(n, 0, sc.rank, f, countCD());
+    var before = HA && typeof HA.begin === "function" ? safe(function(){ return HA.begin(); }) : null;
+    var r = O.salvage({ junk:y.junk, common:y.common, uncommon:y.uncommon, rare:y.rare });
+    if(!r || !r.ok) return { ok:false, note:((r && r.note) || "The ledger did not take it") + ". Nothing was salvaged." };
+    var text = "Salvage: " + n + " junk into " + words(y) + (sc.rank ? " (" + sc.name + ", Scrapper " + sc.rank + ")" : "");
+    if(before && HA && typeof HA.keep === "function") safe(function(){ return HA.keep(before, text); });
+    return { ok:true, yield:y, note:n + " junk: " + f.join(" ") + " = " + words(y) + (sc.rank ? " (" + sc.name + ", Scrapper " + sc.rank + ")" : "") + "." };
+  }
+  var want = null, said = "", saidBad = false, sig = "";
+  function paint(){
+    var purse = D.getElementById("mc-lg-purse"), el = D.getElementById("z85-junk"), n = count();
+    if(!purse || n == null){ if(el && el.parentNode) el.parentNode.removeChild(el); sig = ""; return; }
+    if(!el){
+      el = D.createElement("div"); el.id = "z85-junk"; el.className = "z85-junk";
+      el.innerHTML = '<span>Junk <b class="mono" id="z85-junk-n">0</b></span>' +
+        '<button type="button" data-z85="-1" aria-label="one fewer">&minus;</button>' +
+        '<input type="number" id="z85-junk-q" min="1" value="1" aria-label="how many junk to salvage">' +
+        '<button type="button" data-z85="1" aria-label="one more">+</button>' +
+        '<button type="button" id="z85-junk-go">Salvage</button>' +
+        '<span class="msg plain" id="z85-junk-msg" role="status"></span>';
+      el.addEventListener("click", function(e){ safe(function(){
+        var b = e.target && e.target.closest ? e.target.closest("button") : null; if(!b) return;
+        var q = D.getElementById("z85-junk-q"), have = int(count());
+        if(b.id === "z85-junk-go"){
+          var r = salvage(int(q.value)); said = r.note || ""; saidBad = !r.ok; if(r.ok) want = null;
+        } else { want = Math.max(1, Math.min(Math.max(1, have), int(q.value) + (+b.getAttribute("data-z85") || 0))); said = ""; }
+        sig = ""; paint();
+      }); });
+      el.addEventListener("input", function(e){ if(e.target && e.target.id === "z85-junk-q") want = int(e.target.value) || null; });
+      sig = "";
+    }
+    if(el.previousElementSibling !== purse) purse.parentNode.insertBefore(el, purse.nextSibling);
+    var g = [n, want, said, saidBad].join("|"); if(g === sig) return; sig = g;
+    var q = D.getElementById("z85-junk-q"), shown = n ? Math.max(1, Math.min(n, want == null ? n : want)) : 0;
+    D.getElementById("z85-junk-n").textContent = String(n);
+    q.max = String(Math.max(1, n)); if(D.activeElement !== q) q.value = String(shown || 1);
+    q.disabled = !n; D.getElementById("z85-junk-go").disabled = !n;
+    [].forEach.call(el.querySelectorAll("[data-z85]"), function(b){ b.disabled = !n; });
+    var m = D.getElementById("z85-junk-msg"); m.className = "msg " + (saidBad ? "bad" : said ? "good" : "plain"); m.textContent = said;
+  }
+  setInterval(function(){ safe(paint); }, 900);
+  W.HELENA_JUNK = { count:function(){ return safe(count); }, salvage:function(n, faces){ return safe(function(){ return salvage(n, faces); }) || { ok:false, note:"Nothing was salvaged." }; } };
+})();
+</script>
+<script data-suite="cinder-zz85-portrait">/* Z085 (Howl, game day 12-09): CHARACTER PICTURES.  "Upload on the sheet, and use it as the combat token."
+   - On the sheet, the portrait square (Cinder's #cx-portrait; in Classic a small square at the head of the sheet, #z85-pic): tap it,
+     pick a picture.  It is cut square from the middle and shrunk in the browser to a small JPEG (192 px, under about 24 KB), kept ON
+     THE SHEET as `portrait` (a data: URL), so it travels with the sheet to every device and into its exported file.
+     With a picture: tap to change it; the small × takes it off.
+   - The picture is that character's token on the map (src/table-tokens.js drawLayer) and its disc in the fight (src/cinder-1-combat.js).
+   - Only an image data: URL of a sane size is ever drawn (ok): a sheet off the wire or out of a file cannot point a device at an address.
+   - Anyone at the table may set it (Z084: every sheet is open).  One Undo line in the log.
+   Not a Feel piece.  Wrapped: its errors cannot stop a roll, a save or a join.
+   window.HELENA_PORTRAIT = { of(id), ok(url), set(id, url), clear(id), shrink(file) -> Promise<url> } */
+(function(){
+  "use strict";
+  var W = window, D = document, MAX = 40000, SIDE = 192;
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function ok(u){ return typeof u === "string" && u.length > 40 && u.length <= MAX && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/]+=*$/.test(u); }
+  function charOf(id){ var c = null; (safe(function(){ return W.SUITE_STATE.get().chars; }) || []).forEach(function(x){ if(x && String(x.id) === String(id)) c = x; }); return c; }
+  function of(id){ var c = charOf(id), u = c ? c.portrait : null; return ok(u) ? u : null; }
+  function write(id, url, text){
+    var S = W.SUITE_STATE, HA = W.HELENA_HAUL; if(!S || !charOf(id)) return false;
+    var before = HA && typeof HA.begin === "function" ? safe(function(){ return HA.begin(); }) : null;
+    S.update(function(m){ (m.chars || []).forEach(function(c){ if(c && String(c.id) === String(id)){ if(url) c.portrait = url; else delete c.portrait; } }); });
+    if(before && HA && typeof HA.keep === "function") safe(function(){ return HA.keep(before, text, { chars:[String(id)] }); });
+    return true;
+  }
+  function set(id, url){ if(!ok(url)) return false; var c = charOf(id); return write(id, url, "A picture for " + ((c && c.name) || "a character")); }
+  function clear(id){ var c = charOf(id); if(!c || c.portrait == null) return false; return write(id, null, ((c && c.name) || "A character") + "’s picture taken off"); }
+  /* cut square from the middle, shrink, and lower the quality (then the size) until it fits */
+  function shrink(file){
+    return new Promise(function(res, rej){
+      if(!file || !/^image\//.test(String(file.type || ""))){ rej(new Error("That file is not a picture.")); return; }
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onload = function(){
+        try{
+          var s = Math.min(im.naturalWidth, im.naturalHeight); if(!s){ throw new Error("That picture could not be read."); }
+          var sx = (im.naturalWidth - s) / 2, sy = (im.naturalHeight - s) / 2, out = null, side = SIDE, q = .8;
+          for(var i = 0; i < 8 && !out; i++){
+            var cv = D.createElement("canvas"); cv.width = cv.height = side;
+            var g = cv.getContext("2d"); g.fillStyle = "#D9CAA8"; g.fillRect(0, 0, side, side); g.drawImage(im, sx, sy, s, s, 0, 0, side, side);
+            var u = cv.toDataURL("image/jpeg", q);
+            if(ok(u) && u.length <= 32000) out = u; else if(q > .5) q -= .12; else { side = Math.round(side * .75); q = .7; }
+          }
+          URL.revokeObjectURL(url);
+          if(out) res(out); else rej(new Error("That picture could not be made small enough."));
+        }catch(e){ URL.revokeObjectURL(url); rej(e); }
+      };
+      im.onerror = function(){ URL.revokeObjectURL(url); rej(new Error("That picture could not be read.")); };
+      im.src = url;
+    });
+  }
+  function cur(){ return safe(function(){ return W.HELENA_CHAR.current(); }); }
+  var input = null, forId = null;
+  function pick(id){
+    if(!id) return;
+    if(!input){
+      input = D.createElement("input"); input.type = "file"; input.accept = "image/*"; input.id = "z85-pic-file"; input.hidden = true; input.setAttribute("aria-label", "Pick a picture");
+      input.addEventListener("change", function(){
+        var f = input.files && input.files[0], id2 = forId; input.value = ""; if(!f || !id2) return;
+        shrink(f).then(function(u){ set(id2, u); sig = ""; paint(); }, function(e){ note(String(e && e.message || "That picture could not be used.")); });
+      });
+      D.body.appendChild(input);
+    }
+    forId = String(id); input.click();
+  }
+  function note(t){ safe(function(){ W.SUITE_SYNC.note(t); }); var m = D.getElementById("z85-pic-msg"); if(m) m.textContent = t; }
+  /* the two squares: Cinder's own (#cx-portrait, painted by cinder-4-sheet.js) and Classic's (#z85-pic, made here) */
+  var sig = "";
+  function paint(){
+    var id = cur(), head = D.querySelector("#cs-sheet .cs-head") || D.querySelector(".cs-head"), el = D.getElementById("z85-pic");
+    if(!head || !id){ if(el && el.parentNode) el.parentNode.removeChild(el); sig = ""; return; }
+    if(!el){
+      el = D.createElement("div"); el.id = "z85-pic"; el.className = "z85-pic";
+      el.innerHTML = '<button type="button" class="z85-pic-b" data-z85pic="pick" title="Pick a picture for this character: it becomes their token"></button>' +
+                     '<button type="button" class="z85-pic-x" data-z85pic="clear" title="Take the picture off" aria-label="Take the picture off" hidden>&times;</button>';
+      sig = "";
+    }
+    if(el.parentNode !== head.parentNode || el.nextElementSibling !== head) head.parentNode.insertBefore(el, head);
+    var c = charOf(id), u = of(id), g = id + "|" + (u ? u.length + u.slice(-24) : "") + "|" + (c ? c.name : "");
+    if(g === sig) return; sig = g;
+    var b = el.querySelector(".z85-pic-b"), x = el.querySelector(".z85-pic-x");
+    if(u) b.style.setProperty("background-image", 'url("' + u + '")', "important"); else b.style.removeProperty("background-image");
+    b.textContent = u ? "" : "+ picture";
+    b.setAttribute("aria-label", u ? "Change " + ((c && c.name) || "this character") + "’s picture" : "Pick a picture for " + ((c && c.name) || "this character"));
+    x.hidden = !u;
+    /* Cinder's square: the × sits on it too */
+    var cx = D.getElementById("cx-portrait");
+    if(cx){ cx.setAttribute("role", "button"); cx.setAttribute("tabindex", "0"); cx.setAttribute("title", u ? "Tap to change the picture" : "Tap to pick a picture: it becomes this character’s token");
+      var cxx = cx.querySelector(".z85-pic-x");
+      if(u && !cxx){ cxx = D.createElement("button"); cxx.type = "button"; cxx.className = "z85-pic-x"; cxx.setAttribute("data-z85pic", "clear"); cxx.setAttribute("aria-label", "Take the picture off"); cxx.title = "Take the picture off"; cxx.innerHTML = "&times;"; cx.appendChild(cxx); }
+      else if(!u && cxx) cx.removeChild(cxx); }
+  }
+  D.addEventListener("click", function(e){ safe(function(){
+    var t = e.target; if(!t || !t.closest) return;
+    var a = t.closest("[data-z85pic]"), id = cur();
+    if(a){ e.preventDefault(); e.stopPropagation(); if(a.getAttribute("data-z85pic") === "clear"){ clear(id); sig = ""; paint(); } else pick(id); return; }
+    if(t.closest("#cx-portrait")) pick(id);
+  }); }, true);
+  D.addEventListener("keydown", function(e){ if((e.key === "Enter" || e.key === " ") && e.target && e.target.id === "cx-portrait"){ e.preventDefault(); pick(cur()); } });
+  setInterval(function(){ safe(paint); }, 800);
+  W.HELENA_PORTRAIT = { of:function(id){ return safe(function(){ return of(id); }); }, ok:ok, set:function(id, u){ return !!safe(function(){ return set(id, u); }); },
+                        clear:function(id){ return !!safe(function(){ return clear(id); }); }, shrink:shrink };
+})();
 </script>
 <script data-suite="spark-0-switches">/* Z075 §4 (Howl, 12-02): SETTINGS › SPARKS, THE SPARKS' SWITCHBOARD.  Not a Spark itself: the page every Spark hangs its switch on.
    A Spark is a new thing CC invented and built on its own (zoe/outbox/SPARKS.md).  Each one lives in its own files
