@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helena Suite — Fallout 2d20 table tools</title>
-<script data-suite="build">window.SUITE_BUILD={id:"4e1d845c",at:"2026-12-09 22:20 UTC"};</script>
+<script data-suite="build">window.SUITE_BUILD={id:"b896f39a",at:"2026-12-09 23:31 UTC"};</script>
 <!-- Built by build-suite.js. Do not hand-edit: change the file under src/ (or the
      zone map generator in its own folder) and re-run `node build-suite.js`. -->
 <style>
@@ -6198,22 +6198,6 @@ html.feel-plain .d0-win{ display:none !important; }
 html.feel-still .e1-crip, html.feel-still .e1-spark{ animation:none; }
 @media (prefers-reduced-motion: reduce){ .e1-crip, .e1-spark{ animation:none; } }
 </style>
-<style data-suite="cinder-ze10-dials">/* E-10 · S.P.E.C.I.A.L. as dials (src/cinder-ze10-dials.js): seven round gauges on the sheet, and the skill list under a tapped one */
-.e10-dials{ margin:4px 10px 8px; }
-.e10-row{ display:grid; grid-template-columns:repeat(7, 1fr); gap:4px; max-width:560px; }
-.e10-d{ display:flex; flex-direction:column; align-items:center; min-height:44px; padding:2px 0; border:1px solid transparent; border-radius:8px; background:transparent; color:#f2e6c8; cursor:pointer; font:inherit; }
-.e10-d.on{ border-color:#e8a33a; }
-.e10-d svg{ width:100%; max-width:56px; height:auto; }
-.e10-d b{ font-size:var(--fs-xs); letter-spacing:.1em; color:#bfae8a; }
-.e10-track{ stroke:#3a3129; stroke-width:4; stroke-linecap:round; }
-.e10-fill{ stroke:#e8a33a; stroke-width:4; stroke-linecap:round; }
-.e10-n{ fill:#f2e6c8; font-size:var(--fs-md); font-weight:700; }
-.e10-pick{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:6px; }
-.e10-pick button{ min-height:44px; padding:0 10px; border:1px solid #5a4a36; border-radius:8px; background:#2b241d; color:#f2e6c8; font:inherit; cursor:pointer; }
-.e10-pick button.own{ border-color:#9C7A3C; }
-.e10-pick small{ color:#bfae8a; }
-@media (prefers-reduced-motion:no-preference){ .e10-fill{ transition:none; } }
-</style>
 <style data-suite="cinder-ze13-changed">/* E-13 · What changed (src/cinder-ze13-changed.js): the strip at the top of the sheet; one fade, none under Reduce motion */
 .e13-changed{ margin:4px 10px 8px; padding:6px 10px; border:1px solid rgba(156,122,60,.55); border-radius:10px; background:rgba(34,28,23,.92); color:#f2e6c8; }
 .e13-h{ display:block; font-size:var(--fs-xs); letter-spacing:.08em; text-transform:uppercase; color:#bfae8a; margin-bottom:2px; }
@@ -8995,6 +8979,13 @@ body.view-cinder:not([data-cl-tab="fight"]) #cl-jab,
 body.view-cinder:not([data-cl-tab="fight"]) #cl-grp,
 body.view-cinder:not([data-cl-tab="fight"]) #cl-flog{ display:none !important; }
 </style>
+<style data-suite="cinder-zz87-nosimple">/* Z087 (Howl, game day 12-09): "Simple view breaks the sheet. Remove that bottom + the top section with the stats + skills."
+   The Simple view's switch, its panel and its Settings row are gone from the page (the view itself is never on: cinder-zv-simple.js);
+   the dials of the top section went with their file (cinder-ze10-dials). */
+/* ...and, on Howl's screenshot of it the same evening ("This section should not exist. Remove it"), the rest of that top band:
+   the Sheet depth switch and the one-line summary under it. */
+#sv-switch, #sv-panel, #sv-bulk, #e10-dials, #e9-depth, #e16-summary{ display:none !important; }
+</style>
 <style data-suite="spark-0-switches">/* Z075 §4: Settings › Sparks (src/spark-0-switches.js) */
 #zs-menu .spark-meta{ display:block; font-size:var(--fs-sm, 12px); opacity:.75; letter-spacing:.04em; }
 #zs-menu .spark-status{ display:block; font-style:italic; }
@@ -9674,7 +9665,7 @@ html.s055-nopull, html.s055-nopull body{ overscroll-behavior-y:contain; }
 <header class="suite-bar" role="tablist" aria-label="Modes">
   <div class="suite-brand"><b>Helena Suite</b><span>Alt+1&hellip;9, Alt+0 to switch</span></div>
   <!-- Z037 H: the room (a button to the rail's Table box), Rejoin while Solo, and this page's build -->
-  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-09 22:20 UTC">4e1d845c</small></div>
+  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-09 23:31 UTC">b896f39a</small></div>
     <button class="suite-mode" role="tab" id="mode-suite-fight" data-mode="fight" aria-controls="suite-stage" aria-selected="true">Fight<small>Turn order</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-map" data-mode="map" aria-controls="suite-stage" aria-selected="false">Maps<small>The zone map</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-enc" data-mode="enc" aria-controls="suite-stage" aria-selected="false">Encounter<small>Encounter builder, stat blocks</small></button>
@@ -50924,7 +50915,7 @@ $("cs-mode-go").onclick = function(){ modePress(); };
 /* wave 16 skeptic: holds() — a re-run of the closure (a room's lost or refused push) adds the sheet once, not twice */
 /* OV4 (R.261 A; fixed on the Z069 day shift): a sheet made here starts in the Simple view.  Set here and not in blankChar, whose
    fields normalise() copies onto every sheet missing them - which turned every existing sheet's Simple view on at load. */
-$("cs-add").onclick = function(){ var c = blankChar(); c.name = "New character"; c.simple = true; S.update(function(m){ if(!holds(m, c.id)) m.chars.push(CH.sceneStamp(c, m)); }); select(c.id); $("cs-name").focus(); };
+$("cs-add").onclick = function(){ var c = blankChar(); c.name = "New character"; S.update(function(m){ if(!holds(m, c.id)) m.chars.push(CH.sceneStamp(c, m)); }); select(c.id); $("cs-name").focus(); };
 $("cs-dup").onclick = function(){ var c = me(); if(!c) return; var d = clone(c); d.id = uid(); d.name = c.name + " copy"; S.update(function(m){ if(!holds(m, d.id)) m.chars.push(CH.sceneStamp(d, m)); }); select(d.id); };
 $("cs-del").onclick = function(){
   var c = me(); if(!c) return;
@@ -97443,9 +97434,9 @@ last = get(); follow();
      piece).  Wrapped: its errors cannot stop a roll, a save or a join.  window.HELENA_DEPTH = { now(), set(depth) } */
 (function(){
   "use strict";
-  var W = window, D = document, KEY = "helena-sheet-depth", OPTS = [["simple", "Simple"], ["standard", "Standard"], ["full", "Full"]];
+  var W = window, D = document, KEY = "helena-sheet-depth", OPTS = [["standard", "Standard"], ["full", "Full"]];   /* Z087: no Simple (Howl 12-09) */
   function safe(fn){ try{ return fn(); }catch(e){ return null; } }
-  function now(){ var v = safe(function(){ return W.localStorage.getItem(KEY); }); return v === "simple" || v === "full" ? v : "standard"; }
+  function now(){ var v = safe(function(){ return W.localStorage.getItem(KEY); }); return "standard"; }   /* Z087: the whole switch is gone (Howl 12-09: "This section should not exist"), so no device is left in Full */
   function set(v){ if(!OPTS.some(function(o){ return o[0] === v; })) return false; safe(function(){ W.localStorage.setItem(KEY, v); }); sig = ""; safe(paint); safe(function(){ W.CINDER_SIMPLE && W.CINDER_SIMPLE.paint && W.CINDER_SIMPLE.paint(); }); return true; }
   var sig = "";
   function paint(){
@@ -97652,70 +97643,6 @@ last = get(); follow();
     return '<span class="e8-port" style="--e8-bg:' + esc(tint || "#5a6a5a") + '">' + svg(c, { viewBox:"3 0 18 18", cls:"e8-svg", tap:false, noArmour:!!o.noArmour }) + "</span>";
   }
   W.HELENA_BODY = { svg:svg, portrait:portrait, states:states, family:family, parts:PARTS, label:LABEL, pa:paInfo, wounds:woundsOf, zone:zone };
-})();
-</script>
-<script data-suite="cinder-ze10-dials">/* E-10 · S.P.E.C.I.A.L. AS DIALS (THE HELENA BIBLE, Book E, W3; taken from the shelf 2026-12-05, night shift).  SHOW.
-   "The seven attributes as seven round gauges, each with its number.  Tap one to roll it with a skill."
-   - On the character sheet (both views, under E-09's depth switch), the open sheet's seven attributes as seven round gauges: the
-     arc filled to the attribute's own number out of 10 (more is drawn past 10), the number in the middle, the letter under it.  The
-     numbers are the sheet's own (special).
-   - Tap a dial: a small list of skills, that attribute's own skills first (the sheet library's skill list and attributes, Guide
-     p.ccxcii), each with its rank and a star when tagged; a skill opens the dice drawer's own test with that attribute and skill
-     (HELENA_ROLL.open, as the sheet's other tests do).  The drawer fills in the target number and asks the difficulty as it always
-     does.
-   - It reads; the test is the drawer's.  A Feel piece: under #plain the dials are not drawn.  Wrapped: its errors cannot stop a
-     roll, a save or a join.  window.HELENA_DIALS = { roll(charId, attr, skill) } */
-(function(){
-  "use strict";
-  var W = window, D = document;
-  var CODE = { S:"STR", P:"PER", E:"END", C:"CHA", I:"INT", A:"AGI", L:"LCK" }, ORDER = ["S", "P", "E", "C", "I", "A", "L"];
-  var NAME = { S:"Strength", P:"Perception", E:"Endurance", C:"Charisma", I:"Intelligence", A:"Agility", L:"Luck" };
-  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
-  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-  function plain(){ var f = W.HELENA_FEEL; return !!(f && f.plain); }
-  function me(){ var id = safe(function(){ return W.HELENA_CHAR.current(); }); return id == null ? null : (safe(function(){ return W.SUITE_STATE.get().chars; }) || []).filter(function(c){ return c && String(c.id) === String(id); })[0] || null; }
-  function skills(){ var l = safe(function(){ return W.HELENA_CHAR.SKILLS; }); return Array.isArray(l) ? l : []; }
-  function roll(charId, attr, skill){
-    var RL = W.HELENA_ROLL, c = (safe(function(){ return W.SUITE_STATE.get().chars; }) || []).filter(function(x){ return x && String(x.id) === String(charId); })[0];
-    if(!RL || typeof RL.open !== "function" || !c) return { ok:false, note:"The dice drawer is not on this page." };
-    var r = RL.open({ kind:"test", source:"Sheet dial", id:"dial-" + charId + "-" + Date.now().toString(36), charId:String(charId),
-      attacker:{ id:String(charId), kind:"char", ref:String(charId), name:c.name || "" }, attr:attr, skill:skill });
-    safe(function(){ if(W.CINDER && W.CINDER.on()) W.CINDER.tab("dice"); else W.SUITE_SHELL.show("dice"); });
-    return r && r.ok === false ? r : { ok:true };
-  }
-  function arc(v){
-    var f = Math.max(0, Math.min(1, v / 10)), a0 = -220, a1 = 40, a = a0 + (a1 - a0) * f;
-    function pt(deg){ var r = deg * Math.PI / 180; return [20 + 15 * Math.cos(r), 20 + 15 * Math.sin(r)]; }
-    var A = pt(a0), B = pt(a), C = pt(a1), big = (a - a0) > 180 ? 1 : 0;
-    return '<path d="M' + A[0].toFixed(2) + " " + A[1].toFixed(2) + " A15 15 0 1 1 " + C[0].toFixed(2) + " " + C[1].toFixed(2) + '" class="e10-track" fill="none"/>' +
-      (f > 0 ? '<path d="M' + A[0].toFixed(2) + " " + A[1].toFixed(2) + " A15 15 0 " + big + " 1 " + B[0].toFixed(2) + " " + B[1].toFixed(2) + '" class="e10-fill" fill="none"/>' : "");
-  }
-  var sig = "", picking = "";
-  function paint(){
-    var f = D.getElementById("fold-char"), c = plain() ? null : me(), el = D.getElementById("e10-dials");
-    if(!f || !c || !c.special){ if(el) el.parentNode.removeChild(el); sig = ""; return; }
-    if(!el){ el = D.createElement("div"); el.id = "e10-dials"; el.className = "e10-dials";
-      el.addEventListener("click", function(e){ safe(function(){ var b = e.target && e.target.closest ? e.target.closest("[data-e10], [data-e10s]") : null; if(!b) return;
-        var cc = me(); if(!cc) return;
-        if(b.hasAttribute("data-e10")){ var k = b.getAttribute("data-e10"); picking = picking === k ? "" : k; sig = ""; paint(); return; }
-        var sk = b.getAttribute("data-e10s"); if(sk === "x"){ picking = ""; sig = ""; paint(); return; }
-        roll(cc.id, CODE[picking], sk); picking = ""; sig = ""; paint(); }); }); sig = ""; }
-    var dep = D.getElementById("e9-depth"), bar = f.querySelector(":scope > .suite-fold-bar"), after = dep && dep.parentNode === f ? dep : bar;
-    if(after) W.HELENA_SLOT.after(el, after); else if(el.parentNode !== f) f.insertBefore(el, f.firstChild);
-    var sp = c.special, sk = c.skills || {}, g = JSON.stringify([c.id, sp, picking, picking ? sk : null]); if(g === sig) return; sig = g;
-    var h = '<div class="e10-row" role="group" aria-label="S.P.E.C.I.A.L.">' + ORDER.map(function(k){ var v = Math.round(+sp[k] || 0);
-      return '<button type="button" class="e10-d' + (picking === k ? " on" : "") + '" data-e10="' + k + '" aria-label="' + NAME[k] + " " + v + ': roll it with a skill" title="' + NAME[k] + '"><svg viewBox="0 0 40 40" aria-hidden="true">' + arc(v) +
-        '<text x="20" y="25" text-anchor="middle" class="e10-n">' + v + '</text></svg><b>' + k + "</b></button>"; }).join("") + "</div>";
-    if(picking){
-      var code = CODE[picking], list = skills().map(function(s){ return { n:String(s[0]), a:String(s[1] || "") }; });
-      list.sort(function(a, b){ return (a.a === code ? 0 : 1) - (b.a === code ? 0 : 1) || a.n.localeCompare(b.n); });
-      h += '<div class="e10-pick"><span>' + NAME[picking] + " + </span>" + list.map(function(s){ var r = sk[s.n] || {}; return '<button type="button" data-e10s="' + esc(s.n) + '" class="' + (s.a === code ? "own" : "") + '">' + (r.tag ? "★ " : "") + esc(s.n) + " <small>" + (+r.rank || 0) + "</small></button>"; }).join("") +
-        '<button type="button" data-e10s="x">Cancel</button></div>';
-    }
-    el.innerHTML = h;
-  }
-  setInterval(function(){ safe(paint); }, 800);
-  W.HELENA_DIALS = { roll:function(id, a, s){ return safe(function(){ return roll(id, a, s); }) || { ok:false }; } };
 })();
 </script>
 <script data-suite="cinder-ze13-changed">/* E-13 · WHAT CHANGED (THE HELENA BIBLE, Book E, W3; taken from the shelf 2026-12-05, night shift).  SHOW.
@@ -113029,6 +112956,7 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
   /* Z079 C7 (12-09): the first ship after 11-29 carries the whole backlog, the things a player sees first at the top.  A new id,
      so every device shows it once per session as before. */
   var RELEASE = { id:"ship-2026-12-09", name:"New since the last game", lines:[
+    "The band at the top of the Character tab is gone: the Simple view, the Simple / Standard / Full switch, the status line and the stat dials.",
     "An attack with no target named (a grenade at a zone) rolls at the attacker's own number. The buff and morale cards leave when the fight ends. The trailer restarts; Sound off silences everything. The header shows the real scene number, and the Fight tab's cards no longer linger over other tabs.",
     "The why folds and long hints are gone from every pane. Junk has a count and a Salvage button on the party ledger. Tap the portrait square on a sheet to add a picture: it becomes that character's token. Rads and exhaustion show on a character's tab only when above 0.",
     "Ending combat clears burning, Aim and Defend. Tap the AP box to change either pool. Everyone can edit, take control of or remove any sheet. The envelope is now Tell Claude.",
@@ -113366,7 +113294,10 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
 
   /* ================================================================ THE SIMPLE VIEW */
   var more = {};   /* "More" pressed for a sheet, on this device: the whole sheet until the sheet changes */
-  function on(id){ var c = charOf(id); if(!c) return false; if(c.simple === true) return true;
+  /* Z087 (Howl, game day 12-09: "Simple view breaks the sheet. Remove that"): the Simple view is never on - not from a sheet's own
+     flag, not from the depth switch (which no longer offers it).  Its switch and the Settings row are hidden (cinder-zz87-nosimple.css). */
+  function on(id){ return false; }
+  function onWas(id){ var c = charOf(id); if(!c) return false; if(c.simple === true) return true;
     /* E-09 (W3, 12-05): this device's sheet depth (src/cinder-ze09-depth.js) - "simple" shows this view without writing the sheet */
     try{ var DP = window.HELENA_DEPTH; return typeof DP === "object" && !!DP && DP.now() === "simple"; }catch(e){ return false; } }
   function set(id, v){
