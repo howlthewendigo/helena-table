@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helena Suite — Fallout 2d20 table tools</title>
-<script data-suite="build">window.SUITE_BUILD={id:"9aa2e9b5",at:"2026-12-09 20:03 UTC"};</script>
+<script data-suite="build">window.SUITE_BUILD={id:"4e1d845c",at:"2026-12-09 22:20 UTC"};</script>
 <!-- Built by build-suite.js. Do not hand-edit: change the file under src/ (or the
      zone map generator in its own folder) and re-run `node build-suite.js`. -->
 <style>
@@ -7216,7 +7216,7 @@ g.zm-tok.char.i16-droop{ opacity:.85; } g.zm-tok.char.i16-hollow{ opacity:.7; }
 .j1-icon{ position:absolute; top:22px; width:36px; height:27px; image-rendering:pixelated; filter:drop-shadow(0 2px 0 rgba(0,0,0,.4)); }
 .j1-ends{ display:flex; justify-content:space-between; gap:8px; margin-top:4px; font-size:var(--fs-sm); }
 .j1-ends span{ opacity:.8; text-align:center; }
-#j3-strip{ position:fixed; left:0; right:0; bottom:0; z-index:9200; display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; padding:5px 12px; background:rgba(14,12,8,.94);
+#j3-strip{ position:fixed; left:0; right:0; bottom:0; z-index:9200; display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; padding:5px 12px 5px 84px; /* Z086: clear of the small clock in the corner */ background:rgba(14,12,8,.94);
   border-top:1px solid var(--feel-ft, #b08a3e); color:#efe6d0; font-size:var(--fs-sm); pointer-events:auto; }
 #j3-strip[hidden]{ display:none; }
 .j3-where{ margin-right:auto; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
@@ -8571,8 +8571,8 @@ html.tw-open body{overflow:hidden}
 @media (max-width:700px){
   .tw-veil{padding:0}
   .tw-card{max-width:none;min-height:100%;border-radius:0;padding:10px var(--sp-4)}
-  .tw-row input{width:100%}
-  .tw-row label{flex:1 1 40%}
+  .tw-row input{width:100%;min-width:0;box-sizing:border-box}
+  .tw-row label{flex:1 1 40%;min-width:0}
   .tw-t{font-size:var(--fs-sm)}
 }
 .tw-story{margin:var(--sp-3) 0 var(--sp-1);font-style:italic;line-height:1.5}
@@ -8986,6 +8986,14 @@ details.cs-why, details.why, details.zm-why, details.tt-why, details.gp-why, #tv
 .cs-tab small.cs-tab-x{ color:var(--amber, #e0a030); }
 /* the turn order's note holds only a "why" during a round; it keeps a width, because the "what can I do" strip (B-15) stands on it */
 #tt-note{ min-width:1px; }
+</style>
+<style data-suite="cinder-zz86-tabs">/* Z086 (Howl, game day 12-09: "glitchy UI"): the Fight tab's floating cards are put away by their own timers (every 1.5 s), so for
+   a second or two after leaving Fight they lay over the next tab's heading (the Overseer's quick box over "Character", the token-group
+   card over the Road).  Off the Fight tab they are hidden at once; their own code still decides when they show on it. */
+body.view-cinder:not([data-cl-tab="fight"]) #cl-quick,
+body.view-cinder:not([data-cl-tab="fight"]) #cl-jab,
+body.view-cinder:not([data-cl-tab="fight"]) #cl-grp,
+body.view-cinder:not([data-cl-tab="fight"]) #cl-flog{ display:none !important; }
 </style>
 <style data-suite="spark-0-switches">/* Z075 §4: Settings › Sparks (src/spark-0-switches.js) */
 #zs-menu .spark-meta{ display:block; font-size:var(--fs-sm, 12px); opacity:.75; letter-spacing:.04em; }
@@ -9666,7 +9674,7 @@ html.s055-nopull, html.s055-nopull body{ overscroll-behavior-y:contain; }
 <header class="suite-bar" role="tablist" aria-label="Modes">
   <div class="suite-brand"><b>Helena Suite</b><span>Alt+1&hellip;9, Alt+0 to switch</span></div>
   <!-- Z037 H: the room (a button to the rail's Table box), Rejoin while Solo, and this page's build -->
-  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-09 20:03 UTC">9aa2e9b5</small></div>
+  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-09 22:20 UTC">4e1d845c</small></div>
     <button class="suite-mode" role="tab" id="mode-suite-fight" data-mode="fight" aria-controls="suite-stage" aria-selected="true">Fight<small>Turn order</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-map" data-mode="map" aria-controls="suite-stage" aria-selected="false">Maps<small>The zone map</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-enc" data-mode="enc" aria-controls="suite-stage" aria-selected="false">Encounter<small>Encounter builder, stat blocks</small></button>
@@ -72810,6 +72818,14 @@ panel.addEventListener("click", function(e){
 panel.addEventListener("change", function(e){
   var id = e.target && e.target.id;
   if(!id) return;
+  /* Z086 (game day 12-09, a fake fight on the party's own sheets): a declared roll keeps its roller.  The "current character" follow
+     (cinder-z2-current.js) switched this box to the open sheet a moment after a declaration opened, and the boxes took that sheet's
+     numbers: Tania's grenade at a zone (no target named, so the difficulty is pressed by hand) rolled at Zoe's 4, not her own 16. */
+  if(id === "gp-who" && decl && !e.isTrusted){
+    /* a stat block's declaration has no sheet: its box stays "by hand" (the Wizard's rifle showed Zoe's PER 4 over its own 12) */
+    var dwho = (decl.charId && charById(decl.charId)) ? String(decl.charId) : "";
+    if($("gp-who").value !== dwho){ $("gp-who").value = dwho; return; }
+  }
   if(id === "gp-who"){ fillWeapons(); luckBox(); fromSheet("gp-"); var aok = $("gp-attr-ok"); if(aok) aok.checked = false; }   /* CMD Z016: the OK leaves with the sheet */
   if(id === "gp-a-who"){ fromSheet("gp-a-"); }
   if(id === "gp-skill" || id === "gp-skillx"){ var a = attrFor(fv("gp-", "skill")); if(a) fld("gp-", "attr").value = a; fromSheet("gp-"); }
@@ -87776,10 +87792,17 @@ function tokenDrop(id){
 function beforeFight(people){
   var p = C.poolOf(tools(state()).ledger);
   if(!p.tokens.length) return { ok:true, opened:false, note:"No buffs are waiting." };
-  prompt.open = true; prompt.people = Array.isArray(people) ? people.slice(0, 20) : null; prompt.fight = true; prompt.msg = "";
+  prompt.open = true; prompt.people = Array.isArray(people) ? people.slice(0, 20) : null; prompt.fight = true; prompt.msg = ""; prompt.seen = false;
   paintPrompt();
   return { ok:true, opened:true };
 }
+/* Z086 (game day 12-09): the "before the fight" prompt was still up, veil and all, after End combat.  Once its fight has been seen
+   running and is over, it closes itself; the buffs are kept, as "Keep the rest for later" keeps them. */
+try{ setInterval(function(){
+  if(!prompt.open || !prompt.fight) return;
+  var f = false; try{ f = inFight(); }catch(e){ return; }
+  if(f) prompt.seen = true; else if(prompt.seen) closePrompt();
+}, 1000); }catch(e){}
 function openBuffs(){
   if(inFight()) return { ok:false, note:"Buffs are used in the prompt before a fight, not in one." };
   prompt.open = true; prompt.people = null; prompt.fight = false; prompt.msg = "";
@@ -89444,7 +89467,8 @@ function refresh(){
   if(pl && byKey(cur) && byKey(cur).gm) tab("fight");
   if(!pill.getAttribute("data-wired")){
     var n = 1; try{ n = W.SUITE_LOG && typeof W.SUITE_LOG.session === "function" ? W.SUITE_LOG.session() : 1; }catch(e){}
-    var pt = "Session " + (n || 1) + " · Scene 1"; if(pill.textContent !== pt) pill.textContent = pt;
+    var scn = 1; try{ scn = +(((W.SUITE_STATE.get().tools || {}).scene || {}).n) || 1; }catch(e){}   /* Z086: the table's own scene number, as Classic's Clock says it; it read "Scene 1" always */
+    var pt = "Session " + (n || 1) + " · Scene " + scn; if(pill.textContent !== pt) pill.textContent = pt;
   }
 }
 
@@ -90244,6 +90268,7 @@ function paint(force){
            "|" + document.body.getAttribute("data-cl-tab") +   /* Z038: a tab change repaints (the monster card is the Fight tab's) */
            "|" + desk() + "|" + ledgerOpen() + "|" + mtcPop +     /* CMD Z041: a phone/desktop crossing, the Ledger shown or shut, a pop-out */
            "|" + poolSig() + "|" + adrenSig();                                         /* Z051 P1 (lane pool): the party's bowls, shown beside the party AP */
+  s2 += "|" + (S().chars || []).map(function(c){ return c && c.portrait ? String(c.portrait).length : 0; }).join(",");   /* Z086: a new picture repaints the discs */
   var sv = svg();
   if(force || s2 !== sig){ sig = s2; paintRibbon(); paintParty(); paintBar(); paintMtc(); }
   var dragging = false; try{ dragging = !!(window.SUITE_TOKENS && window.SUITE_TOKENS.dragging && window.SUITE_TOKENS.dragging()); }catch(e){}
@@ -93655,6 +93680,7 @@ last = get(); follow();
     var first = key === ""; key = k;
     if(first) return null;                                   /* the page opening mid-fight is not a turn beginning */
     var rows = s.rows || [], cur = rows.filter(function(r){ return r.id === s.cur; })[0], nx = rows.filter(function(r){ return r.id === s.next; })[0];
+    if(cur && mine(cur)){ var ob = D.getElementById("b2-next"); if(ob && ob.parentNode) ob.parentNode.removeChild(ob); }   /* Z086: my turn began - "you're next" is over */
     if(!nx || !mine(nx) || nx.id === s.cur) return null;
     banner(nx.name, cur ? cur.name : "");
     return nx.name;
@@ -93751,7 +93777,7 @@ last = get(); follow();
   function done(){ var o = safe(function(){ return JSON.parse(localStorage.getItem(KEY) || "{}"); }); return o && typeof o === "object" ? o : {}; }
   function mark(k){ safe(function(){ var o = done(); o[k] = Date.now(); var ks = Object.keys(o).sort(function(a, b){ return o[b] - o[a]; }).slice(0, 40), n = {}; ks.forEach(function(x){ n[x] = o[x]; }); localStorage.setItem(KEY, JSON.stringify(n)); }); }
   function plain(){ return !!safe(function(){ return W.HELENA_FEEL.plain; }) || !!safe(function(){ return W.matchMedia("(prefers-reduced-motion: reduce)").matches; }); }
-  function flick(){ safe(function(){ if(plain()) return; var F = W.HELENA_FEEL; if(F && F.prefs && F.prefs.snd === false) return;
+  function flick(){ safe(function(){ if(plain()) return; var F = W.HELENA_FEEL; if(F && typeof F.prefs === "function" && !F.prefs().snd) return;   /* Z086: prefs is a function; the Sound switch was never read */
     var A = W.AudioContext || W.webkitAudioContext; if(!A) return; var ac = flick.ac || (flick.ac = new A()), t = ac.currentTime;
     for(var i = 0; i < 3; i++){ var len = Math.floor(ac.sampleRate * 0.03), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
       for(var j = 0; j < len; j++) d[j] = (Math.random() * 2 - 1) * Math.pow(1 - j / len, 3);
@@ -93814,7 +93840,7 @@ last = get(); follow();
   function asked(){ var o = safe(function(){ return JSON.parse(localStorage.getItem(KEY) || "{}"); }); return o && typeof o === "object" ? o : {}; }
   function mark(k){ safe(function(){ var o = asked(); o[k] = Date.now(); var ks = Object.keys(o).sort(function(a, b){ return o[b] - o[a]; }).slice(0, 60), n = {}; ks.forEach(function(x){ n[x] = o[x]; }); localStorage.setItem(KEY, JSON.stringify(n)); }); }
   function plain(){ return !!safe(function(){ return W.HELENA_FEEL.plain; }) || !!safe(function(){ return W.matchMedia("(prefers-reduced-motion: reduce)").matches; }); }
-  function horn(){ safe(function(){ if(plain()) return; var F = W.HELENA_FEEL; if(F && F.prefs && F.prefs.snd === false) return;
+  function horn(){ safe(function(){ if(plain()) return; var F = W.HELENA_FEEL; if(F && typeof F.prefs === "function" && !F.prefs().snd) return;   /* Z086: prefs is a function; the Sound switch was never read */
     var A = W.AudioContext || W.webkitAudioContext; if(!A) return; var ac = horn.ac || (horn.ac = new A()), t = ac.currentTime, o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
     o.type = "sawtooth"; o.frequency.setValueAtTime(110, t); o.frequency.linearRampToValueAtTime(98, t + 0.7); f.type = "lowpass"; f.frequency.value = 700;
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.12, t + 0.08); g.gain.linearRampToValueAtTime(0, t + 0.8); o.connect(f); f.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.85); }); }
@@ -93853,8 +93879,11 @@ last = get(); follow();
   }
   function tick(){
     if(!on()){ var o = D.getElementById("b22-card"); if(o) o.remove(); showing = null; return; }
-    var T = W.HELENA_TURN; if(!T || !T.retreat || showing) return;
-    var s = safe(function(){ return T.cinder.snap(); }); if(!s || s.phase === "idle" || !s.gm) return;
+    var T = W.HELENA_TURN; if(!T || !T.retreat) return;
+    var s = safe(function(){ return T.cinder.snap(); });
+    if(s && s.phase === "idle"){ var o2 = D.getElementById("b22-card"); if(o2){ o2.remove(); showing = null; } return; }   /* Z086: the fight ended with the question still up */
+    if(showing) return;
+    if(!s || !s.gm) return;
     var f = safe(function(){ return T.fightNow(); }) || {}, a = asked();
     var hit = groups().filter(function(x){ return x.total >= 2 && x.inOrder > 0 && x.down * 2 >= x.total && !a[String(f.id || "?") + ":" + x.ref]; })[0];
     if(!hit) return;
@@ -94597,7 +94626,7 @@ last = get(); follow();
       if(used[key] || (name && t.indexOf(name) < 0)) return; var m = /(\d+)\s+past DR/.exec(t); if(m) out = { n:+m[1], key:key }; });
     return out;
   }
-  function thud(){ safe(function(){ if(plain()) return; var F = W.HELENA_FEEL; if(F && F.prefs && F.prefs.snd === false) return;
+  function thud(){ safe(function(){ if(plain()) return; var F = W.HELENA_FEEL; if(F && typeof F.prefs === "function" && !F.prefs().snd) return;   /* Z086: prefs is a function; the Sound switch was never read */
     var A = W.AudioContext || W.webkitAudioContext; if(!A) return; var ac = thud.ac || (thud.ac = new A()), t = ac.currentTime + 0.42, o = ac.createOscillator(), g = ac.createGain();
     o.type = "sine"; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.22); g.gain.setValueAtTime(0.3, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
     o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.32); }); }
@@ -94662,7 +94691,7 @@ last = get(); follow();
   function overseer(){ var s = safe(function(){ return Y().status(); }) || {}; if(!s.connected) return true; return !!s.gm || !(safe(function(){ return Y().peers(); }) || []).some(function(p){ return p.gm; }); }
   function fromOverseer(actor){ var s = safe(function(){ return Y().status(); }) || {}; if(!s.connected || actor === s.me) return overseer();
     return (safe(function(){ return Y().peers(); }) || []).some(function(p){ return p.id === actor && p.gm; }); }
-  function note(){ safe(function(){ var F = W.HELENA_FEEL; if(F && F.prefs && F.prefs.snd === false) return;
+  function note(){ safe(function(){ var F = W.HELENA_FEEL; if(F && typeof F.prefs === "function" && !F.prefs().snd) return;   /* Z086: prefs is a function; the Sound switch was never read */
     var A = W.AudioContext || W.webkitAudioContext; if(!A) return; var ac = note.ac || (note.ac = new A()), t = ac.currentTime, out = ac.createGain(), f = ac.createBiquadFilter();
     f.type = "lowpass"; f.frequency.value = 900; out.gain.setValueAtTime(0, t); out.gain.linearRampToValueAtTime(0.16, t + 0.6); out.gain.setValueAtTime(0.16, t + 2.2); out.gain.linearRampToValueAtTime(0, t + 3);
     out.connect(f); f.connect(ac.destination);
@@ -98837,7 +98866,8 @@ last = get(); follow();
     box.addEventListener("pointerdown", press);
     D.addEventListener("keydown", key, true);
   }
-  function key(e){ if(!box) return; if(e.key === "Escape"){ e.preventDefault(); close(); return; } if(!box.classList.contains("menu")){ e.preventDefault(); press(); } }
+  function key(e){ if(!box) return; if(D.getElementById("trl9")) return;   /* Z086: the trailer is open over the title; its keys are its own */
+    if(e.key === "Escape"){ e.preventDefault(); close(); return; } if(!box.classList.contains("menu")){ e.preventDefault(); press(); } }
   /* Z082 (Howl, 12-09): the table this page carries, "" in the product file: a new device joins it with no link */
   function ours(){ return W.HELENA_JOINCARD && W.HELENA_OUR_TABLE ? String(W.HELENA_OUR_TABLE) : ""; }
   var woke = false;
@@ -99686,7 +99716,9 @@ W.HELENA_GEAR = { core:core, suggestFor:suggestFor, accept:accept, sellList:sell
 (function(){
   "use strict";
   var box = null, body = null, shut = null;
-  function on(){ return !!(document.body && document.body.classList.contains("view-cinder")) && document.body.getAttribute("data-cl-tab") === "fight"; }
+  /* Z086 (game day 12-09): the card is the Overseer's (it regroups the map's tokens); on a player's device in a room it only covered the map */
+  function player(){ try{ var st = window.SUITE_SYNC && window.SUITE_SYNC.status(); return !!(st && st.connected && !st.gm); }catch(e){ return false; } }
+  function on(){ return !!(document.body && document.body.classList.contains("view-cinder")) && document.body.getAttribute("data-cl-tab") === "fight" && !player(); }
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]; }); }
   function groups(){
     var E = window.HELENA_ENC, G = window.HELENA_TOKGROUP, out = [];
@@ -102108,7 +102140,8 @@ W.HELENA_JOIN = { linkFor:linkFor, list:listVeil, remembered:function(){ return 
   function stock(m, p){
     var L = (m.tools && m.tools.ledger) || {}, fuel = null;
     if(p && p.vid) fuel = safe(function(){ return W.HELENA_VEH.fuel(p.vid); });
-    return { food:+L.food || 0, water:+L.water || 0, fuel:fuel == null ? null : +fuel };
+    var P = (L.pool && typeof L.pool === "object") ? L.pool : L;   /* Z086: the bowls live at ledger.pool; the summary read the ledger's root and said "0 Food and 0 Water used" */
+    return { food:+P.food || 0, water:+P.water || 0, fuel:fuel == null ? null : +fuel };
   }
   function fights(since){
     var ls = safe(function(){ return W.SUITE_LOG.lines(); }) || [];
@@ -111282,6 +111315,7 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
   /* Z079 C7 (12-09): the first ship after 11-29 carries the whole backlog, the things a player sees first at the top.  A new id,
      so every device shows it once per session as before. */
   var RELEASE = { id:"ship-2026-12-09", name:"New since the last game", lines:[
+    "An attack with no target named (a grenade at a zone) rolls at the attacker's own number. The buff and morale cards leave when the fight ends. The trailer restarts; Sound off silences everything. The header shows the real scene number, and the Fight tab's cards no longer linger over other tabs.",
     "The why folds and long hints are gone from every pane. Junk has a count and a Salvage button on the party ledger. Tap the portrait square on a sheet to add a picture: it becomes that character's token. Rads and exhaustion show on a character's tab only when above 0.",
     "Ending combat clears burning, Aim and Defend. Tap the AP box to change either pool. Everyone can edit, take control of or remove any sheet. The envelope is now Tell Claude.",
     "Fixed: joining always shows the table's real characters, the background noise is off, and the header and Character tab hold still.",
@@ -112205,7 +112239,7 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
   function musicOn(){ if(muted || !audio()) return; if(AC.state === "suspended") AC.resume(); nextT = AC.currentTime + .05; clearInterval(musicTimer); musicTimer = setInterval(pump, 60); }
   function musicOff(){ clearInterval(musicTimer); musicTimer = null; }
   /* the radio and ambience duck while the trailer plays (R-12's own door when it is there), and come back after */
-  function duck(on){ safe(function(){ if(W.HELENA_FEEL && typeof W.HELENA_FEEL.duck === "function") W.HELENA_FEEL.duck("trailer", on); }); }
+  function duck(on){ safe(function(){ if(W.HELENA_TITLE && typeof W.HELENA_TITLE.duck === "function") W.HELENA_TITLE.duck(on ? .05 : 1); }); }   /* Z086: the door is HELENA_TITLE.duck; the radio played under the trailer */
 
   /* ---------------------------------------------------------------- the player */
   var $ = function(id){ return root ? root.querySelector("#" + id) : null; };
@@ -112236,8 +112270,9 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
     [].forEach.call($("trl-bar").children, function(b, i){ var st = startOf(i), u = b.querySelector("u"); b.classList.toggle("done", x >= st + SCENES[i].d); u.style.width = i === a.i ? Math.min(100, (x - st) / SCENES[i].d * 100) + "%" : ""; });
     var sec = Math.floor(x); $("trl-time").textContent = Math.floor(sec / 60) + ":" + ("0" + (sec % 60)).slice(-2);
   }
-  function frame(now){ if(!playing) return; t += (now - last) / 1000; last = now; if(t >= TOTAL){ t = TOTAL - .001; show(t); pause(); var r = $("trl-again"); if(r) r.hidden = false; return; } show(t); raf = requestAnimationFrame(frame); }
-  function go(){ if(t >= TOTAL - .01){ t = 0; cur = -1; curShot = null; beat = 0; } var r = $("trl-again"); if(r) r.hidden = true; playing = true; last = performance.now(); musicOn(); var b = $("trl-toggle"); b.textContent = "Pause"; b.setAttribute("aria-label", "Pause"); show(t); raf = requestAnimationFrame(frame); }
+  function frame(now){ if(!playing) return; t += Math.max(0, now - last) / 1000; last = now; if(t >= TOTAL){ t = TOTAL - .001; show(t); pause(); var r = $("trl-again"); if(r) r.hidden = false; return; } show(t); raf = requestAnimationFrame(frame); }
+  function go(){ cancelAnimationFrame(raf);   /* Z086: Restart while playing left the old frame pending; it ran with an older clock and the time went negative */
+    if(t >= TOTAL - .01){ t = 0; cur = -1; curShot = null; beat = 0; } var r = $("trl-again"); if(r) r.hidden = true; playing = true; last = performance.now(); musicOn(); var b = $("trl-toggle"); b.textContent = "Pause"; b.setAttribute("aria-label", "Pause"); show(t); raf = requestAnimationFrame(frame); }
   function pause(){ playing = false; cancelAnimationFrame(raf); musicOff(); var b = $("trl-toggle"); if(b){ b.textContent = "Play"; b.setAttribute("aria-label", "Play"); } }
   function seek(i){ t = startOf(i) + .01; cur = -1; curShot = null; show(t); if(!playing) go(); }
   function key(e){
