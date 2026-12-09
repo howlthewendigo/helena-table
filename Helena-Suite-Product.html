@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helena Suite — Fallout 2d20 table tools</title>
-<script data-suite="build">window.SUITE_BUILD={id:"595608e8",at:"2026-12-09 14:08 UTC"};</script>
+<script data-suite="build">window.SUITE_BUILD={id:"25a8855a",at:"2026-12-09 14:22 UTC"};</script>
 <!-- Built by build-suite.js. Do not hand-edit: change the file under src/ (or the
      zone map generator in its own folder) and re-run `node build-suite.js`. -->
 <style>
@@ -9654,7 +9654,7 @@ html.s055-nopull, html.s055-nopull body{ overscroll-behavior-y:contain; }
 <header class="suite-bar" role="tablist" aria-label="Modes">
   <div class="suite-brand"><b>Helena Suite</b><span>Alt+1&hellip;9, Alt+0 to switch</span></div>
   <!-- Z037 H: the room (a button to the rail's Table box), Rejoin while Solo, and this page's build -->
-  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-09 14:08 UTC">595608e8</small></div>
+  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-09 14:22 UTC">25a8855a</small></div>
     <button class="suite-mode" role="tab" id="mode-suite-fight" data-mode="fight" aria-controls="suite-stage" aria-selected="true">Fight<small>Turn order</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-map" data-mode="map" aria-controls="suite-stage" aria-selected="false">Maps<small>The zone map</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-enc" data-mode="enc" aria-controls="suite-stage" aria-selected="false">Encounter<small>Encounter builder, stat blocks</small></button>
@@ -71303,6 +71303,15 @@ function lockSec(id, isLocked, isDone){
   for(i = 0; i < n.length; i++) n[i].disabled = !!isLocked;
 }
 function paintTn(){
+  /* Z081 (12-09, Howl's hand press in Classic): a test declared from the Turn Order for ANOTHER character than the one the boxes
+     above still hold (the last roller's) rolls at its own target number (T.tn, step 4); the line here said the boxes' number
+     ("Target number 7 — PER 5 + Energy Weapons 2", Joel's) under Tania's declared attack.  It now says the test's own number and
+     whose it is.  Words only: the roll, its difficulty and its dice are untouched. */
+  if(T && T.tn != null && T.charId != null && String(T.charId) !== String($("gp-who").value || "")){
+    $("gp-tn").innerHTML = "Target number <b>" + T.tn + "</b> — " + esc(T.name || "the declared roller") + "'s own, from the declaration (step 4 rolls at it). " +
+      "<em>The boxes above still hold the last roller by hand and do not apply to this roll.</em>";
+    return;
+  }
   var s = spec(), tn = s.attrValue + s.skillRank, ca = s.complicationAt;
   var bits = "Target number <b>" + tn + "</b> — " + esc(s.attr) + " " + s.attrValue +
              " + " + esc(s.skill) + " " + s.skillRank +
