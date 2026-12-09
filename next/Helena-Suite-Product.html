@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helena Suite — Fallout 2d20 table tools</title>
-<script data-suite="build">window.SUITE_BUILD={id:"6e082e72",at:"2026-12-09 16:28 UTC"};</script>
+<script data-suite="build">window.SUITE_BUILD={id:"1494567c",at:"2026-12-09 19:20 UTC"};</script>
 <!-- Built by build-suite.js. Do not hand-edit: change the file under src/ (or the
      zone map generator in its own folder) and re-run `node build-suite.js`. -->
 <style>
@@ -5942,6 +5942,11 @@ html.feel-plain .b13-strip{ display:none !important; }
 .b14-pop ul{ margin:6px 0; padding-left:16px; } .b14-pop li.cant{ opacity:.45; } .b14-pop small{ opacity:.75; }
 @media (max-width:700px){ .b14-row small{ width:auto; } .b14-row small{ font-size:0; } .b14-row small::first-letter{ font-size:calc(var(--fs-xs) * 0.818); } .b14-btn{ min-height:44px; padding:2px 5px; } .b14-pop{ position:fixed; top:52px; left:8px; right:8px; width:auto; } }
 html.feel-plain .b14{ display:none !important; }
+/* Z084: the card's minus and plus for each pool */
+.b14-step{ display:grid; grid-template-columns:1fr 48px 64px 48px; align-items:center; gap:6px; margin-bottom:8px; } .b14-step span{ font-weight:600; }
+.b14-step b{ text-align:center; font-size:var(--fs-xl); color:#f0c060; } .b14-step.dm b{ color:#c9a6f0; }
+.b14-step button{ min-width:48px; min-height:48px; border:1px solid #8a7348; border-radius:8px; background:#3a3226; color:#fff4da; font-family:system-ui, sans-serif; font-weight:700; font-size:var(--fs-2xl); line-height:1; cursor:pointer; touch-action:manipulation; }
+.b14-step button:disabled{ opacity:.35; cursor:default; } .b14-step button:focus-visible{ outline:3px solid #ffd36b; outline-offset:2px; }
 </style>
 <style data-suite="cinder-zb15-cando">/* B-15 (Bible W2, shelf): What can I do? (cinder-zb15-cando.js). */
 .b15-strip{ margin:6px 0; padding:6px 8px; border:1px solid rgba(160,130,80,.45); border-radius:4px; background:rgba(15,13,10,.45); font:12px/1.2 system-ui, sans-serif; }
@@ -6208,17 +6213,6 @@ html.feel-still .e1-crip, html.feel-still .e1-spark{ animation:none; }
 .e10-pick button.own{ border-color:#9C7A3C; }
 .e10-pick small{ color:#bfae8a; }
 @media (prefers-reduced-motion:no-preference){ .e10-fill{ transition:none; } }
-</style>
-<style data-suite="cinder-ze11-skills">/* E-11 · Skills you can roll (src/cinder-ze11-skills.js): every skill a button, on the sheet */
-.e11-skills{ margin:4px 10px 8px; }
-.e11-skills summary{ cursor:pointer; min-height:32px; color:#f2e6c8; }
-.e11-skills summary small{ color:#bfae8a; font-size:var(--fs-xs); }
-.e11-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:6px; margin-top:6px; }
-.e11-grid button{ position:relative; display:flex; flex-direction:column; align-items:flex-start; min-height:44px; padding:4px 8px; border:1px solid #5a4a36; border-radius:8px; background:#2b241d; color:#f2e6c8; font:inherit; cursor:pointer; text-align:left; }
-.e11-grid button.tag{ border-color:#9C7A3C; }
-.e11-grid i{ position:absolute; top:3px; right:6px; color:#e8a33a; font-style:normal; }
-.e11-grid small{ color:#bfae8a; font-size:var(--fs-xs); }
-@media (max-width:600px){ .e11-grid{ grid-template-columns:repeat(2, 1fr); } }
 </style>
 <style data-suite="cinder-ze13-changed">/* E-13 · What changed (src/cinder-ze13-changed.js): the strip at the top of the sheet; one fade, none under Reduce motion */
 .e13-changed{ margin:4px 10px 8px; padding:6px 10px; border:1px solid rgba(156,122,60,.55); border-radius:10px; background:rgba(34,28,23,.92); color:#f2e6c8; }
@@ -9654,7 +9648,7 @@ html.s055-nopull, html.s055-nopull body{ overscroll-behavior-y:contain; }
 <header class="suite-bar" role="tablist" aria-label="Modes">
   <div class="suite-brand"><b>Helena Suite</b><span>Alt+1&hellip;9, Alt+0 to switch</span></div>
   <!-- Z037 H: the room (a button to the rail's Table box), Rejoin while Solo, and this page's build -->
-  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-09 16:28 UTC">6e082e72</small></div>
+  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-09 19:20 UTC">1494567c</small></div>
     <button class="suite-mode" role="tab" id="mode-suite-fight" data-mode="fight" aria-controls="suite-stage" aria-selected="true">Fight<small>Turn order</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-map" data-mode="map" aria-controls="suite-stage" aria-selected="false">Maps<small>The zone map</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-enc" data-mode="enc" aria-controls="suite-stage" aria-selected="false">Encounter<small>Encounter builder, stat blocks</small></button>
@@ -10037,20 +10031,17 @@ create policy rooms_delete on public.rooms for delete to authenticated
 drop policy if exists characters_select on public.characters;
 create policy characters_select on public.characters for select to authenticated
   using (public.is_room_member(room));
+-- Z084 (Howl, 2026-12-09): any member of the room writes, takes over or removes any sheet, whoever holds it.
 drop policy if exists characters_insert on public.characters;
 create policy characters_insert on public.characters for insert to authenticated
-  with check (public.is_room_member(room)
-              and (owner is null or owner = auth.uid() or public.is_room_gm(room) or public.is_room_helper(room)));
+  with check (public.is_room_member(room));
 drop policy if exists characters_update on public.characters;
 create policy characters_update on public.characters for update to authenticated
-  using (public.is_room_member(room)
-         and (owner is null or owner = auth.uid() or public.is_room_gm(room) or public.is_room_helper(room)))
-  with check (public.is_room_member(room)
-              and (owner is null or owner = auth.uid() or public.is_room_gm(room) or public.is_room_helper(room)));
+  using (public.is_room_member(room))
+  with check (public.is_room_member(room));
 drop policy if exists characters_delete on public.characters;
 create policy characters_delete on public.characters for delete to authenticated
-  using (public.is_room_member(room)
-         and (owner is null or owner = auth.uid() or public.is_room_gm(room) or public.is_room_helper(room)));
+  using (public.is_room_member(room));
 
 -- events: append-only for members, under their own name; the GM may clear them
 drop policy if exists events_select on public.events;
@@ -10460,7 +10451,7 @@ end $$;
     <span class="cs-gap"></span>
     <div class="cs-tools">
       <span class="cs-own" id="cs-owner" hidden></span>
-      <button class="cs-mini" id="cs-claim" hidden title="With no Overseer here, hold this sheet: only you can write it until you release it or leave">Hold</button>
+      <button class="cs-mini" id="cs-claim" hidden title="Play this sheet on this device, whoever has it now">Take control</button>
       <button class="cs-mini" id="cs-release" hidden title="Hand this sheet back to the table">Release</button>
       <!-- PROJECT C, STAGE 3: the eight file-and-sheet actions fold into one "Sheet" menu (Howl,
            2026-09-23: "drop down and condense menus for each section").  Same buttons, same ids,
@@ -22907,7 +22898,6 @@ function fire(k){ var args = Array.prototype.slice.call(arguments, 1), list = on
 function status(){ return { mode:st.mode, connected:st.connected, room:st.room, me:st.me, nick:nickNow(), gm:st.gm, note:st.note, label:MODES[st.mode] || st.mode }; }
 function setStatus(patch){ assign(st, patch); fire("status", status()); }
 function note(s){ setStatus({ note:String(s == null ? "" : s) }); }
-var NOBODY_HOLDS = "Read-only \u2014 nobody holds this sheet and the Overseer is not here";
 /* Z050 P5 (the room, R.80 B, NR-91; item 4): THE TEN SECOND GRACE.  A presence flicker (the Overseer's page reloading: its "bye", then
    its "hello" a second later) locked every sheet nobody holds on a player's device for that second.  An Overseer seen in the last
    GRACE_MS counts as in; so does a holder (a held sheet stays held while its holder's page reloads under the same id, window.name).
@@ -23342,7 +23332,9 @@ BACKENDS.broadcast = function(){
     if(typeof id !== "string" || !id || unsafeKey(id)) return resolved({ ok:false, owner:null });
     var mir = mirror(); heal(mir);
     var at = stampsOf(mir.owners, mir.ownersAt), o = at[id] ? at[id].o : null;
-    if(o && o !== me && mir.gm !== me && !(gone && o === gone)) return resolved({ ok:false, owner:o });
+    /* Z084 (Howl 12-09): anyone lets a hold go (who === null with no `gone` named: the sheet's Release), as the Table's rule does;
+       taking a held sheet still names its holder (takeOver), so two takers cannot both win */
+    if(o && o !== me && mir.gm !== me && !(gone && o === gone) && !(who === null && gone === undefined)) return resolved({ ok:false, owner:o });
     at[id] = { o:who, v:(at[id] ? at[id].v : 0) + 1, w:me };
     mergeStamps(ownAt, at);
     mir.ownersAt = at; mir.owners = holders(at);
@@ -24037,12 +24029,10 @@ var API = {
   /* Z051 P2 (house rule, on watch): A HELD SHEET WITH THE OVERSEER IN is written by its holder AND the Overseer, and by nobody else.
      Solo and the Overseer's device: every sheet (at the Table the server agrees: supabase/schema.sql lets is_room_gm write an owned
      row).  A player's device: a sheet it holds; a sheet someone else holds, never; a sheet nobody holds, only while the Overseer is in. */
-  canEdit: function(charId){
-    if(!st.connected || st.gm) return true;
-    if(helperHere()) return true;   /* game night 11-25: a room helper writes every sheet (the server's room_helpers agrees) */
-    var o = holderOf(charId);
-    return o ? o === st.me : overseerHere();
-  },
+  /* Z084 (Howl, 12-09: "A player should be able to force control over a sheet, delete sheets, and modify the sheets regardless of
+     status"): EVERYONE IN THE ROOM WRITES EVERY SHEET, held or not, Overseer in or not.  The server agrees (supabase/schema.sql: any
+     room member).  A hold now only says who is playing a sheet. */
+  canEdit: function(){ return true; },
   /* Z051 P2 (house rule, on watch): AWAY FROM THE NIGHT.  With no Overseer in, Nightfall needs only the sheets of the players who are
      here; a sheet nobody holds is an absent player's, and its night waits on the table's scene until its home device can write it
      (they hold it again, or the Overseer comes in): true for exactly the sheets readOnlyWhy names. */
@@ -24050,7 +24040,7 @@ var API = {
   /* Z051P2 rules:end */
   /* the words for the sheet canEdit refuses because no Overseer is here; "" for any other sheet */
   readOnlyWhy: function(charId){
-    return (st.connected && !st.gm && !holderOf(charId) && !overseerHere()) ? NOBODY_HOLDS : "";
+    return "";   /* Z084: no sheet is read-only (canEdit) */
   },
   /* Z050 P5 (R.80 B, NR-91): THE HOLD PRESS.  On a read-only sheet only (the words above): with no Overseer in, a held sheet is written by
      its holder and nobody else.  It is a claim of that one sheet (the backend's, so two same-instant holds end on one holder on every
@@ -24080,8 +24070,20 @@ var API = {
     if(typeof backend.takeOver !== "function") return resolved({ ok:false, note:"This room cannot move a hold." });
     return backend.takeOver(id, was).then(function(r){
       API.presence();
-      if(!r || !r.ok) return { ok:false, refused:true, note:"The room refused: for now only the Overseer can move a sheet someone else holds (the room's write rule changes with OV2)." };
+      if(!r || !r.ok) return { ok:false, refused:true, note:"It moved at the same moment. Press it again." };
       API.emit("hold", { text:"took over " + name + "\u2019s sheet from " + (nickAt[was] || "a player"), charId:id });
+      return { ok:true, note:"You hold " + name + "\u2019s sheet now." };
+    });
+  },
+  /* Z084: TAKE CONTROL - one press, whoever holds the sheet or nobody.  -> Promise<{ ok, note }> */
+  takeControl: function(charId, label){
+    var id = String(charId == null ? "" : charId), name = String(label || sheetLabel(id));
+    if(!backend || !st.connected) return resolved({ ok:false, offline:true, note:"You are not in a room." });
+    if(owners[id]) return API.takeOver(id, name);
+    return backend.claim(id).then(function(r){
+      API.presence();
+      if(!r || !r.ok) return owners[id] && owners[id] !== st.me ? API.takeOver(id, name) : { ok:false, note:"Not taken. Press it again." };
+      API.emit("hold", { text:"holds " + name + "\u2019s sheet", charId:id });
       return { ok:true, note:"You hold " + name + "\u2019s sheet now." };
     });
   },
@@ -48504,17 +48506,16 @@ function renderOwner(){
      sheet is locked again; Release stays only where an old lock is still held, so the table can let it go */
   /* Z050 P4: with no Overseer in the room the same sheet is read-only on a player's device, and the badge says why */
   var noHold = (lk && typeof SY.readOnlyWhy === "function") ? SY.readOnlyWhy(c.id) : "";
-  badge.textContent = noHold ? noHold : o.state === "unowned" ? "Shared \u2014 anyone at the table can edit" : o.state === "mine" ? "Your sheet" : o.text + "\u2019s sheet" + (lk ? " \u2014 read-only" : " \u2014 GM edit");
+  badge.textContent = noHold ? noHold : o.state === "unowned" ? "Shared \u2014 anyone at the table can edit" : o.state === "mine" ? "Your sheet" : "Played by " + o.text;
   /* Z050 P5 (R.80 B, NR-91): Hold, on a read-only sheet only (nobody holds it and the Overseer is not here); Claim stays retired except as this */
-  var canHold = !!(noHold && typeof SY.canHold === "function" && SY.canHold(c.id));
-  cl.hidden = !canHold;
-  if(canHold){ if(cl.textContent !== "Hold") cl.textContent = "Hold"; }
-  rl.hidden = !(o.state === "mine" || (gm && o.state === "theirs"));
+  /* Z084 (Howl 12-09): Take control on every sheet this device does not hold; Release on any held one, for anyone */
+  cl.hidden = o.state === "mine";
+  rl.hidden = o.state === "unowned";
   lockSheet(lk);
 }
 if(SY){
   /* Z050 P5 (R.80 B): Hold and Release are logged by the room (SUITE_SYNC.hold / letGo); the rail's status line says what happened */
-  $("cs-claim").onclick = function(){ var c = me(); if(!c || typeof SY.hold !== "function") return; SY.hold(c.id, c.name).then(function(r){ if(r && r.note && r.ok === false) SY.note(r.note); renderTabs(); renderOwner(); }); };
+  $("cs-claim").onclick = function(){ var c = me(); if(!c || typeof SY.takeControl !== "function") return; SY.takeControl(c.id, c.name).then(function(r){ if(r && r.note && r.ok === false) SY.note(r.note); renderTabs(); renderOwner(); }); };
   $("cs-release").onclick = function(){ var c = me(); if(!c) return; (typeof SY.letGo === "function" ? SY.letGo(c.id, c.name) : SY.release(c.id)).then(function(r){ if(r && r.note && r.ok === false) SY.note(r.note); renderTabs(); renderOwner(); }); };
   SY.onOwners(function(){ if(!quiet) render(); });
   SY.onPeers(function(){ if(!quiet){ renderTabs(); renderOwner(); } });
@@ -53829,6 +53830,7 @@ var TT = {
        A fight that is over takes its conditions with it. */
     n.cond = Object.create(null);
     delete n.bleed;                    /* WAVE 18, 2c: and its bleeds — Bleeding heavily ends when the fight ends */
+    delete n.stance;                   /* Z084 (Howl 12-09): and Aim and Defend — every condition and effect ends with the fight */
     /* WAVE 19, F5: and the fight's name and its end-of-turn count — a character's bleed ticks only during a fight */
     delete n.fid; delete n.endSeq; delete n.cend; delete n.cby; delete n.cstart;
     return n;
@@ -57950,8 +57952,8 @@ function adrenDone(h){
       `if(e && e.kind === "char")`, which is what made Persistent a character-only
       rule — a creature's Persistent had nowhere to live.  Contract 4 is that
       somewhere, and creatureTicks is the other half of the sweep.
-   3. IT FIRED ONLY THROUGH tt-next, SO tt-end SWEPT NOTHING.  A fight that ends
-      mid-round should not cancel a bleed, so End combat sweeps first.
+   3. (Retired by Howl, Z084, 12-09: "When combat ends, end all conditions and effects."  End combat swept once more
+      and left the rest burning on the sheets; now nothing ticks at the end and endEffects takes it all off.)
    4. IT HAD NO IMMUNITY CHECK, though Reference L144 says "anything immune to that
       cause ignores the ticks".  The check is handed in rather than re-derived, so
       the answer comes from Contract 1.
@@ -58098,20 +58100,45 @@ function sweepRound(){
     (ex.expired.length === 1 ? "" : "s") + " expired (Stun and Marking both run to the end of the next turn).");
   return lines;
 }
+/* Z084 (Howl, 12-09: "When combat ends, end all conditions and effects.  Like the persistent burn on manny / alvin"): TT.end drops what
+   the turn order holds (Stun, Prone, Marked, bleeds, breath, Aim and Defend, a creature's Persistent); a character's Persistent lives on
+   its SHEET and outlived the fight.  End combat takes it off every sheet: no last tick, one line, one Undo (the sheet's "pc-hit").
+   What is not the fight's stays: Injuries, Radiation, diseases, addictions, exhaustion, and what food gives. */
+function effectsOn(){ return charList().filter(function(c){ return c && Array.isArray(c.persistent) && c.persistent.length; }); }
+function endWhy(){
+  var SY = window.SUITE_SYNC, ids = effectsOn().map(function(c){ return String(c.id); });
+  return ids.length && SY && typeof SY.wholeWhy === "function" ? SY.wholeWhy(ids, "The fight is still on and nothing was cleared.") : "";
+}
+function endEffects(){
+  var on = {}, said = [], CHx = window.HELENA_CHAR, us = {};
+  effectsOn().forEach(function(c){
+    on[String(c.id)] = 1;
+    said.push((c.name || "A character") + " (" + c.persistent.map(function(p){ return (p && p.cause) || "Persistent"; }).join(", ") + ")");
+  });
+  if(!said.length) return "";
+  S.update(function(m){
+    us = {};
+    (m.chars || []).forEach(function(ch){
+      if(!ch || !on[String(ch.id)]) return;
+      var b4 = JSON.parse(JSON.stringify(ch));
+      ch.persistent = [];
+      if(CHx && typeof CHx.hitDiff === "function") us[String(ch.id)] = CHx.hitDiff(b4, ch, Math.max(0, Math.round(+ch.hp || 0)));
+    });
+  });
+  var line = "The fight is over, and so is what was still hurting: " + said.join("; "), k = null;
+  if(CHx && typeof CHx.hitUndoMany === "function") k = CHx.hitUndoMany(Object.keys(us).map(function(i){ return us[i]; }), line);
+  if(!k) tick("turn", "— " + line);
+  return line;
+}
 $("tt-end").onclick = function(){
-  /* Z050 P5: the last ticks write sheets: refused whole while one of them is read-only (roundWhy) */
-  var whyE = writable() && typeof roundWhy === "function" ? roundWhy("The fight is still on and nothing was ticked.") : "";
+  /* Z050 P5: it writes sheets: refused whole while one of them is read-only */
+  var whyE = writable() ? endWhy() : "";
   if(whyE){ msg = { cls:"warn", hd:"Not ended", body:esc(whyE) }; render(); return; }
-  /* a fight that ends mid-round should not cancel a bleed */
-  var lines = writable() ? sweepRound() : [];
   /* WAVE 16, F4: the fight ends at this scene seq (endAt) — a fight scene opened after it belongs to the NEXT fight */
   if(!mutate(function(){ st = TT.end(st); st.endAt = sceneSeqNow(); panel = null; msg = null; })) return;
   sbForget();                          /* the fight's read-outs and aims go with the fight (skeptic pass, 2026-09-24) */
-  if(lines.length)
-    msg = { cls:"warn", hd:"Combat ends — the last ticks",
-            body:"<ul>" + lines.map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" +
-                 '<div style="margin-top:6px;color:var(--faint)">The round was swept before the fight closed: ' +
-                 "a fight that ends mid-round does not cancel a bleed.</div>" };
+  var over = endEffects();
+  if(over) msg = { cls:"good", hd:"Combat ends", body:esc(over) + "." };
   render();
   tick("turn", "— combat ends");
   /* Z050 P2: the fight's cleanup card - loot, butchery on a picked character, the Spoils; one line, one Undo (encounter CLEANUP) */
@@ -89564,14 +89591,14 @@ if(W.CINDER.on()) tab(start); else cur = start;
 </script>
 <script data-suite="cinder-0d-slot">/* Z083 (Howl, game day 12-09: "The rules/party overseer button keeps swapping spots.  The character tab has some flashing stuck areas"):
    ONE ORDER FOR PIECES THAT SHARE A SPOT.  Each piece, built alone, put itself "directly after X" once a second; two pieces after the
-   same X took turns throwing each other out for ever (the header's Rules and AP box; the sheet's dials, skills and summary; the pack's
+   same X took turns throwing each other out for ever (the header's Rules and AP box; the sheet's dials and summary; the pack's
    grid, belt, load and Repair all; the desk's cards), and each move made the Cinder sheet redraw its figure and perks, light, then dark.
    after(el, x) / before(el, x): el stands beside x, in the order below among the pieces already there, and is moved only when it is
    not where it belongs.  A piece not listed stands directly beside x.  Returns true when it moved el.  Add a new piece's id here. */
 (function(){
   "use strict";
   var AFTER = ["w15-c", "l06-c", "l16-c", "l17-c", "a08-c", "b14-c", "t02-btn-c", "w15-k", "l06-k", "l16-k", "l17-k", "a08-k", "b14-k",
-    "e16-summary", "e13-changed", "e10-dials", "e11-skills", "m09-ask", "m13-xp"];
+    "e16-summary", "e13-changed", "e10-dials", "m09-ask", "m13-xp"];
   var BEFORE = ["e14-carry", "f06-belt", "f01-grid", "h15-repair", "m01-desk", "m09-ask", "m13-xp"];
   function rank(list, n){ return n && n.nodeType === 1 && n.id ? list.indexOf(n.id) : -1; }
   function after(el, x){
@@ -93309,15 +93336,21 @@ last = get(); follow();
 <script data-suite="cinder-zb14-ap">/* B-14 AP AT A GLANCE (THE HELENA BIBLE, W2, Book B; taken from the shelf 2026-12-01, night shift).
    "The group pool and the Overseer's pool as two rows of pips at the top of every device.  A pip fills or empties with a tick.  Tap
    for what AP can buy right now."
-   In both headers (after Who's here, A-15, or the Scene button): the party's pool as pips out of the table's cap (6, as Cinder's bar
-   draws it) and the Overseer's pool as a number with pips up to 10 (it has no cap).  The numbers are the turn order's own
+   In both headers (after Who's here, A-15, or the Scene button): the party's pool as pips out of the table's cap and the Overseer's pool as a number with pips up to 10 (it has no cap).  The numbers are the turn order's own
    (HELENA_TURN.cinder.snap(): pcAP, dmAP).  When either changes, the pips that moved flash once and a soft tick plays (Interface
    volume; none with Sound off).  A tap opens a short list of what AP buys, with the prices and pages the Suite already prints, each
-   greyed when the party's pool cannot pay it now.  It reads; it never spends.  Under #plain it is not drawn.
+   greyed when the party's pool cannot pay it now.  Under #plain it is not drawn.
+   Z084 (Howl 12-09: "Make it to where we can increase or decrease the party ap or gm ap manually"): the tap's card opens with a minus
+   and a plus for each pool, for anyone at the table.  They press the rail's own pool buttons ([data-ap]): its cap, its log line, its Undo.
+   The card's buttons are changed in place, never redrawn under a finger.  The party's pips are the table's own maximum.
    window.HELENA_APGLANCE = { now() } */
 (function(){
   "use strict";
-  var W = window, D = document, CAP = 6;
+  var W = window, D = document;
+  function cap(){ return Math.max(1, Math.min(20, Math.round(+safe(function(){ return W.SUITE_STATE.get().pcCap; }) || 6))); }
+  function railBtn(w, d){ return D.querySelector('#suite-rail [data-ap="' + w + '"][data-d="' + d + '"]'); }
+  function step(w, d){ var b = railBtn(w, d); if(!b || b.disabled) return false; stepping = true; try{ b.click(); }finally{ stepping = false; } return true; }
+  var stepping = false;   /* the rail press is a click outside the card: it must not close it */
   function safe(fn){ try{ return fn(); }catch(e){ return null; } }
   function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function plain(){ var f = W.HELENA_FEEL; return !!(f && f.plain); }
@@ -93343,20 +93376,35 @@ last = get(); follow();
       var anchor = D.getElementById("w15-" + k) || D.getElementById("stage-btn-" + k) || D.getElementById("feel-mute-" + k), el = D.getElementById("b14-" + k);
       if(!v || !anchor){ if(el) el.remove(); return; }
       if(!el){ el = D.createElement("div"); el.id = "b14-" + k; el.className = "b14";
-        el.addEventListener("click", function(e){ var b = e.target && e.target.closest ? e.target.closest(".b14-btn") : null; if(!b) return; open[k] = !open[k]; el.removeAttribute("data-sig"); paint(); });
+        el.addEventListener("click", function(e){ var t = e.target && e.target.closest ? e.target : null; if(!t) return;
+          var s = t.closest("[data-b14]"); if(s){ var a = s.getAttribute("data-b14").split(":"); safe(function(){ step(a[0], a[1]); }); paint(); return; }
+          if(t.closest(".b14-btn")){ open[k] = !open[k]; el.removeAttribute("data-sig"); paint(); } });
         }
       W.HELENA_SLOT.after(el, anchor);
-      var sig = JSON.stringify([v, flash.pc, flash.dm, open[k]]); if(el.getAttribute("data-sig") === sig) return; el.setAttribute("data-sig", sig);
-      el.innerHTML = '<button type="button" class="b14-btn" aria-expanded="' + open[k] + '" aria-label="Action Points: the party ' + v.pc + " of " + CAP + ", the Overseer " + v.dm + '. Tap for what AP buys">' +
-        '<span class="b14-row"><small>PARTY</small>' + pips(v.pc, CAP, "pc", flash.pc) + "</span>" +
-        '<span class="b14-row"><small>OVERSEER</small>' + pips(Math.min(10, v.dm), Math.min(10, Math.max(v.dm, 1)), "dm", flash.dm) + (v.dm > 10 ? "<b>" + v.dm + "</b>" : "") + "</span></button>" +
-        (open[k] ? '<div class="b14-pop" role="dialog" aria-label="What AP buys"><b>The party has ' + v.pc + " AP. It buys:</b><ul>" +
+      var CAP = cap(), sig = JSON.stringify([v, CAP, flash.pc, flash.dm, open[k]]); if(el.getAttribute("data-sig") === sig) return; el.setAttribute("data-sig", sig);
+      var btn = el.querySelector(".b14-btn"), pop = el.querySelector(".b14-pop");
+      if(!btn){ btn = D.createElement("button"); btn.type = "button"; btn.className = "b14-btn"; el.insertBefore(btn, el.firstChild); }
+      btn.setAttribute("aria-expanded", String(open[k])); btn.title = "Change the Action Points, and what they buy";
+      btn.setAttribute("aria-label", "Action Points: the party " + v.pc + " of " + CAP + ", the Overseer " + v.dm + ". Tap to change them");
+      btn.innerHTML = '<span class="b14-row"><small>PARTY</small>' + pips(v.pc, CAP, "pc", flash.pc) + "</span>" +
+        '<span class="b14-row"><small>OVERSEER</small>' + pips(Math.min(10, v.dm), Math.min(10, Math.max(v.dm, 1)), "dm", flash.dm) + (v.dm > 10 ? "<b>" + v.dm + "</b>" : "") + "</span>";
+      if(!open[k]){ if(pop) pop.remove(); return; }
+      if(!pop){
+        pop = D.createElement("div"); pop.className = "b14-pop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", "Action Points");
+        pop.innerHTML = [["pc", "Party AP", "the party's"], ["dm", "Overseer AP", "the Overseer's"]].map(function(x){
+          return '<div class="b14-step ' + x[0] + '"><span>' + x[1] + '</span><button type="button" data-b14="' + x[0] + ':-1" aria-label="Take 1 off ' + x[2] + ' AP">\u2212</button><b data-b14n="' + x[0] + '" aria-live="polite"></b>' +
+            '<button type="button" data-b14="' + x[0] + ':1" aria-label="Add 1 to ' + x[2] + ' AP">+</button></div>'; }).join("") + '<div class="b14-buys"></div>';
+        el.appendChild(pop);
+      }
+      pop.querySelector('[data-b14n="pc"]').textContent = v.pc + " / " + CAP; pop.querySelector('[data-b14n="dm"]').textContent = String(v.dm);
+      pop.querySelector('[data-b14="pc:-1"]').disabled = v.pc <= 0; pop.querySelector('[data-b14="pc:1"]').disabled = v.pc >= CAP; pop.querySelector('[data-b14="dm:-1"]').disabled = v.dm <= 0;
+      pop.querySelector(".b14-buys").innerHTML = "<b>What the party's " + v.pc + " AP buys:</b><ul>" +
           BUYS.map(function(x){ return '<li class="' + (v.pc >= x.n ? "can" : "cant") + '">' + esc(x.t) + " <small>(" + esc(x.src) + ")</small></li>"; }).join("") +
-          "</ul><small>The Overseer's " + v.dm + " AP buy the same for the creatures.</small></div>" : "");
+          "</ul><small>The Overseer's " + v.dm + " AP buy the same for the creatures.</small>";
     });
   }
   setInterval(function(){ safe(paint); }, 500);
-  D.addEventListener("click", function(e){ if(!e.target.closest || e.target.closest(".b14")) return; if(open.c || open.k){ open = { c:false, k:false }; ["c", "k"].forEach(function(k){ var el = D.getElementById("b14-" + k); if(el) el.removeAttribute("data-sig"); }); safe(paint); } }, true);
+  D.addEventListener("click", function(e){ if(stepping || !e.target.closest || e.target.closest(".b14")) return; if(open.c || open.k){ open = { c:false, k:false }; ["c", "k"].forEach(function(k){ var el = D.getElementById("b14-" + k); if(el) el.removeAttribute("data-sig"); }); safe(paint); } }, true);
   W.HELENA_APGLANCE = { now:now };
 })();
 </script>
@@ -95879,51 +95927,6 @@ last = get(); follow();
   }
   setInterval(function(){ safe(paint); }, 800);
   W.HELENA_DIALS = { roll:function(id, a, s){ return safe(function(){ return roll(id, a, s); }) || { ok:false }; } };
-})();
-</script>
-<script data-suite="cinder-ze11-skills">/* E-11 · SKILLS YOU CAN ROLL (THE HELENA BIBLE, Book E, W3; taken from the shelf 2026-12-05, night shift).  SHOW.
-   "Every skill is a button that opens a roll with its attribute and target number filled in.  Tagged skills carry a star."
-   - On the character sheet (both views, after E-10's dials when they are there), a fold "Roll a skill", open: every skill of the
-     sheet library's table as a button: a star when tagged, the name, its attribute, its rank, and its target number (the attribute's
-     number plus the rank, the Guide's TN, p.ccxcii).  A press opens the dice drawer's own test with that attribute and skill
-     (HELENA_ROLL.open), which computes the TN again itself and asks the difficulty as it always does; the number on the button is
-     shown, not used.
-   - It reads; the test is the drawer's.  A Feel piece: not drawn under #plain.  Wrapped: its errors cannot stop a roll, a save or a
-     join.  window.HELENA_SKILLBTN = { tn(c, skill), roll(charId, skill) } */
-(function(){
-  "use strict";
-  var W = window, D = document;
-  var CODE = { STR:"S", PER:"P", END:"E", CHA:"C", INT:"I", AGI:"A", LCK:"L" };
-  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
-  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-  function plain(){ var f = W.HELENA_FEEL; return !!(f && f.plain); }
-  function me(){ var id = safe(function(){ return W.HELENA_CHAR.current(); }); return id == null ? null : (safe(function(){ return W.SUITE_STATE.get().chars; }) || []).filter(function(c){ return c && String(c.id) === String(id); })[0] || null; }
-  function table(){ var l = safe(function(){ return W.HELENA_CHAR.SKILLS; }); return Array.isArray(l) ? l.map(function(s){ return { n:String(s[0]), a:String(s[1] || "") }; }) : []; }
-  function tn(c, s){ var a = c && c.special ? +c.special[CODE[s.a]] || 0 : 0, r = c && c.skills && c.skills[s.n] ? +c.skills[s.n].rank || 0 : 0; return a + r; }
-  function roll(charId, name){
-    var s = table().filter(function(x){ return x.n === name; })[0], RL = W.HELENA_ROLL, c = (safe(function(){ return W.SUITE_STATE.get().chars; }) || []).filter(function(x){ return x && String(x.id) === String(charId); })[0];
-    if(!s || !RL || typeof RL.open !== "function" || !c) return { ok:false, note:"The dice drawer is not on this page." };
-    var r = RL.open({ kind:"test", source:"Sheet skill", id:"skill-" + charId + "-" + Date.now().toString(36), charId:String(charId),
-      attacker:{ id:String(charId), kind:"char", ref:String(charId), name:c.name || "" }, attr:s.a, skill:s.n });
-    safe(function(){ if(W.CINDER && W.CINDER.on()) W.CINDER.tab("dice"); else W.SUITE_SHELL.show("dice"); });
-    return r && r.ok === false ? r : { ok:true };
-  }
-  var sig = "";
-  function paint(){
-    var f = D.getElementById("fold-char"), c = plain() ? null : me(), el = D.getElementById("e11-skills");
-    if(!f || !c){ if(el) el.parentNode.removeChild(el); sig = ""; return; }
-    if(!el){ el = D.createElement("details"); el.id = "e11-skills"; el.className = "e11-skills"; el.open = true;
-      el.addEventListener("click", function(e){ safe(function(){ var b = e.target && e.target.closest ? e.target.closest("[data-e11]") : null; if(!b) return; var cc = me(); if(cc) roll(cc.id, b.getAttribute("data-e11")); }); }); sig = ""; }
-    var prev = D.getElementById("e10-dials") || D.getElementById("e9-depth") || f.querySelector(":scope > .suite-fold-bar");
-    if(prev && prev.parentNode === f)W.HELENA_SLOT.after(el, prev); else if(el.parentNode !== f) f.insertBefore(el, f.firstChild);
-    var t = table(), g = JSON.stringify([c.id, c.special, c.skills]); if(g === sig) return; sig = g;
-    t.sort(function(a, b){ return a.n.localeCompare(b.n); });
-    el.innerHTML = "<summary>Roll a skill <small>the TN is attribute + rank</small></summary><div class=\"e11-grid\">" + t.map(function(s){ var r = c.skills && c.skills[s.n] || {};
-      return '<button type="button" data-e11="' + esc(s.n) + '" class="' + (r.tag ? "tag" : "") + '" title="' + esc(s.n + ": " + s.a + " + rank " + (+r.rank || 0)) + '">' + (r.tag ? '<i aria-label="tagged">★</i>' : "") +
-        "<b>" + esc(s.n) + "</b><small>" + esc(s.a) + " · TN " + tn(c, s) + "</small></button>"; }).join("") + "</div>";
-  }
-  setInterval(function(){ safe(paint); }, 800);
-  W.HELENA_SKILLBTN = { tn:function(c, n){ var s = table().filter(function(x){ return x.n === n; })[0]; return s ? tn(c, s) : null; }, roll:function(id, n){ return safe(function(){ return roll(id, n); }) || { ok:false }; } };
 })();
 </script>
 <script data-suite="cinder-ze13-changed">/* E-13 · WHAT CHANGED (THE HELENA BIBLE, Book E, W3; taken from the shelf 2026-12-05, night shift).  SHOW.
@@ -98880,7 +98883,7 @@ last = get(); follow();
       "<p>Type: the page's own fonts; the terminal font is VT323 by Peter Hull (SIL Open Font License 1.1), shipped inside the page.</p>" +
       /* U-05 (Bible W1, 12-01): players are told, in two lines, what the session report counts and what it never does */
       "<p>The session report: on the Overseer's device the Suite counts how long turns, rounds, fights and scenes take, which actions were used or undone, which windows were finished, and errors by screen.</p>" +
-      "<p>It never keeps what anyone wrote, said or rolled, and nothing outside the game. Only what you send with Tell the Overseer is kept as you wrote it.</p>";
+      "<p>It never keeps what anyone wrote, said or rolled, and nothing outside the game. Only what you send with Tell Claude is kept as you wrote it, for the Suite's builder.</p>";
     var fs = fileStations();
     h += fs.length ? "<p>Music:</p><ul>" + fs.map(function(s){ return (s.tracks || []).map(function(t){ return "<li>" + esc(t.title || t.file) + (t.by ? " — " + esc(t.by) : "") + (t.licence ? " (" + esc(t.licence) + ")" : "") + "</li>"; }).join(""); }).join("") + "</ul>"
                    : "<p>Music: the radio's two stations are made in code. No music files are on this table yet.</p>";
@@ -109144,10 +109147,7 @@ var who = el("p", "zs-note"); who.id = "zs-sheets-who"; H.appendChild(who);
 var list = el("ul", "zs-holds"); list.id = "zs-holds"; H.appendChild(list);
 var said = el("p", "zs-said"); said.id = "zs-sheets-said"; said.setAttribute("aria-live", "polite"); H.appendChild(said);
 para(H, "Who can write a sheet", [
-  "A player writes the sheet they hold. Nobody else can write it except the Overseer.",
-  "While the Overseer is in the room, a sheet nobody holds is open to everyone at the table.",
-  "With no Overseer in, a sheet nobody holds is read-only. A player presses Hold on it to take it.",
-  "The Overseer writes every sheet, and can let any hold go from this list. The sheet's own Release does the same."
+  "Everyone at the table can edit, take control of, or remove any sheet."
 ]);
 var roomBtn = el("button", "zs-act", "Open the Room panel"); roomBtn.type = "button"; roomBtn.id = "zs-open-room";
 roomBtn.addEventListener("click", function(){ close(); try{ var T = W.SUITE_TABLEBOX; if(T && typeof T.open === "function") T.open(); else { var r = $("cinder-room-btn"); if(r) r.click(); } }catch(e){} });
@@ -109164,14 +109164,13 @@ function paintSheets(){
   var k = JSON.stringify([on, gm, owners, peers.map(function(p){ return [p.id, p.nick, p.gm, p.me]; }), cs.map(function(c){ return [c.id, c.name]; })]);
   if(k === holdsKey) return; holdsKey = k;
   who.textContent = !on ? "Solo: this device is not in a room, so every sheet here is yours to write." :
-    gm ? "You are the Overseer. You can write every sheet; let a hold go here when a player needs a sheet back." :
-         "You are a player. You write the sheet you hold.";
+    "You can write every sheet here.";
   list.textContent = "";
   cs.forEach(function(c){
     var li = el("li", "zs-hold"), o = owners[c.id] || null;
     li.appendChild(el("b", "", c.name || "unnamed"));
     li.appendChild(el("span", "zs-hold-who" + (o ? "" : " zs-free"), !on ? "yours (Solo)" : o ? "held by " + nickOf(o, peers) : "nobody holds it"));
-    if(on && gm && o){
+    if(on && o){
       var b = el("button", "zs-act zs-act-sm", "Let go"); b.type = "button"; b.setAttribute("data-zs-letgo", c.id);
       b.addEventListener("click", function(){
         var s = SY(); if(!s || typeof s.letGo !== "function") return;
@@ -111022,7 +111021,9 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
 </script>
 <script data-suite="cinder-zu1-loop">/* U-01 to U-05, U-09, U-12 THE LOOP: how the table tells us what to fix (THE HELENA BIBLE, W1, Book U and decision D4; built 2026-12-01,
    night shift).
-   U-01 THE SUGGESTION BOX  a small "Tell the Overseer" button on every screen (both views): a text box, Wish / Problem / Praise, and
+   U-01 THE SUGGESTION BOX  (Z084, Howl 12-09: "the side message area isn't for the overseer. Its for you": it goes to the builder,
+        kept in tools.box; the desk keeps only rule questions and votes)
+        a small "Tell Claude" button on every screen (both views): a text box, Complaint / Opinion / Idea, and
         the screen you were on attached (the view, the tab, the width; never what is on it).  SAVED: tools.box = { items:[{ id, at,
         kind, text, screen, from, dev, status, reply }] } (newest last, at most 300), optional, absent on old saves.  Anyone may send
         (MULTI, not GM_OWNED).  `dev` is a random id this device keeps, so a player sees their own notes and the replies to them.
@@ -111075,7 +111076,9 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
       var out = fn(l); return out ? { items:out.slice(-300) } : undefined; }); });
     return !!(r && r.ok);
   }
-  var KINDS = { wish:"Wish", problem:"Problem", praise:"Praise" };
+  var KINDS = { wish:"Idea", problem:"Complaint", praise:"Opinion" };
+  var PICK = ["problem", "praise", "wish"];   /* Z084: what a player picks from; the kinds below are other pieces' own */
+  function forDesk(){ return items().filter(function(x){ return PICK.indexOf(x.kind) < 0; }); }
   KINDS.poll = "Tonight";   /* U-10 (W2, 12-05): the one-question poll's answers (src/cinder-zu10-poll.js); its own line so the pinned shape stands */
   KINDS.vote = "Vote";      /* U-13 (W2, 12-05): the week's vote, its result (src/cinder-zu13-vote.js) */
   KINDS.rule = "Rule question";   /* T-10 (W6, 12-09): a rule question about a roll, the roll attached (src/cinder-zt10-ask.js) */
@@ -111094,8 +111097,8 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
   function button(){
     var b = D.getElementById("u1-btn");
     if(plain()){ if(b) b.parentNode.removeChild(b); return; }
-    if(!b){ b = D.createElement("button"); b.type = "button"; b.id = "u1-btn"; b.className = "u1-btn"; b.title = "Tell the Overseer: a wish, a problem or praise";
-      b.setAttribute("aria-label", "Tell the Overseer"); b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="3" width="14" height="10" fill="currentColor" opacity=".25"/><rect x="1" y="3" width="14" height="1" fill="currentColor"/><rect x="1" y="12" width="14" height="1" fill="currentColor"/><rect x="1" y="3" width="1" height="10" fill="currentColor"/><rect x="14" y="3" width="1" height="10" fill="currentColor"/><rect x="3" y="5" width="2" height="1" fill="currentColor"/><rect x="5" y="6" width="2" height="1" fill="currentColor"/><rect x="7" y="7" width="2" height="1" fill="currentColor"/><rect x="9" y="6" width="2" height="1" fill="currentColor"/><rect x="11" y="5" width="2" height="1" fill="currentColor"/></svg><span class="u1-dot" hidden></span>';
+    if(!b){ b = D.createElement("button"); b.type = "button"; b.id = "u1-btn"; b.className = "u1-btn"; b.title = "Tell Claude: a complaint, an opinion or an idea for the Suite";
+      b.setAttribute("aria-label", "Tell Claude"); b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="3" width="14" height="10" fill="currentColor" opacity=".25"/><rect x="1" y="3" width="14" height="1" fill="currentColor"/><rect x="1" y="12" width="14" height="1" fill="currentColor"/><rect x="1" y="3" width="1" height="10" fill="currentColor"/><rect x="14" y="3" width="1" height="10" fill="currentColor"/><rect x="3" y="5" width="2" height="1" fill="currentColor"/><rect x="5" y="6" width="2" height="1" fill="currentColor"/><rect x="7" y="7" width="2" height="1" fill="currentColor"/><rect x="9" y="6" width="2" height="1" fill="currentColor"/><rect x="11" y="5" width="2" height="1" fill="currentColor"/></svg><span class="u1-dot" hidden></span>';
       b.addEventListener("pointerdown", function(){ lastScreen = screen(); }, true);
       b.addEventListener("click", function(){ openBox(lastScreen || screen()); });
       D.body.appendChild(b); }
@@ -111112,16 +111115,16 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
     var w = D.getElementById("u1-box"); if(w) w.parentNode.removeChild(w);
     w = D.createElement("div"); w.id = "u1-box"; w.className = "u1-box"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-labelledby", "u1-h");
     var my = mine().slice().reverse();
-    w.innerHTML = '<div class="u1-card"><div class="u1-top"><b id="u1-h">Tell the Overseer</b><button type="button" class="u1-x" data-u1="x" aria-label="Close">×</button></div>' +
-      '<div class="u1-kinds" role="radiogroup" aria-label="What kind">' + Object.keys(KINDS).map(function(k, i){ return '<button type="button" role="radio" aria-checked="' + (i === 0) + '" data-u1k="' + k + '">' + KINDS[k] + "</button>"; }).join("") + "</div>" +
-      '<textarea id="u1-text" maxlength="600" rows="4" placeholder="What would make the game better, what went wrong, or what you liked"></textarea>' +
-      '<div class="u1-scr">Attached: the screen you were on (' + esc(scr) + '). Nothing else.</div>' +
+    w.innerHTML = '<div class="u1-card"><div class="u1-top"><b id="u1-h">Tell Claude</b><button type="button" class="u1-x" data-u1="x" aria-label="Close">×</button></div>' +
+      '<div class="u1-kinds" role="radiogroup" aria-label="What kind">' + PICK.map(function(k, i){ return '<button type="button" role="radio" aria-checked="' + (i === 0) + '" data-u1k="' + k + '">' + KINDS[k] + "</button>"; }).join("") + "</div>" +
+      '<textarea id="u1-text" maxlength="600" rows="4" placeholder="Claude builds the Suite and reads these. What should change?"></textarea>' +
+      '<div class="u1-scr">Sent with it: your name and the screen you were on.</div>' +
       '<div class="u1-acts"><button type="button" class="u1-send" data-u1="send">Send</button><span class="u1-msg" role="status"></span></div>' +
       (my.length ? '<div class="u1-mine"><b>Yours</b>' + my.map(function(x){ put("helena-box-seen-" + x.id, x.status + "|" + x.reply);
         return '<div class="u1-it"><span class="u1-k ' + esc(x.kind) + '">' + esc(KINDS[x.kind] || x.kind) + "</span> " + esc(x.text) + (x.status ? ' <span class="u1-st ' + esc(x.status) + '">' + esc(x.status) + "</span>" : "") +
-          (x.reply ? '<div class="u1-reply">The Overseer: ' + esc(x.reply) + "</div>" : "") + "</div>"; }).join("") + "</div>" : "") + "</div>";
+          (x.reply ? '<div class="u1-reply">Reply: ' + esc(x.reply) + "</div>" : "") + "</div>"; }).join("") + "</div>" : "") + "</div>";
     D.body.appendChild(w);
-    var kind = "wish";
+    var kind = PICK[0];
     w.addEventListener("click", function(e){
       var t = e.target && e.target.closest ? e.target.closest("button") : null;
       if(e.target === w || (t && t.getAttribute("data-u1") === "x")){ w.parentNode.removeChild(w); button(); return; }
@@ -111130,7 +111133,7 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
       if(t.getAttribute("data-u1") === "send"){
         var txt = D.getElementById("u1-text").value, ok = send(kind, txt, scr), m = w.querySelector(".u1-msg");
         if(!String(txt).trim()){ m.textContent = "Write something first."; return; }
-        m.textContent = ok ? "Sent. The Overseer will see it on the desk." : "Not sent: this device can't write to the table right now.";
+        m.textContent = ok ? "Sent to Claude." : "Not sent: this device can't write to the table right now.";
         if(ok){ D.getElementById("u1-text").value = ""; setTimeout(function(){ if(w.parentNode){ w.parentNode.removeChild(w); } }, 1200); }
       }
     });
@@ -111266,14 +111269,14 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
 
   /* ================================================================ the desk: the box (U-02) and the report (U-03, U-04) */
   function deskHtml(){
-    var l = items().slice().reverse(), r = R();
+    var l = forDesk().reverse(), r = R();
     var tt = Object.keys(r.turns).map(function(k){ return [k, r.turns[k]]; }).sort(function(a, b){ return b[1].ms - a[1].ms; });
     var acts = Object.keys(r.actions).sort(function(a, b){ return r.actions[b] - r.actions[a]; });
     var errs = Object.keys(r.errors);
-    var h = '<details class="u2-sec" id="u2-box"' + (l.some(function(x){ return !x.status; }) ? " open" : "") + '><summary>The suggestion box <small>' + l.length + (l.length === 1 ? " note" : " notes") + ", " + l.filter(function(x){ return !x.status; }).length + " not marked</small></summary>";
+    var h = '<details class="u2-sec" id="u2-box"' + (l.some(function(x){ return !x.status; }) ? " open" : "") + '><summary>Rule questions and votes <small>' + l.length + (l.length === 1 ? " note" : " notes") + ", " + l.filter(function(x){ return !x.status; }).length + " not marked</small></summary>";
     h += l.length ? l.map(function(x){ return '<div class="u2-it" data-u2="' + esc(x.id) + '"><div class="u2-hd"><span class="u1-k ' + esc(x.kind) + '">' + esc(KINDS[x.kind] || x.kind) + '</span><span class="u2-meta">' + esc(x.from || "someone") + " · " + esc(String(x.at || "").slice(0, 16).replace("T", " ")) + " · " + esc(x.screen || "") + '</span></div><div class="u2-text">' + esc(x.text) + '</div>' +
       '<div class="u2-acts">' + [["planned", "Planned"], ["done", "Done"], ["no", "No"]].map(function(s){ return '<button type="button" data-u2s="' + s[0] + '" aria-pressed="' + (x.status === s[0]) + '">' + s[1] + "</button>"; }).join("") +
-      '<input type="text" maxlength="400" placeholder="A reply the player sees" value="' + esc(x.reply || "") + '" aria-label="Reply"><button type="button" data-u2r="1">Reply</button></div></div>'; }).join("") : '<p class="u2-none">Nothing yet. Every screen has a small envelope button: "Tell the Overseer".</p>';
+      '<input type="text" maxlength="400" placeholder="A reply the player sees" value="' + esc(x.reply || "") + '" aria-label="Reply"><button type="button" data-u2r="1">Reply</button></div></div>'; }).join("") : '<p class="u2-none">Nothing yet.</p>';
     h += "</details>";
     h += '<details class="u2-sec" id="u3-rep"><summary>The session report <small>session ' + r.session + ", on this device only</small></summary>" +
       '<p class="u2-note">Kept on this device, never sent to the room. It counts time and presses, never what anyone wrote or said.</p><ul class="u3-l">' +
@@ -111322,6 +111325,7 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
   /* Z079 C7 (12-09): the first ship after 11-29 carries the whole backlog, the things a player sees first at the top.  A new id,
      so every device shows it once per session as before. */
   var RELEASE = { id:"ship-2026-12-09", name:"New since the last game", lines:[
+    "Ending combat clears burning, Aim and Defend. Tap the AP box to change either pool. Everyone can edit, take control of or remove any sheet. The envelope is now Tell Claude.",
     "Fixed: joining always shows the table's real characters, the background noise is off, and the header and Character tab hold still.",
     "Join the game works on any device now, with no link: press it, then tap your character.",
     "The menu now opens by itself: Join the game is the glowing green button at the top. Watch the trailer from the same menu, or from Settings › Display.",
@@ -111336,7 +111340,7 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
     "Each character's body is drawn on the sheet: tap a part to see its armour and injuries.",
     "On the road: a picture of the trip; a Skirmish plays out as a short scene. Craft has a stew pot and a recipe book.",
     "House rules now on, each the Overseer's to switch off in Settings › House rules: dealt initiative, morale, Risk it, training, the daily scrap run and raids.",
-    "Tell the Overseer: the envelope button on every screen." ] };
+    "Tell Claude: the envelope button on every screen. Complaints, opinions and ideas go to the builder, not the Overseer." ] };
   function whatsNew(force){
     if(plain()) return false;
     var key = "helena-whatsnew-" + RELEASE.id + "-s" + sessionN();
