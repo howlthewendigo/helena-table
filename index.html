@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helena Suite — Fallout 2d20 table tools</title>
-<script data-suite="build">window.SUITE_BUILD={id:"8d8a3107",at:"2026-12-10 07:52 UTC"};</script>
+<script data-suite="build">window.SUITE_BUILD={id:"85e46c60",at:"2026-12-10 08:14 UTC"};</script>
 <!-- Built by build-suite.js. Do not hand-edit: change the file under src/ (or the
      zone map generator in its own folder) and re-run `node build-suite.js`. -->
 <style>
@@ -7539,6 +7539,11 @@ body.view-cinder[data-cl-tab="fight"] #suite-stage > #fold-dice.cl-win{ display:
 .k09-door{ margin:4px 0 8px 6px; padding:2px 12px; }
 @media (max-width:600px){ .k09{ top:56px; } }
 </style>
+<style data-suite="cinder-zk12-dealer">/* K-12 · the dealer at the Tables (src/cinder-zk12-dealer.js) */
+.k12{display:flex;align-items:center;gap:12px;margin:4px 0 10px}
+.k12-f{width:64px;height:64px;flex:0 0 auto;border:2px solid #b08a4a;border-radius:4px}
+.k12-l{margin:0;font-size:var(--fs-lg);font-style:italic;line-height:1.35}
+</style>
 <style data-suite="cinder-zk14-standing">/* K-14 · the gate's sign and the shops' line (src/cinder-zk14-standing.js) */
 .k14-line{border-left:5px solid var(--k14,#8a8170);padding:6px 10px;margin:6px 0;font-size:var(--fs-base);line-height:1.4}
 .k14-line small{opacity:.8}
@@ -10013,7 +10018,7 @@ html.s055-nopull, html.s055-nopull body{ overscroll-behavior-y:contain; }
 <header class="suite-bar" role="tablist" aria-label="Modes">
   <div class="suite-brand"><b>Helena Suite</b><span>Alt+1&hellip;9, Alt+0 to switch</span></div>
   <!-- Z037 H: the room (a button to the rail's Table box), Rejoin while Solo, and this page's build -->
-  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-10 07:52 UTC">8d8a3107</small></div>
+  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-10 08:14 UTC">85e46c60</small></div>
     <button class="suite-mode" role="tab" id="mode-suite-fight" data-mode="fight" aria-controls="suite-stage" aria-selected="true">Fight<small>Turn order</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-map" data-mode="map" aria-controls="suite-stage" aria-selected="false">Maps<small>The zone map</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-enc" data-mode="enc" aria-controls="suite-stage" aria-selected="false">Encounter<small>Encounter builder, stat blocks</small></button>
@@ -105412,6 +105417,46 @@ W.HELENA_JOIN = { linkFor:linkFor, list:listVeil, remembered:function(){ return 
   W.HELENA_BAR = { open:function(){ safe(open); }, drinks:function(){ return safe(drinks) || []; } };
 })();
 </script>
+<script data-suite="cinder-zk12-dealer">/* K-12 · THE HOUSE (THE HELENA BIBLE, Book K, W12; taken early 2026-12-10, night shift, R.390).  SHOW.
+   "A dealer with a face and a few lines; a run of luck gets a remark."
+   - A dealer of our own on the 32 px grid at the head of the Tables card (the Trader's, both views), with one line.  The line follows the picked character's last bet, read off the
+     sheet's own record (c.gamble.last: the stake, what was paid, whether a hand still waits): a win, a loss, a big win, a hand not settled.  Three wins or three losses
+     running, counted on this device while the page is open, get their own remark.
+   - The dealer never says a rule, a chance or a price, never touches a bet, and is silent about cheating.  The face smiles on a loss for the player.
+   - Drawn still; under #plain only the line is there.  Nothing saved or sent.  Wrapped (R.468).   window.HELENA_DEALER = { line(c) } */
+(function(){
+  "use strict";
+  var W = window, D = document, seen = {}, run = {}, said = {};
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function plain(){ var f = W.HELENA_FEEL; return !!(f && f.plain); }
+  var SAY = { open:["The tables are open.", "Caps on the cloth, hands off the dealer.", "Sit. Lose a little. Stay a while."], win:["The house pays.", "Well played. Don't make a habit of it.", "Yours. This time."], lose:["The house thanks you.", "Closer than it looked. That's how we like it.", "Next time, surely."],
+    big:["That's the good caps box open, then.", "I'll need to tell somebody about that."], wait:["Show me what they're holding.", "The pot's still breathing."], hot:["You're running hot. The boss is looking over.", "Three in a row. I'm counting the deck again."], cold:["Three down. The bar's that way; no charge for the advice.", "The cloth has eaten well tonight."] };
+  function pick(k, id){ var l = SAY[k], i = said[id + k] = ((said[id + k] == null ? Math.floor(Math.random() * l.length) : said[id + k] + 1) % l.length); return l[i]; }
+  function mood(c){
+    var b = c && c.gamble && c.gamble.last; if(!b || !b.stake) return { k:"open", key:"open" };
+    var won = +b.paid > 0, wait = !won && +b.others > 0 && b.best == null, key = [b.game, b.day, b.seq, b.stake, b.paid, b.best].join("|"), id = String(c.id);
+    if(seen[id] !== undefined && seen[id] !== key && !wait){ run[id] = won ? Math.max(1, (run[id] > 0 ? run[id] : 0) + 1) : Math.min(-1, (run[id] < 0 ? run[id] : 0) - 1); } seen[id] = key;
+    var r = run[id] || 0; return { k:wait ? "wait" : r >= 3 ? "hot" : r <= -3 ? "cold" : won ? (+b.paid >= b.stake * 3 || +b.paid >= 200 ? "big" : "win") : "lose", key:key + "|" + r };
+  }
+  function face(k){
+    var smile = k === "lose" || k === "cold" || k === "open";
+    return '<svg class="k12-f" viewBox="0 0 32 32" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 0h32v32H0z" fill="#2a3a2e"/><path d="M8 25h16v7H8z" fill="#17130f"/><path d="M13 25h6v7h-6z" fill="#e9dfc6"/><path d="M14 26h4v2h-4z" fill="#a8321f"/><path d="M10 9h12v15H10z" fill="#c99a6e"/><path d="M9 12h1v6H9zM22 12h1v6h-1z" fill="#b5855a"/><path d="M9 5h14v5H9z" fill="#17130f"/><path d="M6 10h20v2H6z" fill="#3f9a5a"/>' +
+      '<path d="M12 14h3v2h-3zM17 14h3v2h-3z" fill="#14110d"/><path d="M15 16h2v3h-2z" fill="#b5855a"/>' + (smile ? '<path d="M12 20h1v1h-1zM13 21h6v1h-6zM19 20h1v1h-1z" fill="#7a3a2a"/>' : '<path d="M13 21h6v1h-6z" fill="#7a3a2a"/>') + "</svg>";
+  }
+  var lines = {};
+  function paint(){
+    var card = D.getElementById("mc-tables"), who = D.getElementById("mc-gb-who"), el = D.getElementById("k12-dealer"); if(!card || !who || !card.getClientRects().length) return;
+    var c = null; (W.SUITE_STATE.get().chars || []).forEach(function(x){ if(x && String(x.id) === who.value) c = x; }); var m = mood(c), id = who.value + "|" + m.key; if(!lines[id]) lines[id] = pick(m.k, who.value);
+    var h = (plain() ? "" : face(m.k)) + '<p class="k12-l">“' + esc(lines[id]) + "”</p>";
+    if(!el){ el = D.createElement("div"); el.id = "k12-dealer"; el.className = "k12"; el.setAttribute("aria-live", "polite"); }
+    var t = card.querySelector("h2, h3"); if(el.parentNode !== card) { if(t && t.parentNode === card) t.insertAdjacentElement("afterend", el); else card.insertBefore(el, card.firstChild); }
+    if(el.k12 !== h){ el.k12 = h; el.innerHTML = h; }
+  }
+  setInterval(function(){ safe(paint); }, 700);
+  W.HELENA_DEALER = { line:function(c){ return safe(function(){ return mood(c).k; }); } };
+})();
+</script>
 <script data-suite="cinder-zk14-standing">/* K-14 · REPUTATION IN TOWN (THE HELENA BIBLE, Book K, W7; taken early 2026-12-10, night shift, R.390).  SHOW.
    "The party's standing with a settlement shows as a sign on the gate and a line in every shop: prices and greetings follow what the
    Guide gives reputation."
@@ -107459,7 +107504,7 @@ W.HELENA_JOIN = { linkFor:linkFor, list:listVeil, remembered:function(){ return 
      device".  (R.436)
    - The room: one quiet event "m20" ({ on }), in QUIET_12; the session log gets no line.  Offline (Solo) there is no one to pause,
      and the button says so.  Under #plain the veil is plain (no fade).  Wrapped: an error here leaves the page unpaused.
-   window.HELENA_PAUSE = { pause(), resume(), on() } */
+   window.HELENA_TABLEPAUSE = { pause(), resume(), on() } */
 (function(){
   "use strict";
   var W = window, D = document, ESCAPE = 60000;
@@ -107508,7 +107553,7 @@ W.HELENA_JOIN = { linkFor:linkFor, list:listVeil, remembered:function(){ return 
     var off = !sync().connected; b.disabled = off; b.title = off ? "Offline there is no one to pause" : "";
   }
   setInterval(function(){ safe(deskBtn); safe(chip); if(!paused) veil(false); }, 700);
-  W.HELENA_PAUSE = { pause:function(){ return safe(pause) || { ok:false }; }, resume:function(){ return safe(resume) || { ok:false }; }, on:function(){ return paused; } };
+  W.HELENA_TABLEPAUSE = { pause:function(){ return safe(pause) || { ok:false }; }, resume:function(){ return safe(resume) || { ok:false }; }, on:function(){ return paused; } };
 })();
 </script>
 <script data-suite="cinder-zm22-agree">/* M-22 SESSION ZERO SHEET (THE HELENA BIBLE, Book M, Shelf; taken from the shelf 2026-12-01, night shift).  SAVES.
@@ -112488,7 +112533,7 @@ show("display"); veil.hidden = true;
      panels P6 already marks, in the tint's colours; the Terminal frame switch still turns every frame off.
    - The glass is one layer over the page that takes no press: darker corners, faint lines, a slow bright line, a flicker of 4% every few seconds.
    - This device's own (Feel's settings).  Both off with Effects and under #plain; the glass off under Reduce motion.  Wrapped (R.464).
-   window.HELENA_FRAMES = { style(), glass() } */
+   window.HELENA_FRAMESTYLE = { style(), glass() } */
 (function(){
   "use strict";
   var W = window, D = document, R = D.documentElement, ST = [["terminal", "Terminal"], ["blueprint", "Blueprint"], ["ledger", "Ledger"], ["bare", "Bare"]];
@@ -112509,7 +112554,7 @@ show("display"); veil.hidden = true;
   }
   (function hook(n){ var f = F(); if(!f || !f.onPrefs){ if(n < 60) setTimeout(function(){ hook(n + 1); }, 250); return; } f.onPrefs(function(){ safe(apply); }); safe(apply); })(0);
   setInterval(function(){ safe(rows); }, 900);
-  W.HELENA_FRAMES = { style:style, glass:glass };
+  W.HELENA_FRAMESTYLE = { style:style, glass:glass };
 })();
 </script>
 <script data-suite="cinder-zs03-boot">/* S-03 · BOOT SEQUENCE (THE HELENA BIBLE, Book S, W11; taken early 2026-12-10, night shift, R.390).  SHOW.
@@ -114623,6 +114668,7 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
   /* Z079 C7 (12-09): the first ship after 11-29 carries the whole backlog, the things a player sees first at the top.  A new id,
      so every device shows it once per session as before. */
   var RELEASE = { id:"ship-2026-12-10", name:"New since the last game", lines:[
+    "The Tables have a dealer, with opinions.",
     "Target practice on the title screen: every Hands-on game, with your best score. Settings › Feel has frame styles and a screen glass. On a phone the whole turn order is in sight, and every box has a name for screen readers.",
     "The Suite opens faster, above all on phones, and a phone left alone rests its battery. A won fight ends on CLEAR with the party's portraits. Settings › Feel › Captions for sounds says the important sounds in words.",
     "Fixed: on a phone the fight's map and turn order are in full sight. The dice tumble, shots leave brass and scorches, the last kill runs slow, and an injured limb shows on the token. The Overseer can bring rain, snow, dust or night to the map. Journal › Before the game lists what your character still needs.",
