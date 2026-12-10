@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helena Suite — Fallout 2d20 table tools</title>
-<script data-suite="build">window.SUITE_BUILD={id:"27ecac0a",at:"2026-12-10 07:33 UTC"};</script>
+<script data-suite="build">window.SUITE_BUILD={id:"8d8a3107",at:"2026-12-10 07:52 UTC"};</script>
 <!-- Built by build-suite.js. Do not hand-edit: change the file under src/ (or the
      zone map generator in its own folder) and re-run `node build-suite.js`. -->
 <style>
@@ -5997,6 +5997,8 @@ html.feel-plain .b21-card, html.feel-plain .b21-c{ animation:none !important; }
 @keyframes b21card{ from{ opacity:0; transform:translateY(-10px) rotate(-6deg); } to{ opacity:1; transform:none; } }
 @keyframes b21out{ to{ opacity:0; transform:translate(-50%, -8px); } }
 @media (prefers-reduced-motion: reduce){ .b21-card, .b21-c{ animation:none !important; } }
+/* 12-10: never over the title screen (a page opened mid-fight dealt its card onto Join the game) */
+body:has(> #title9) .b21-card{ display:none; }
 </style>
 <style data-suite="cinder-zb22-morale">/* B-22 (Bible W2, shelf; NR-293): the morale card (cinder-zb22-morale.js). */
 .b22-card{ box-sizing:border-box; position:fixed; right:16px; bottom:96px; z-index:2147482550; width:min(92vw, 360px); padding:12px 14px; background:#1b1611; color:#efe6d0;
@@ -6243,6 +6245,20 @@ html.feel-plain .d0-win{ display:none !important; }
 .d29-s.done{ border-color:#6fae7a; color:#6fae7a; }
 .d29-stage{ touch-action:none; user-select:none; cursor:grab; min-height:160px; display:flex; align-items:center; justify-content:center; border:1px dashed rgba(156,122,60,.5); border-radius:10px; }
 .d29-stage svg{ width:min(260px, 80%); height:auto; }
+</style>
+<style data-suite="cinder-zd30-target">/* D-30 · target practice (src/cinder-zd30-target.js): over the title (9700), under the games' own window (10200) */
+.d30-over{position:fixed;inset:0;z-index:10150;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(6,5,3,.86)}
+.d30-box{width:min(460px,100%);max-height:100%;display:flex;flex-direction:column;box-sizing:border-box;padding:14px 16px;background:#1c1712;color:#f2ead8;border:1px solid #b08a4a;border-radius:6px;font-size:var(--fs-base)}
+.d30-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.d30-box h2{margin:0;font-size:var(--fs-xl);letter-spacing:normal;text-transform:none;color:#ffd27a}
+.d30-x{min-height:44px;padding:4px 14px;font:inherit;color:#f2ead8;background:#3a2e20;border:1px solid #b08a4a;border-radius:4px;cursor:pointer}
+.d30-how{margin:4px 0 8px;color:#cbbd9c}
+.d30-list{overflow:auto;min-height:0}
+.d30-last{margin:0 0 8px;padding:6px 10px;border-left:4px solid #e0a526}
+.d30-list button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:44px;margin:0 0 6px;padding:4px 12px;font:inherit;text-align:left;color:#f2ead8;background:#241d15;border:1px solid #5a4a30;border-radius:4px;cursor:pointer}
+.d30-list button:is(:hover,:focus-visible){border-color:#e0a526}
+.d30-list button b{flex:0 0 auto;font-weight:400;color:#ffd27a}
+#d30-door{margin:4px 0 8px;min-height:44px}
 </style>
 <style data-suite="cinder-ze09-depth">/* E-09 · The sheet in three depths (src/cinder-ze09-depth.js): the three-way switch at the top of the sheet */
 .e9-depth{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:6px 10px; }
@@ -8764,6 +8780,36 @@ html body.view-cinder #tb-session-go{ min-height:32px; padding-left:12px; paddin
 .zs-fold > summary{ min-height:44px; display:flex; align-items:center; font-weight:700; cursor:pointer; }
 .zs-fold .zs-folded{ padding:0 0 6px 4px; }
 </style>
+<style data-suite="cinder-zs01-frames">/* S-01 · the frame styles, on the panels P6 marks (.feel-fr, .feel-fg) in the tint's colours; S-02 · the screen glass (src/cinder-zs01-frames.js) */
+html.feel-frame.s01-blueprint:is(#x, *) body:is(#y, *) .feel-fr{background-image:linear-gradient(color-mix(in srgb,var(--feel-ft) 13%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--feel-ft) 13%,transparent) 1px,transparent 1px) !important;background-size:22px 22px !important;background-position:left top !important;background-repeat:repeat !important}
+html.feel-frame.s01-blueprint .feel-fg{box-shadow:inset 0 0 0 1px var(--feel-ft-dim);outline:1px solid var(--feel-ft-dim);outline-offset:-5px}
+html.feel-frame.s01-ledger:is(#x, *) body:is(#y, *) .feel-fr{background-image:linear-gradient(var(--feel-ft),var(--feel-ft)),linear-gradient(var(--feel-ft),var(--feel-ft)),linear-gradient(var(--feel-ft),var(--feel-ft)) !important;background-size:100% 3px,100% 1px,100% 1px !important;background-position:left top,left 6px,left bottom !important;background-repeat:no-repeat !important}
+html.feel-frame.s01-ledger .feel-fg{box-shadow:none}
+html.feel-frame.s01-bare:is(#x, *) body:is(#y, *) .feel-fr{background-image:none !important}
+html.feel-frame.s01-bare .feel-fg{box-shadow:none}
+.s01-pick{display:flex;flex-wrap:wrap;gap:6px}
+.s01-pick button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px;font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:4px;cursor:pointer;opacity:.8}
+.s01-pick button[aria-pressed="true"]{opacity:1;box-shadow:inset 0 0 0 2px #e0a526}
+.s01-i{width:26px;height:20px;flex:0 0 auto}
+.s01-i-terminal{position:relative}
+.s01-i-terminal::before,.s01-i-terminal::after{content:"";position:absolute;width:8px;height:8px;border:2px solid currentColor}
+.s01-i-terminal::before{left:0;top:0;border-right:0;border-bottom:0}
+.s01-i-terminal::after{right:0;bottom:0;border-left:0;border-top:0}
+.s01-i-blueprint{border:1px solid currentColor;background:repeating-linear-gradient(currentColor 0 1px,transparent 1px 6px),repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 6px);opacity:.6}
+.s01-i-ledger{border-top:3px solid currentColor;border-bottom:1px solid currentColor}
+.s01-i-bare{border:1px dotted currentColor;opacity:.4}
+#s02-glass{position:fixed;inset:0;z-index:10200;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at center,transparent 62%,rgba(0,0,0,.42) 100%),repeating-linear-gradient(rgba(0,0,0,.13) 0 1px,transparent 1px 3px);box-shadow:inset 0 0 60px rgba(0,0,0,.5);border-radius:14px;animation:s02flick 7s linear infinite}
+#s02-glass i{position:absolute;left:0;right:0;top:0;height:90px;background:linear-gradient(transparent,rgba(255,255,255,.045),transparent);animation:s02line 9s linear infinite}
+@keyframes s02line{from{transform:translateY(-100px)}to{transform:translateY(110vh)}}
+@keyframes s02flick{0%,46%,50%,100%{opacity:1}48%{opacity:.96}}
+@media (prefers-reduced-motion:reduce){ #s02-glass, #s02-glass i{animation:none} }
+@media print{ #s02-glass{display:none} }
+</style>
+<style data-suite="cinder-zs03-boot">/* S-03 · the start-up log on the title screen (src/cinder-zs03-boot.js) */
+.s03{position:absolute;left:18px;bottom:16px;margin:0;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:var(--fs-sm);line-height:1.5;color:#7ac74f;opacity:.6;pointer-events:none;white-space:pre;text-align:left}
+@media (max-width:600px), (max-height:620px){ .s03{left:12px;bottom:10px;font-size:var(--fs-xs)} }
+@media (max-height:560px){ .s03{display:none} }
+</style>
 <style data-suite="cinder-zs13-captions">/* S-13 · captions for sounds (src/cinder-zs13-captions.js) */
 .s13{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:9420;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;max-width:calc(100vw - 24px)}
 .s13 span{padding:3px 12px;font-size:var(--fs-base);line-height:1.35;color:#fff;background:rgba(0,0,0,.82);border-radius:4px}
@@ -9276,6 +9322,13 @@ body.view-cinder:not([data-cl-tab="fight"]) #cl-flog{ display:none !important; }
   body.view-cinder[data-cl-tab="fight"]:not(.cl-quick-over) #cl-quick:has(.cl-q-who){z-index:59}
   /* the Mysterious Stranger's card stood under this row, out of reach, as it did under the old panel: on a phone he is called from his perk card on the sheet */
   body.view-cinder[data-cl-tab="fight"]:has(#cl-jab:not([hidden])) #cl-ms{display:none !important}
+  /* Note or Whisper and the emote (L-06, L-16, L-17) stood over the end of the turn order: on the Fight tab they stand in the empty band beside the map's zoom, and
+     under an opened panel (z 58) or window */
+  html body.view-cinder[data-cl-tab="fight"] .l06{top:calc(var(--cl-top, 44px) + 117px);right:auto;left:8px;z-index:32}
+  html body.view-cinder[data-cl-tab="fight"] .l16{top:calc(var(--cl-top, 44px) + 117px);right:auto;left:52px;z-index:32}
+  html body.view-cinder[data-cl-tab="fight"] .l06 > .l06-menu{right:auto;left:0}
+  html body.view-cinder[data-cl-tab="fight"] .l16 > .l16-form{right:auto;left:-44px}
+  html body.view-cinder[data-cl-tab="fight"] .l06:has(> .l06-menu:not([hidden])), html body.view-cinder[data-cl-tab="fight"] .l16:has(> .l16-form:not([hidden])){z-index:60}
 }
 </style>
 <style data-suite="spark-0-switches">/* Z075 §4: Settings › Sparks (src/spark-0-switches.js) */
@@ -9953,11 +10006,14 @@ html.s055-nopull, html.s055-nopull body{ overscroll-behavior-y:contain; }
      has run (DOMContentLoaded); it reads and writes nothing. -->
 <div id="suite-loading" role="status" style="position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:#14160f;color:#d8d2bf;font:18px/1.4 Georgia,'Times New Roman',serif;letter-spacing:.04em">Loading the table&hellip;</div>
 <script data-suite="loading">(function(){function done(){var l=document.getElementById("suite-loading");if(l&&l.parentNode)l.parentNode.removeChild(l);try{performance.mark("suite-ready");}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",done);else done();window.addEventListener("load",done);})();</script>
+<!-- S-16 (Bible W11, 12-10): LOADING TIPS.  One line of advice or a joke under "Loading the table", picked by chance, from the first moment until the page is ready.  About the
+     Suite only: no rule is stated here.  It reads and writes nothing, and goes with the screen above. -->
+<script data-suite="loading-tips">(function(){try{var T=["Hold a finger still on the map to ping a spot for everyone.","Journal \u203a Search finds who is carrying it.","Skip is always the normal roll.","A dotted word opens its rule, with the page.","The envelope on the left edge takes complaints. It has heard worse.","Draw on the map \u203a Picture saves it.","Undo is in the log, beside the line you regret.","Sheet menu \u203a Character card: for the fridge.","The dog can be petted. It changes nothing. Do it anyway.","Settings \u203a Feel turns down anything that bothers you.","Journal \u203a Before the game says what you forgot to repair.","The Overseer saw that."],l=document.getElementById("suite-loading");if(!l)return;l.style.flexDirection="column";var s=document.createElement("small");s.id="s16-tip";s.style.cssText="margin-top:14px;max-width:300px;padding:0 20px;text-align:center;font-size:15px;opacity:.75;letter-spacing:0";s.textContent=T[Math.floor(Math.random()*T.length)];l.appendChild(s);}catch(e){}})();</script>
 
 <header class="suite-bar" role="tablist" aria-label="Modes">
   <div class="suite-brand"><b>Helena Suite</b><span>Alt+1&hellip;9, Alt+0 to switch</span></div>
   <!-- Z037 H: the room (a button to the rail's Table box), Rejoin while Solo, and this page's build -->
-  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-10 07:33 UTC">27ecac0a</small></div>
+  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-10 07:52 UTC">8d8a3107</small></div>
     <button class="suite-mode" role="tab" id="mode-suite-fight" data-mode="fight" aria-controls="suite-stage" aria-selected="true">Fight<small>Turn order</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-map" data-mode="map" aria-controls="suite-stage" aria-selected="false">Maps<small>The zone map</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-enc" data-mode="enc" aria-controls="suite-stage" aria-selected="false">Encounter<small>Encounter builder, stat blocks</small></button>
@@ -96254,6 +96310,52 @@ last = get(); follow();
   W.HELENA_CORESWAP = { open:function(d){ return !!safe(function(){ return open(d); }); }, busy:busy };
 })();
 </script>
+<script data-suite="cinder-zd30-target">/* D-30 · TARGET PRACTICE, and X-11 · PRACTICE (THE HELENA BIBLE, Books D and X, W12; taken early 2026-12-10, night shift, R.390).  SHOW.
+   D-30 "From the title screen: every game playable for fun with no stakes, with a best score per player."   X-11 "... open any time."
+   - Target practice on the title's menu, and at the top of Settings > Feel > Practice: every Hands-on game, each with this device's best.
+   - A run: the same game again and again, a little harder each time (the test's difficulty goes up by 1 every second try, to 5).  Perfect is 2 points, Fair 1; a Fail, a Skip
+     or Stop ends it.  The best is this device's own, kept with Feel's settings: a player's device is the player (R.467).
+   - The games are T-09's practice runs: nothing is staked, no line is sent, no sheet or table changes.  Esc or Close leaves.  Wrapped.
+   window.HELENA_TARGET = { open(), best() -> { game: points } } */
+(function(){
+  "use strict";
+  var W = window, D = document, run = null, last = null;
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function F(){ return W.HELENA_FEEL || null; }
+  function best(){ var b = F() ? F().prefs().practice : null, o = {}; if(b && typeof b === "object") Object.keys(b).forEach(function(k){ var n = Math.round(+b[k]); if(n > 0) o[k] = n; }); return o; }
+  function games(){ return safe(function(){ return W.HELENA_HANDS.games.slice(); }) || []; }
+  function label(k){ return safe(function(){ return W.HELENA_PRACTICE.label(k); }) || k; }
+  function word(r){ r = r && typeof r === "object" ? r.result || r.res : r; return r === "Perfect" || r === "Fair" ? r : null; }
+  function next(){
+    if(!run || !D.getElementById("d30-over")) return; var r = run;
+    var ok = safe(function(){ return W.HELENA_HANDS.open({ who:"Target practice", weapon:label(r.k) + " · " + r.pts + (r.pts === 1 ? " point" : " points"), kind:r.k, difficulty:Math.min(5, 1 + Math.floor(r.n / 2)), practice:true, done:function(res){
+      if(run !== r) return; var w = word(res); r.n++; if(w){ r.pts += w === "Perfect" ? 2 : 1; setTimeout(function(){ safe(next); }, 250); } else end(); } }); });
+    if(ok === null || ok === false){ end(); return; }
+    /* the stakes step has nothing to choose in practice: its first button is pressed for the player, a moment later on the first try so the how-to can be read */
+    setTimeout(function(){ safe(function(){ var b = run === r ? D.querySelector(".d0-win button") : null; if(b && /^Power/.test(b.textContent.trim())) b.click(); }); }, r.n ? 200 : 900);
+  }
+  function end(){ if(!run) return; var r = run, b = best(); run = null; var top = r.pts > (b[r.k] || 0); if(top){ b[r.k] = r.pts; safe(function(){ F().set("practice", b); }); } last = { k:r.k, pts:r.pts, top:top }; draw(); }
+  function draw(){
+    var o = D.getElementById("d30-over"); if(!o) return; var b = best(), g = games();
+    o.querySelector(".d30-list").innerHTML = (last ? '<p class="d30-last" role="status"><b>' + esc(label(last.k)) + ":</b> " + last.pts + (last.pts === 1 ? " point" : " points") + (last.top ? ". A new best." : "") + "</p>" : "") +
+      (g.length ? g.map(function(k){ return '<button type="button" data-d30="' + esc(k) + '"><span>' + esc(label(k)) + "</span><b>" + (b[k] ? "best " + b[k] : "not yet") + "</b></button>"; }).join("") : "<p>The games are switched off on this device.</p>");
+    if(last){ var f = o.querySelector('[data-d30="' + last.k + '"]'); if(f) f.focus(); }
+  }
+  var back = null;
+  function close(){ run = null; var o = D.getElementById("d30-over"); if(o) o.remove(); if(back && back.isConnected) safe(function(){ back.focus(); }); back = null; }
+  function open(){
+    if(F() && F().plain) return false; close(); last = null; back = D.activeElement; var o = D.createElement("div"); o.id = "d30-over"; o.className = "d30-over"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Target practice");
+    o.innerHTML = '<div class="d30-box"><div class="d30-top"><h2>Target practice</h2><button type="button" class="d30-x">Close</button></div><p class="d30-how">Perfect 2, Fair 1. A Fail ends the run.</p><div class="d30-list"></div></div>';
+    o.addEventListener("click", function(e){ var b = e.target.closest("[data-d30]"); if(e.target === o || e.target.closest(".d30-x")){ close(); return; } if(b && !run){ safe(function(){ F().wake(); }); run = { k:b.getAttribute("data-d30"), n:0, pts:0 }; next(); } });
+    o.addEventListener("keydown", function(e){ if(e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); close(); } });
+    D.body.appendChild(o); draw(); o.querySelector(".d30-list button, .d30-x").focus(); return true;
+  }
+  function door(){ var t = D.getElementById("t09-practice"), h = t && t.querySelector("h3"); if(!h || t.querySelector("#d30-door")) return; var b = D.createElement("button"); b.type = "button"; b.id = "d30-door"; b.className = "zs-act"; b.textContent = "Target practice: play for a best score"; b.addEventListener("click", function(){ safe(function(){ W.HELENA_MENU.close(); }); setTimeout(function(){ safe(open); }, 200); }); h.insertAdjacentElement("afterend", b); }
+  setInterval(function(){ safe(door); }, 1300);
+  W.HELENA_TARGET = { open:function(){ return !!safe(open); }, best:function(){ return safe(best) || {}; } };
+})();
+</script>
 <script data-suite="cinder-ze04-gear">/* E-04 · GEAR SHOWS (THE HELENA BIBLE, Book E, W3; taken from the shelf 2026-12-05, night shift).  SHOW.
    "Worn armor tints the part it covers; a helmet, a pack and the weapon in hand are drawn on."
    On E-01's body figure (HELENA_BODY.svg, wrapped here; E-01's file is untouched), wherever it is drawn (the Conditions panel, the
@@ -97014,7 +97116,7 @@ last = get(); follow();
   function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   function put(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
   var reducedOS = false; try{ reducedOS = !!(W.matchMedia && W.matchMedia("(prefers-reduced-motion: reduce)").matches); }catch(e){}
-  var DEF = { fx:true, volUi:40, volMusic:50, reduce:reducedOS, shake:true, gore:true, captions:false };   /* gore: C-14 (12-10), the hit splash */
+  var DEF = { fx:true, volUi:40, volMusic:50, reduce:reducedOS, shake:true, gore:true, captions:false, frameStyle:"terminal", glass:false, practice:null };   /* gore: C-14 (12-10), the hit splash */
   /* CMD Z071 (Howl, 11-30): THE ESCAPE HATCH.  #plain in the address loads the page with all of Feel off: no title screen,
      effects, frames, sound or stage.  Nothing is written to this device's settings; drop #plain and reload, and they are back. */
   var PLAIN = false; try{ PLAIN = /(^#|[#&])plain(&|$)/.test(String(W.location.hash || "")); }catch(e){}
@@ -99577,7 +99679,7 @@ last = get(); follow();
     box.addEventListener("pointerdown", press);
     D.addEventListener("keydown", key, true);
   }
-  function key(e){ if(!box) return; if(D.getElementById("trl9")) return;   /* Z086: the trailer is open over the title; its keys are its own */
+  function key(e){ if(!box) return; if(D.getElementById("trl9") || D.getElementById("d30-over") || D.querySelector(".d0-win")) return;   /* D-30 (12-10): target practice over the title keeps its own keys */   /* Z086: the trailer is open over the title; its keys are its own */
     if(e.key === "Escape"){ e.preventDefault(); close(); return; } if(!box.classList.contains("menu")){ e.preventDefault(); press(); } }
   /* Z082 (Howl, 12-09): the table this page carries, "" in the product file: a new device joins it with no link */
   function ours(){ return W.HELENA_JOINCARD && W.HELENA_OUR_TABLE ? String(W.HELENA_OUR_TABLE) : ""; }
@@ -99601,6 +99703,7 @@ last = get(); follow();
                       : ours() ? '<button type="button" class="t9-go" data-t9="ours">Join the game<span>then tap your character</span></button>'
                       : '<button type="button" class="t9-go" data-t9="join">Join the game<span>paste the link from the group chat</span></button>') +
       (W.HELENA_TRAILER ? '<button type="button" data-t9="trl">Watch the trailer</button>' : "") +
+      (W.HELENA_TARGET ? '<button type="button" data-t9="tgt">Target practice</button>' : "") +
       (lr || ours() ? '<button type="button" data-t9="join">Join another table</button>' : "") +   /* A-02 (Bible D2): no Solo here; Offline mode is in Settings › Advanced */
       '<button type="button" data-t9="set">Settings</button><button type="button" data-t9="cred">Credits</button>';
     m.hidden = false; box.querySelector(".t9-press").hidden = true;
@@ -99612,6 +99715,7 @@ last = get(); follow();
     wakeSound();
     var k = b.getAttribute("data-t9"), f = F(); if(f) f.sound("tick", { bus:"ui" });
     if(k === "cred"){ credits(); return; }
+    if(k === "tgt"){ safe(function(){ W.HELENA_TARGET.open(); }); return; }
     if(k === "trl"){ safe(function(){ W.HELENA_TRAILER.play(function(){ if(box) { var g = box.querySelector(".t9-go"); if(g) g.focus(); } }); }); return; }
     close();
     if(k === "cont") safe(function(){ var r = W.SUITE_TABLEBOX.enter(); if(r && r.then) r.then(function(){ setTimeout(function(){ recap(true); }, 1200); }); });
@@ -110663,6 +110767,85 @@ W.HELENA_MENU = { open:open, close:close, isOpen:isOpen, page:function(){ return
 show("display"); veil.hidden = true;
 })(window);
 </script>
+<script data-suite="cinder-zs01-frames">/* S-01 · FRAMES, SET TWO, and S-02 · SCREEN GLASS (THE HELENA BIBLE, Book S, W11; taken early 2026-12-10, night shift, R.390).  SHOW.
+   S-01 "Four frame styles for the Tint dial's panels: Terminal, Blueprint, Ledger, Bare."
+   S-02 "An optional curved-glass effect with a faint flicker and a moving scanline.  Off under Reduce motion."
+   - Settings > Feel > The look gains Frame style (Terminal is P6's own, and the default) and Screen glass (off until switched on).  The styles draw on the
+     panels P6 already marks, in the tint's colours; the Terminal frame switch still turns every frame off.
+   - The glass is one layer over the page that takes no press: darker corners, faint lines, a slow bright line, a flicker of 4% every few seconds.
+   - This device's own (Feel's settings).  Both off with Effects and under #plain; the glass off under Reduce motion.  Wrapped (R.464).
+   window.HELENA_FRAMES = { style(), glass() } */
+(function(){
+  "use strict";
+  var W = window, D = document, R = D.documentElement, ST = [["terminal", "Terminal"], ["blueprint", "Blueprint"], ["ledger", "Ledger"], ["bare", "Bare"]];
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function F(){ return W.HELENA_FEEL || null; }
+  function style(){ var f = F(), s = f ? f.prefs().frameStyle : ""; return ST.some(function(x){ return x[0] === s; }) ? s : "terminal"; }
+  function glass(){ var f = F(); if(!f || f.plain) return false; var p = f.prefs(); return p.glass === true && !!p.fx && !p.reduce; }
+  function apply(){
+    var s = style(), g = D.getElementById("s02-glass"), on = glass(); ST.forEach(function(x){ if(x[0] !== "terminal" && R.classList.contains("s01-" + x[0]) !== (x[0] === s)) R.classList.toggle("s01-" + x[0], x[0] === s); });
+    if(on && !g){ g = D.createElement("div"); g.id = "s02-glass"; g.setAttribute("aria-hidden", "true"); g.innerHTML = "<i></i>"; D.body.appendChild(g); } else if(!on && g) g.remove();
+  }
+  function rows(){
+    var dial = D.getElementById("feel-look"), el = D.getElementById("s01-rows"), f = F(); if(!dial || !f || f.plain) return;
+    if(!el){ el = D.createElement("div"); el.id = "s01-rows"; el.addEventListener("click", function(e){ var b = e.target.closest("[data-s01]"); if(b) F().set("frameStyle", b.getAttribute("data-s01")); else if(e.target.closest("[data-s02]")) F().set("glass", F().prefs().glass !== true); else return; safe(apply); safe(rows); }); dial.appendChild(el); }
+    if(el.parentNode !== dial) dial.appendChild(el); var s = style(), g = f.prefs().glass === true, k = s + g; if(el.getAttribute("data-s") === k) return; el.setAttribute("data-s", k);
+    el.innerHTML = '<div class="zs-row"><div class="zs-lab"><b>Frame style</b></div><div class="zs-ctl s01-pick" role="group" aria-label="Frame style">' + ST.map(function(x){ return '<button type="button" data-s01="' + x[0] + '" aria-pressed="' + (x[0] === s) + '"><i class="s01-i s01-i-' + x[0] + '"></i>' + x[1] + "</button>"; }).join("") + "</div></div>" +
+      '<div class="zs-row"><div class="zs-lab"><b>Screen glass</b><span class="zs-hint">An old screen\'s curve and lines, over everything.</span></div><div class="zs-ctl"><button type="button" class="zs-switch" data-s02="1" role="switch" aria-checked="' + g + '" aria-label="Screen glass"><span class="zs-knob"></span><span class="zs-sw-word">' + (g ? "On" : "Off") + "</span></button></div></div>";
+  }
+  (function hook(n){ var f = F(); if(!f || !f.onPrefs){ if(n < 60) setTimeout(function(){ hook(n + 1); }, 250); return; } f.onPrefs(function(){ safe(apply); }); safe(apply); })(0);
+  setInterval(function(){ safe(rows); }, 900);
+  W.HELENA_FRAMES = { style:style, glass:glass };
+})();
+</script>
+<script data-suite="cinder-zs03-boot">/* S-03 · BOOT SEQUENCE (THE HELENA BIBLE, Book S, W11; taken early 2026-12-10, night shift, R.390).  SHOW.
+   "The title screen types a short start-up log before the title appears.  Skippable."
+   - Seven short lines type themselves in the title screen's lower left corner, with this page's own facts: its build, how many sheets, creatures and items it holds.
+   - BESIDE the title, not before it: Howl asked on 12-09 (Z081) for the menu with Join the game to come up at once, so nothing waits for this and there is nothing to
+     skip (R.466).  It takes no press, is not read aloud, and goes with the title.
+   - Reduce motion: the lines stand there at once.  #plain has no title screen.  Wrapped.   window.HELENA_BOOTLOG = { lines() } */
+(function(){
+  "use strict";
+  var W = window, D = document;
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function n(o){ return o ? Object.keys(o).length : 0; }
+  function row(a, b){ a = a + " "; while(a.length < 24) a += "."; return a + " " + b; }
+  function lines(){
+    var ch = (safe(function(){ return W.SUITE_STATE.get().chars; }) || []).filter(function(c){ return c && c.name; }).length;
+    return ["build " + (safe(function(){ return W.SUITE_BUILD.id; }) || "unknown"), row("sheets", ch + " found"), row("bestiary", safe(function(){ return n(W.BESTIARY.creatures); }) + " kinds"), row("supplies", n(W.ITEMS) + " on file"), row("geiger", "quiet"), row("dog", "good"), "ready."];
+  }
+  function start(box){
+    if(box.querySelector(".s03")) return; var p = D.createElement("pre"), t = lines().join("\n"), i = 0, f = W.HELENA_FEEL; p.className = "s03"; p.setAttribute("aria-hidden", "true"); box.appendChild(p);
+    if(f && f.prefs().reduce){ p.textContent = t; return; } (function step(){ if(!p.isConnected) return; i = Math.min(t.length, i + 3); p.textContent = t.slice(0, i); if(i < t.length) setTimeout(step, 24); })();
+  }
+  if(W.MutationObserver && D.body) new W.MutationObserver(function(ms){ ms.forEach(function(m){ [].forEach.call(m.addedNodes, function(e){ if(e.id === "title9") safe(function(){ start(e); }); }); }); }).observe(D.body, { childList:true });
+  safe(function(){ var b = D.getElementById("title9"); if(b) start(b); });
+  W.HELENA_BOOTLOG = { lines:function(){ return safe(lines) || []; } };
+})();
+</script>
+<script data-suite="cinder-zs11-names">/* S-11 · SCREEN READER LABELS (THE HELENA BIBLE, Book S, W11; taken early 2026-12-10, night shift, R.390).  SHOW.
+   "Every button and bar has a spoken label; a roll's result is announced."
+   - zoe/audit/s11_names.py asks the browser for every control's spoken name on every tab, both views: these are the ones that had none (a box whose words stand
+     beside it on screen but are not tied to it).  Each is given the words a sighted player reads there.  Nothing on screen changes.
+   - The panes rewrite some of these boxes, so the names are put back within 1.5 s of a redraw; a control that has a name of its own is never touched.
+   - A roll's result is already said aloud by Spark S-040.  Wrapped.   window.HELENA_NAMES = { run() -> how many were named } */
+(function(){
+  "use strict";
+  var D = document;
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  var BY = { "#dens":"Density", "#env":"Environment", "#size":"Map scale", "#gmtext":"The map in words, for the Overseer", "#lf-table":"Loot table", "#s-comp":"Complication at or above", "#s-crit":"Critical at or below", "#s-dice":"Dice", "#s-tn":"Target number",
+    "#cs-arm-hp":"Armour HP now", "#cs-cp-hp":"The companion's HP now", "#cs-cp-hpmax":"The companion's maximum HP", "#cs-hp":"Current HP", "#cs-rads":"Radiation damage", "#cs-notes":"Notes",
+    '[data-lt-in="who"]':"Who searches", '[data-lt-in="ap"]':"Action Points spent on the search", '[data-lt-in="eff"]':"Effects rolled", '[data-lt-in="handq"]':"How many", 'input[data-if="name"]':"Item name", 'input[data-pf="name"]':"Perk name" };
+  for(var i = 0; i < 3; i++){ BY["#n14-a" + i + "-type"] = "Attack " + (i + 1) + ": damage type"; BY["#n14-a" + i + "-uses"] = "Attack " + (i + 1) + ": what it rolls"; }
+  function run(){
+    var n = 0; Object.keys(BY).forEach(function(q){ [].forEach.call(D.querySelectorAll(q + ":not([aria-label]):not([aria-labelledby])"), function(e){ if(e.labels && e.labels.length && e.labels[0].textContent.trim()) return; e.setAttribute("aria-label", BY[q]); n++; }); });
+    [].forEach.call(D.querySelectorAll(".f21-bar:not([aria-label])"), function(e){ var r = e.closest("details, li, section, div:not(.f21-bar)"), t = r && r.querySelector("b, summary, h3, h4"); e.setAttribute("aria-label", (t ? t.textContent.trim().slice(0, 60) : "Collection") + ", found"); n++; });
+    return n;
+  }
+  setInterval(function(){ if(!D.hidden) safe(run); }, 1500);
+  window.HELENA_NAMES = { run:function(){ return safe(run) || 0; } };
+})();
+</script>
 <script data-suite="cinder-zs13-captions">/* S-13 · CAPTIONS FOR SOUNDS (THE HELENA BIBLE, Book S, W11; taken early 2026-12-10, night shift, R.390).  SHOW.
    "An option that shows a small caption for each important sound ('a roar, to the east')."
    - Settings > Feel > Captions for sounds, off until switched on (it is an option): this device's own, in Feel's settings.  It works with the sound
@@ -111942,7 +112125,7 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
   function safe(fn){ try{ return fn(); }catch(e){ return null; } }
   function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function plain(){ var f = W.HELENA_FEEL; return !!(f && f.plain); }
-  var NAMES = { pump:"Shotguns: the pump", charge:"Energy weapons: the charge", spin:"Heavy weapons: the spin-up", windup:"Blunt weapons: the wind-up", combo:"Unarmed: the combo",
+  var NAMES = { lamp:"The lamp: one timed tap", ring:"Pistols: the ring", breath:"Rifles: the breath", recoil:"Automatics: the recoil", swing:"Melee: the swing", pump:"Shotguns: the pump", charge:"Energy weapons: the charge", spin:"Heavy weapons: the spin-up", windup:"Blunt weapons: the wind-up", combo:"Unarmed: the combo",
     arc:"Thrown and explosives: the arc", sweep:"Flamers: the sweep", dig:"Scavenging: the dig" };
   function label(k){ return NAMES[k] || String(k).replace(/[-_]/g, " ").replace(/^./, function(c){ return c.toUpperCase(); }); }
   function play(kind){
@@ -111961,7 +112144,7 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
       '<div class="t09-games">' + games.map(function(k){ return '<button type="button" class="zs-act" data-t09="' + esc(k) + '"' + (plain() ? " disabled" : "") + ">" + esc(label(k)) + "</button>"; }).join("") + "</div>";
   }
   setInterval(function(){ safe(paint); }, 1200);
-  W.HELENA_PRACTICE = { play:function(k){ return safe(function(){ return play(k); }) || false; } };
+  W.HELENA_PRACTICE = { label:label, play:function(k){ return safe(function(){ return play(k); }) || false; } };
 })();
 </script>
 <script data-suite="cinder-zt1-keywords">/* T-01 KEYWORD TIPS (THE HELENA BIBLE, W1; built 2026-11-30, day shift).  Every weapon and armour quality (and the Stunned condition,
@@ -112726,31 +112909,12 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
   /* Z079 C7 (12-09): the first ship after 11-29 carries the whole backlog, the things a player sees first at the top.  A new id,
      so every device shows it once per session as before. */
   var RELEASE = { id:"ship-2026-12-10", name:"New since the last game", lines:[
+    "Target practice on the title screen: every Hands-on game, with your best score. Settings › Feel has frame styles and a screen glass. On a phone the whole turn order is in sight, and every box has a name for screen readers.",
     "The Suite opens faster, above all on phones, and a phone left alone rests its battery. A won fight ends on CLEAR with the party's portraits. Settings › Feel › Captions for sounds says the important sounds in words.",
     "Fixed: on a phone the fight's map and turn order are in full sight. The dice tumble, shots leave brass and scorches, the last kill runs slow, and an injured limb shows on the token. The Overseer can bring rain, snow, dust or night to the map. Journal › Before the game lists what your character still needs.",
     "The Journal has a timeline, the story so far on one page, and a Search over quests, people, places and items. Save the map or a scene as a picture. The roll window names your perks that fit the roll, a legendary find is revealed line by line, and your XP box fills toward the next level.",
     "Fixed: your standing with a faction changes a test's Difficulty again. Standings are meters in the Journal, in town and in the shops, and everyone sees one move. The Overseer can track a quest, and a finished quest gets its stamp. Sheet menu › Character card saves a picture of your character.",
-    "Perk cards have a picture, their rule and their page, and one glows while it applies.",
-    "The repeating blip in a room is gone (it was the turn card and the log replaying their sounds). A power-armour token no longer turns to stripes on a browser that guards its canvas.",
-    "The band at the top of the Character tab is gone: the Simple view, the Simple / Standard / Full switch, the status line and the stat dials.",
-    "An attack with no target named (a grenade at a zone) rolls at the attacker's own number. The buff and morale cards leave when the fight ends. The trailer restarts; Sound off silences everything. The header shows the real scene number, and the Fight tab's cards no longer linger over other tabs.",
-    "The why folds and long hints are gone from every pane. Junk has a count and a Salvage button on the party ledger. Tap the portrait square on a sheet to add a picture: it becomes that character's token. Rads and exhaustion show on a character's tab only when above 0.",
-    "Ending combat clears burning, Aim and Defend. Tap the AP box to change either pool. Everyone can edit, take control of or remove any sheet. The envelope is now Tell Claude.",
-    "Fixed: joining always shows the table's real characters, the background noise is off, and the header and Character tab hold still.",
-    "Join the game works on any device now, with no link: press it, then tap your character.",
-    "The menu now opens by itself: Join the game is the glowing green button at the top. Watch the trailer from the same menu, or from Settings › Display.",
-    "The table moves and sounds alive: health bars, rising numbers, hit effects, a title screen and sounds, all made in code. Settings › Feel turns any of it down or off.",
-    "Hands-on: after a hit you may play a quick game for its stake. Skip is always the normal roll.",
-    "Scenes: the Overseer opens a stage with a backdrop; characters pose and speak. NPCs have cards, and everyone you meet is kept in the Journal's cast.",
-    "Named enemies get a title card when they enter the fight.",
-    "The Journal's bestiary fills in as you meet, hurt and bring down each kind, and shows weak spots after three fights.",
-    "Music and sound: radio stations, town and road music, stings, footsteps by the ground underfoot, and sounds from the left or right of the map. Settings › Feel › Every sound has a switch for each.",
-    "Sparks: small helpers, all on, such as your turn calling you from another tab and your HP in the tab's title. Settings › Sparks lists each one with its switch.",
-    "Tap a keyword for the Guide's rule, with its page.",
-    "Each character's body is drawn on the sheet: tap a part to see its armour and injuries.",
-    "On the road: a picture of the trip; a Skirmish plays out as a short scene. Craft has a stew pot and a recipe book.",
-    "House rules now on, each the Overseer's to switch off in Settings › House rules: dealt initiative, morale, Risk it, training, the daily scrap run and raids.",
-    "Tell Claude: the envelope button on every screen. Complaints, opinions and ideas go to the builder, not the Overseer." ] };
+    "Perk cards have a picture, their rule and their page, and one glows while it applies." ] };
   function whatsNew(force){
     if(plain()) return false;
     var key = "helena-whatsnew-" + RELEASE.id + "-s" + sessionN();
