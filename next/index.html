@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helena Suite — Fallout 2d20 table tools</title>
-<script data-suite="build">window.SUITE_BUILD={id:"b896f39a",at:"2026-12-09 23:31 UTC"};</script>
+<script data-suite="build">window.SUITE_BUILD={id:"ac62ab05",at:"2026-12-10 00:18 UTC"};</script>
 <!-- Built by build-suite.js. Do not hand-edit: change the file under src/ (or the
      zone map generator in its own folder) and re-run `node build-suite.js`. -->
 <style>
@@ -9665,7 +9665,7 @@ html.s055-nopull, html.s055-nopull body{ overscroll-behavior-y:contain; }
 <header class="suite-bar" role="tablist" aria-label="Modes">
   <div class="suite-brand"><b>Helena Suite</b><span>Alt+1&hellip;9, Alt+0 to switch</span></div>
   <!-- Z037 H: the room (a button to the rail's Table box), Rejoin while Solo, and this page's build -->
-  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-09 23:31 UTC">b896f39a</small></div>
+  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-10 00:18 UTC">ac62ab05</small></div>
     <button class="suite-mode" role="tab" id="mode-suite-fight" data-mode="fight" aria-controls="suite-stage" aria-selected="true">Fight<small>Turn order</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-map" data-mode="map" aria-controls="suite-stage" aria-selected="false">Maps<small>The zone map</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-enc" data-mode="enc" aria-controls="suite-stage" aria-selected="false">Encounter<small>Encounter builder, stat blocks</small></button>
@@ -109040,8 +109040,14 @@ if(D.readyState === "loading") D.addEventListener("DOMContentLoaded", boot); els
   function rgb(h){ return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
   function shade(c, f){ return c.map(function(v){ return Math.max(0, Math.min(255, Math.round(v * f))); }); }
   /* the knight repainted: one 32x32 canvas a paint, cached as a data URL */
+  /* Z087 (Howl, game night 12-09: "Alvin's token is messy"): a browser that guards its canvas against fingerprinting (Firefox's
+     resistFingerprinting and the like) hands back scrambled pixels, and the repainted picture came out as coloured stripes.
+     A 4x4 square of one colour is read back first; if it is not that colour, the canvas is not used. */
+  function canvasOk(){ try{ var c = document.createElement("canvas"); c.width = c.height = 4; var g = c.getContext("2d"); g.fillStyle = "#123456"; g.fillRect(0, 0, 4, 4);
+    var d = g.getImageData(0, 0, 4, 4).data; for(var i = 0; i < d.length; i += 4) if(d[i] !== 18 || d[i + 1] !== 52 || d[i + 2] !== 86 || d[i + 3] !== 255) return false; return true; }catch(e){ return false; } }
   function make(p, done){
     if(cache[p]){ done(cache[p]); return; }
+    if(!canvasOk()){ var plainSrc = W.HELENA_SPRITES.url("knight"); if(plainSrc){ cache[p] = plainSrc; done(plainSrc); } return; }   /* the knight in its own colours */
     if(pending[p]){ pending[p].push(done); return; }
     pending[p] = [done];
     var src = W.HELENA_SPRITES.url("knight"); if(!src){ delete pending[p]; return; }
@@ -109133,8 +109139,14 @@ if(D.readyState === "loading") D.addEventListener("DOMContentLoaded", boot); els
   function safe(fn){ try{ return fn(); }catch(e){ return null; } }
   function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function plain(){ var f = W.HELENA_FEEL; return !!(f && f.plain) || D.documentElement.classList.contains("feel-plain"); }
+  /* Z087 (Howl, game night 12-09: "Alvin's token is messy"): a browser that guards its canvas against fingerprinting (Firefox's
+     resistFingerprinting and the like) hands back scrambled pixels, and the repainted picture came out as coloured stripes.
+     A 4x4 square of one colour is read back first; if it is not that colour, the canvas is not used. */
+  function canvasOk(){ try{ var c = document.createElement("canvas"); c.width = c.height = 4; var g = c.getContext("2d"); g.fillStyle = "#123456"; g.fillRect(0, 0, 4, 4);
+    var d = g.getImageData(0, 0, 4, 4).data; for(var i = 0; i < d.length; i += 4) if(d[i] !== 18 || d[i + 1] !== 52 || d[i + 2] !== 86 || d[i + 3] !== 255) return false; return true; }catch(e){ return false; } }
   function url(k){
     if(!EMBLEMS[k]) return null; if(urls[k]) return urls[k];
+    if(!canvasOk()) return null;
     var g = EMBLEMS[k], cv = D.createElement("canvas"); cv.width = 10; cv.height = 10; var c = cv.getContext("2d");
     c.fillStyle = "#14110d"; for(var y = 0; y < 8; y++) for(var x = 0; x < 8; x++) if(g[y][x] === "#"){ c.fillRect(x, y + 1, 1, 1); c.fillRect(x + 2, y + 1, 1, 1); c.fillRect(x + 1, y, 1, 1); c.fillRect(x + 1, y + 2, 1, 1); }
     c.fillStyle = "#f2e6c8"; for(y = 0; y < 8; y++) for(x = 0; x < 8; x++) if(g[y][x] === "#") c.fillRect(x + 1, y + 1, 1, 1);
@@ -110209,7 +110221,11 @@ W.HELENA_ROADTAB = { paint:paint, fold:function(){ return fold; }, openCamp:toRo
     if(t.closest('[role="tab"], .tab, .tabs button')) return play("tab");
     var s = t.closest('[role="switch"], [aria-pressed]'); if(s) return play("toggle");
     var x = t.closest("[aria-expanded]"); if(x) return setTimeout(function(){ play(x.getAttribute("aria-expanded") === "true" ? "open" : "close"); }, 0); }); }, true);
-  D.addEventListener("toggle", function(e){ safe(function(){ var t = e.target; if(t && t.tagName === "DETAILS") play(t.open ? "open" : "close"); }); }, true);
+  /* Z087 (Howl, game night 12-09: "a weird pew sound every 4-10 seconds"): a fold the page itself rebuilds open (the turn card, on
+     every repaint of the turn order in a room) fires "toggle" too.  Only a fold a person just pressed makes the sound. */
+  var lastHand = 0;
+  ["pointerdown", "keydown"].forEach(function(n){ D.addEventListener(n, function(){ lastHand = Date.now(); }, true); });
+  D.addEventListener("toggle", function(e){ safe(function(){ var t = e.target; if(t && t.tagName === "DETAILS" && Date.now() - lastHand < 700) play(t.open ? "open" : "close"); }); }, true);
   D.addEventListener("change", function(e){ safe(function(){ var t = e.target; if(t && t.type === "checkbox") play("toggle"); }); }, true);
   D.addEventListener("keydown", function(e){ safe(function(){ var t = e.target; if(!t || e.ctrlKey || e.metaKey || e.altKey || !e.key || e.key.length !== 1) return;
     if(t.tagName === "TEXTAREA" || (t.tagName === "INPUT" && /^(text|search|number|)$/.test(t.type || "")) || t.isContentEditable) play("type"); }); }, true);
@@ -110758,14 +110774,15 @@ function play(kind, force){
 /* the browser lets a page make sound only after a press: the first press anywhere wakes it when sound is on */
 D.addEventListener("pointerdown", function(){ if(get(SND_KEY) === "1" && !AC) wake(); }, true);
 /* a new line in the session log (the ticker is newest first) */
-var seenTop = null;
+var seenTop = null, seenText = null;
 function watchLog(){
   var t = $("tb-ticker"); if(!t || typeof W.MutationObserver !== "function") return false;
-  seenTop = t.firstElementChild;
+  seenTop = t.firstElementChild; seenText = seenTop ? String(seenTop.textContent || "") : null;
   new W.MutationObserver(function(){
     var f = t.firstElementChild; if(!f || f === seenTop) return; seenTop = f;
-    if(get(SND_KEY) !== "1" || !AC) return;
     var txt = String(f.textContent || "");
+    if(txt === seenText) return; seenText = txt;   /* Z087: a repaint of the same top line is not a new line (it ticked every few seconds in a room) */
+    if(get(SND_KEY) !== "1" || !AC) return;
     play(/\bd20\b|\bd6\b|\bCD\b|success|rolls?\b|rolled/i.test(txt) ? "dice" : "tick");
   }).observe(t, { childList:true });
   return true;
@@ -112955,7 +112972,8 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
   /* ================================================================ U-12: what's new */
   /* Z079 C7 (12-09): the first ship after 11-29 carries the whole backlog, the things a player sees first at the top.  A new id,
      so every device shows it once per session as before. */
-  var RELEASE = { id:"ship-2026-12-09", name:"New since the last game", lines:[
+  var RELEASE = { id:"ship-2026-12-10", name:"New since the last game", lines:[
+    "The repeating blip in a room is gone (it was the turn card and the log replaying their sounds). A power-armour token no longer turns to stripes on a browser that guards its canvas.",
     "The band at the top of the Character tab is gone: the Simple view, the Simple / Standard / Full switch, the status line and the stat dials.",
     "An attack with no target named (a grenade at a zone) rolls at the attacker's own number. The buff and morale cards leave when the fight ends. The trailer restarts; Sound off silences everything. The header shows the real scene number, and the Fight tab's cards no longer linger over other tabs.",
     "The why folds and long hints are gone from every pane. Junk has a count and a Salvage button on the party ledger. Tap the portrait square on a sheet to add a picture: it becomes that character's token. Rads and exhaustion show on a character's tab only when above 0.",
@@ -114128,9 +114146,15 @@ window.HELENA_OUR_TABLE = "helena-table:1:eyJ1IjoiaHR0cHM6Ly9iaHJleXdwZ2ppZXJvbm
   function set(id, url){ if(!ok(url)) return false; var c = charOf(id); return write(id, url, "A picture for " + ((c && c.name) || "a character")); }
   function clear(id){ var c = charOf(id); if(!c || c.portrait == null) return false; return write(id, null, ((c && c.name) || "A character") + "’s picture taken off"); }
   /* cut square from the middle, shrink, and lower the quality (then the size) until it fits */
+  /* Z087 (Howl, game night 12-09: "Alvin's token is messy"): a browser that guards its canvas against fingerprinting (Firefox's
+     resistFingerprinting and the like) hands back scrambled pixels, and the repainted picture came out as coloured stripes.
+     A 4x4 square of one colour is read back first; if it is not that colour, the canvas is not used. */
+  function canvasOk(){ try{ var c = document.createElement("canvas"); c.width = c.height = 4; var g = c.getContext("2d"); g.fillStyle = "#123456"; g.fillRect(0, 0, 4, 4);
+    var d = g.getImageData(0, 0, 4, 4).data; for(var i = 0; i < d.length; i += 4) if(d[i] !== 18 || d[i + 1] !== 52 || d[i + 2] !== 86 || d[i + 3] !== 255) return false; return true; }catch(e){ return false; } }
   function shrink(file){
     return new Promise(function(res, rej){
       if(!file || !/^image\//.test(String(file.type || ""))){ rej(new Error("That file is not a picture.")); return; }
+      if(!canvasOk()){ rej(new Error("This browser scrambles pictures made in the page (its canvas protection). Allow canvas for this site, or add the picture from another browser.")); return; }
       var url = URL.createObjectURL(file), im = new Image();
       im.onload = function(){
         try{
