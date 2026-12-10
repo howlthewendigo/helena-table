@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helena Suite — Fallout 2d20 table tools</title>
-<script data-suite="build">window.SUITE_BUILD={id:"806d0681",at:"2026-12-10 06:45 UTC"};</script>
+<script data-suite="build">window.SUITE_BUILD={id:"d618a5a9",at:"2026-12-10 07:08 UTC"};</script>
 <!-- Built by build-suite.js. Do not hand-edit: change the file under src/ (or the
      zone map generator in its own folder) and re-run `node build-suite.js`. -->
 <style>
@@ -6097,6 +6097,68 @@ html.feel-plain .b7-swap{ display:none !important; }
 [data-census="gone"]{ display:none !important; }
 html.census-player [data-census="overseer"]{ display:none !important; }
 </style>
+<style data-suite="cinder-zc01-dice">/* C-01 the tumbling dice, C-02 the big moments (src/cinder-zc01-dice.js), C-03 the Combat Die's own faces (data-cd, src/dice-roller.html) */
+.c01{position:fixed;inset:0;z-index:10050;pointer-events:none;overflow:hidden}
+.c01-d{position:fixed;display:flex;align-items:center;justify-content:center;will-change:transform}
+.c01-d svg{position:absolute;inset:0;width:100%;height:100%}
+.c01-d b{position:relative;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:var(--fs-xl);color:#1d1710}
+.c01-cd{box-sizing:border-box;background:#e9dfc6;border:3px solid #14110d;border-radius:4px;box-shadow:inset -4px -4px 0 #cbb98c}
+.c01-set{opacity:0;transition:opacity .12s}
+.c02{position:fixed;z-index:10051;pointer-events:none;border-radius:4px}
+.c02-1{box-shadow:0 0 0 3px #ffd24a,0 0 26px 8px rgba(255,210,74,.85);animation:c02one .85s ease-out both}
+.c02-20{box-shadow:0 0 0 3px #e0402a,0 0 22px 6px rgba(224,64,42,.75);animation:c02twenty .85s linear both}
+@keyframes c02one{0%{opacity:0;transform:scale(.8)}25%{opacity:1;transform:scale(1.12)}100%{opacity:0;transform:scale(1.35)}}
+@keyframes c02twenty{0%{opacity:1}30%{opacity:.15}55%{opacity:1}100%{opacity:0}}
+/* C-03: one pip, two pips, nothing, nothing, the burst, the burst.  The number stays in the page for a screen reader and for every piece that reads it. */
+:is(.die, .c01-cd b)[data-cd]{--c03-1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath d='M5 3h2v1h1v1h1v2H8v1H7v1H5V8H4V7H3V5h1V4h1z'/%3E%3C/svg%3E");--c03-2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath d='M2 1h2v1h1v2H4v1H2V4H1V2h1zM8 7h2v1h1v2h-1v1H8v-1H7V8h1z'/%3E%3C/svg%3E");--c03-5:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath d='M5 0h2v3h1V2h1V1h2v2h-1v1H9v1h3v2H9v1h1v1h1v2H9v-1H8V9H7v3H5V9H4v1H3v1H1V9h1V8h1V7H0V5h3V4H2V3H1V1h2v1h1v1h1z'/%3E%3C/svg%3E")}
+.die[data-cd] .face{position:relative;width:24px;height:24px;font-size:0 !important}
+.die[data-cd] .face::before, .c01-cd b[data-cd]::before{content:"";display:block;width:24px;height:24px;background:currentColor;-webkit-mask:var(--c03) center/contain no-repeat;mask:var(--c03) center/contain no-repeat}
+:is(.die, .c01-cd b)[data-cd="1"]{--c03:var(--c03-1)}
+:is(.die, .c01-cd b)[data-cd="2"]{--c03:var(--c03-2)}
+:is(.die, .c01-cd b)[data-cd="3"], :is(.die, .c01-cd b)[data-cd="4"]{--c03:linear-gradient(transparent,transparent)}
+:is(.die, .c01-cd b)[data-cd="5"], :is(.die, .c01-cd b)[data-cd="6"]{--c03:var(--c03-5)}
+/* the effect face in the weapon's colour, by the damage type the roller writes on its tray */
+#gp-dmg-tray[data-c03="Energy"] .die.eff{background:#3fb6d8;border-color:#3fb6d8}
+#gp-dmg-tray[data-c03="Radiation"] .die.eff{background:#9ac93a;border-color:#9ac93a}
+#gp-dmg-tray[data-c03="Poison"] .die.eff{background:#b07ad0;border-color:#b07ad0}
+/* ivory dice under Night shift too; the real dice wait under them, out of sight, for the show's 0.9 s (a timer takes the class off) */
+html:is(#x, *) body:is(#y, *) .c01-d svg path:nth-child(1){fill:#14110d !important}
+html:is(#x, *) body:is(#y, *) .c01-d svg path:nth-child(2){fill:#e9dfc6 !important}
+html:is(#x, *) body:is(#y, *) .c01-d svg path:nth-child(3){fill:#cbb98c !important}
+html:is(#x, *) body:is(#y, *) .c01-d b{color:#1d1710 !important;background:none !important}
+html:is(#x, *) body:is(#y, *) .c01-cd{background:#e9dfc6 !important;border-color:#14110d !important}
+.c01-on .die{opacity:0 !important;animation:none !important}
+@media print{ .c01,.c02{display:none} }
+</style>
+<style data-suite="cinder-zc05-shots">/* C-04 · the last kill's dimmed screen (src/cinder-zc05-shots.js); under the effects' own layer, so the shot stays bright */
+.c04{position:fixed;inset:0;z-index:8900;pointer-events:none;background:radial-gradient(circle at 50% 45%,rgba(0,0,0,.35),rgba(0,0,0,.72));animation:c04in .18s ease-out;transition:opacity .4s}
+.c04-out{opacity:0}
+@keyframes c04in{from{opacity:0}}
+@media print{ .c04{display:none} }
+</style>
+<style data-suite="cinder-zc08-sky">/* C-08 the weather and C-09 the light over the map (src/cinder-zc08-sky.js).  The moving part is one tile slid by its own size, so the browser moves it without redrawing the map. */
+.c08{position:absolute;overflow:hidden;pointer-events:none;z-index:1}
+.c08 *{pointer-events:none}
+.c08-w{position:absolute;left:-160px;top:-160px;right:-160px;bottom:-160px;background-repeat:repeat;will-change:transform}
+.c08-rain .c08-w{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' shape-rendering='crispEdges'%3E%3Cg fill='%23a9cbe0' fill-opacity='.5'%3E%3Cpath d='M12 4h2v10h-2zM40 22h2v12h-2zM66 8h2v10h-2zM24 48h2v12h-2zM54 58h2v10h-2zM76 44h2v12h-2zM4 68h2v10h-2z'/%3E%3C/g%3E%3C/svg%3E");background-size:80px 80px;animation:c08fall .7s linear infinite}
+.c08-snow .c08-w{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' shape-rendering='crispEdges'%3E%3Cg fill='%23fff' fill-opacity='.75'%3E%3Cpath d='M10 6h3v3h-3zM38 18h2v2h-2zM64 10h3v3h-3zM22 40h2v2h-2zM50 50h3v3h-3zM74 38h2v2h-2zM6 66h2v2h-2zM34 70h3v3h-3z'/%3E%3C/g%3E%3C/svg%3E");background-size:80px 80px;animation:c08drift 5s linear infinite}
+.c08-dust .c08-w{background-color:rgba(190,140,70,.2);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' shape-rendering='crispEdges'%3E%3Cg fill='%23e0b878' fill-opacity='.4'%3E%3Cpath d='M4 12h18v2h-18zM44 26h24v2h-24zM14 46h14v2h-14zM52 60h20v2h-20zM30 72h10v2h-10z'/%3E%3C/g%3E%3C/svg%3E");background-size:80px 80px;animation:c08blow 1.4s linear infinite}
+.c08-rad .c08-w{background-color:rgba(110,190,40,.17);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' shape-rendering='crispEdges'%3E%3Cg fill='%23b8f060' fill-opacity='.55'%3E%3Cpath d='M12 4h2v10h-2zM46 20h2v10h-2zM70 52h2v10h-2zM26 56h2v10h-2z'/%3E%3C/g%3E%3C/svg%3E");background-size:80px 80px;animation:c08fall 1s linear infinite}
+@keyframes c08fall{to{transform:translate(0,80px)}}
+@keyframes c08drift{to{transform:translate(80px,80px)}}
+@keyframes c08blow{to{transform:translate(80px,0)}}
+.c09-l{position:absolute;inset:0}
+.c09-dusk .c09-l{background:linear-gradient(rgba(200,90,40,.2),rgba(60,30,70,.32))}
+.c09-night .c09-l{background:rgba(6,12,38,.42)}
+.c09-g{position:absolute;width:26%;padding-top:26%;transform:translate(-50%,-50%);border-radius:50%}
+.c09-fire{background:radial-gradient(closest-side,rgba(255,170,70,.5),transparent)}
+.c09-rad{background:radial-gradient(closest-side,rgba(150,240,80,.42),transparent)}
+.c08-p{display:inline-flex;gap:4px;flex-wrap:wrap}
+.c08-p select{min-height:44px;font:inherit;font-size:var(--fs-md);max-width:130px}
+html.feel-still .c08-w{animation:none}
+@media (prefers-reduced-motion:reduce){ .c08-w{animation:none} }
+@media print{ .c08{display:none} }
+</style>
 <style data-suite="cinder-zc13-overkill">/* C-13 (Bible W2, shelf): overkill, the heap thrown a zone back (cinder-zc13-overkill.js).  The ghost is the token's own size: a dark
    heap with a pale rim and a pixel cross, flying in an arc; the token lands with a small bump. */
 .c13-ghost{ position:fixed; z-index:2147482400; pointer-events:none; box-sizing:border-box; border-radius:50%; background:#5a2418; border:2px solid #efe6d0;
@@ -8953,6 +9015,19 @@ html.feel-plain .u1-btn, html.feel-plain .u12-card, html.feel-plain .u2-desk{ di
 .x07-go{ min-height:36px; padding:4px 12px; } .x07-said{ flex-basis:100%; font-size:var(--fs-sm); }
 @media (max-width:480px){ .x07-box select{ flex:1; min-height:40px; } .x07-go{ min-height:44px; } }
 </style>
+<style data-suite="cinder-zx08-prep">/* X-08 · before the game (src/cinder-zx08-prep.js) */
+#x08-btn{margin-right:8px}
+.x08-over{position:fixed;inset:0;z-index:10121;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(8,6,4,.8)}
+.x08-box{width:min(520px,100%);max-height:100%;overflow:auto;box-sizing:border-box;padding:14px 18px 18px;background:#1c1712;color:#f2ead8;border:1px solid #b08a4a;border-radius:6px;font-size:var(--fs-base);line-height:1.45}
+.x08-box h2{margin:8px 0 10px;font-size:var(--fs-xl);letter-spacing:normal;text-transform:none;color:#ffd27a}
+.x08-x{float:right;min-height:44px;padding:4px 14px;font:inherit;color:#f2ead8;background:#3a2e20;border:1px solid #b08a4a;border-radius:4px;cursor:pointer}
+.x08-box section{clear:both;padding:6px 0;border-top:1px solid #3a2e20}
+.x08-n{display:block;padding:0;font:inherit;font-size:var(--fs-lg);font-weight:700;text-align:left;color:#f2ead8;background:none;border:0}
+button.x08-n{min-height:44px;cursor:pointer;text-decoration:underline;text-decoration-color:#b08a4a;text-underline-offset:4px}
+.x08-box ul{margin:0;padding-left:20px}
+.x08-box p{margin:0}
+.x08-ok{color:#8fcf6a}
+</style>
 <style data-suite="cinder-zz-one-look">/* src/cinder-zz-one-look.css — NIGHT SHIFT A3 (CMD Z053, 2026-11-21): ONE LOOK.
    Loaded last of the cinder-* sheets (name order), so it settles what the others leave apart.  Styles only: no words, no layout
    engine.  Four parts:
@@ -9166,6 +9241,24 @@ body.view-cinder:not([data-cl-tab="fight"]) #cl-flog{ display:none !important; }
 /* ...and, on Howl's screenshot of it the same evening ("This section should not exist. Remove it"), the rest of that top band:
    the Sheet depth switch and the one-line summary under it. */
 #sv-switch, #sv-panel, #sv-bulk, #e10-dials, #e9-depth, #e16-summary{ display:none !important; }
+</style>
+<style data-suite="cinder-zzc-phonefight">/* 12-10 (night shift): A PHONE'S FIGHT SHOWS ITS MAP.  On Cinder's Fight at phone width the item panel stood at 120 px over the map (to 500 px on a sheet with a
+   Stealth suit, the Warlord's call or a dog) and the quick-damage bar at 60 px over the turn order.  Now, shut, the panel is one row between the order and the
+   map: Use item, the character's own actions (folded, cinder-zh-jab.js), Quick jab; and the bar stands in the strip under the map.  Opened, each grows over what
+   is below it, with its own scroll.  Nothing changes while a window is open (cinder-zp-phone.css, cinder-zp2-quickover.css) or above 700 px. */
+@media (max-width:700px){
+  body.view-cinder[data-cl-tab="fight"]:not(.cl-quick-over) #cl-jab:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;top:calc(var(--cl-top, 44px) + 62px);padding:3px 6px;max-height:calc(100vh - 190px);max-height:calc(100dvh - 190px)}
+  body.view-cinder[data-cl-tab="fight"]:not(.cl-quick-over) #cl-jab > *{flex:1 1 100%}
+  body.view-cinder[data-cl-tab="fight"]:not(.cl-quick-over) #cl-jab > .cl-jab-hd{flex:1 1 0;width:auto;min-width:0;min-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.view-cinder[data-cl-tab="fight"]:not(.cl-quick-over) #cl-jab > .cl-jab-hd[aria-expanded="true"]{flex-basis:100%}
+  body.view-cinder[data-cl-tab="fight"]:not(.cl-quick-over) #cl-jab > #cl-useitem{flex:0 0 auto;width:auto;min-height:44px;margin:0;padding:4px 14px;font-size:var(--fs-base)}
+  body.view-cinder[data-cl-tab="fight"]:not(.cl-quick-over) #cl-quick:not([hidden]){top:calc(var(--cl-top, 44px) + 46vh - 48px);max-height:calc(54vh - 70px);overflow:auto}
+  /* opened, a panel stands over the other one and over the map's Draw button (z 56) */
+  body.view-cinder[data-cl-tab="fight"]:not(.cl-quick-over) #cl-jab:has(> .cl-jab-hd[aria-expanded="true"]){z-index:58}
+  body.view-cinder[data-cl-tab="fight"]:not(.cl-quick-over) #cl-quick:has(.cl-q-who){z-index:59}
+  /* the Mysterious Stranger's card stood under this row, out of reach, as it did under the old panel: on a phone he is called from his perk card on the sheet */
+  body.view-cinder[data-cl-tab="fight"]:has(#cl-jab:not([hidden])) #cl-ms{display:none !important}
+}
 </style>
 <style data-suite="spark-0-switches">/* Z075 §4: Settings › Sparks (src/spark-0-switches.js) */
 #zs-menu .spark-meta{ display:block; font-size:var(--fs-sm, 12px); opacity:.75; letter-spacing:.04em; }
@@ -9846,7 +9939,7 @@ html.s055-nopull, html.s055-nopull body{ overscroll-behavior-y:contain; }
 <header class="suite-bar" role="tablist" aria-label="Modes">
   <div class="suite-brand"><b>Helena Suite</b><span>Alt+1&hellip;9, Alt+0 to switch</span></div>
   <!-- Z037 H: the room (a button to the rail's Table box), Rejoin while Solo, and this page's build -->
-  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-10 06:45 UTC">806d0681</small></div>
+  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-10 07:08 UTC">d618a5a9</small></div>
     <button class="suite-mode" role="tab" id="mode-suite-fight" data-mode="fight" aria-controls="suite-stage" aria-selected="true">Fight<small>Turn order</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-map" data-mode="map" aria-controls="suite-stage" aria-selected="false">Maps<small>The zone map</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-enc" data-mode="enc" aria-controls="suite-stage" aria-selected="false">Encounter<small>Encounter builder, stat blocks</small></button>
@@ -28571,6 +28664,7 @@ function setPool(which, v){
     return out;
   }
   var QUIET_12 = { b6:1, d32:1, u8:1, u9:1, w9:1, c16:1 };
+  QUIET_12.c08 = 1;   /* C-08, C-09 (W11, 12-10): the sky and the light over the map, set by the Overseer */
   QUIET_12.m20 = 1;   /* M-20 (W6, 12-09): the Overseer's pause and resume */
   QUIET_12.m14 = 1;   /* M-14 (W6, 12-09): a mark drawn on the map, or a Clear */
   QUIET_12.m15 = 1;   /* M-15 (W6, 12-09): a ping on the map, no text */
@@ -70660,11 +70754,11 @@ if(typeof window !== "undefined") window.HELENA_ROLL = RL;
     });
   }
 
-  function paintDice(dice){
+  function paintDice(dice, cd){
     el.tray.innerHTML = '';
     dice.forEach(function(d, i){
       var box = document.createElement('div');
-      box.className = 'die ' + d.cls;
+      box.className = 'die ' + d.cls; if (cd) box.setAttribute('data-cd', d.value);   /* C-03: a Combat Die draws its own faces */
       box.style.animationDelay = (i * 45) + 'ms';
       box.innerHTML = '<span class="face">' + d.value + '</span><span class="tag">' + d.tag + '</span>';
       el.tray.appendChild(box);
@@ -70714,7 +70808,7 @@ if(typeof window !== "undefined") window.HELENA_ROLL = RL;
       { value: damage,  label: 'Damage',  tone: 'success' },
       { value: effects, label: 'Effects', tone: 'effect' }
     ]);
-    paintDice(dice);
+    paintDice(dice, true);
     var line = damage + ' damage';
     if (effects > 0) line += ', ' + effects + (effects === 1 ? ' effect' : ' effects');
     return line;
@@ -72186,7 +72280,7 @@ function paintDamage(){
   h = "";
   if(dmg && dmg.dice) for(i = 0; i < dmg.dice.length; i++){
     var d = dmg.dice[i], cls = d.effect ? "eff" : (d.damage ? "hit" : "");
-    h += '<div class="die ' + cls + '"><span class="face">' + d.face + '</span><span class="tag">' +
+    h += '<div class="die ' + cls + '" data-cd="' + d.face + '"><span class="face">' + d.face + '</span><span class="tag">' +
          (d.effect ? "1 + eff" : d.damage ? d.damage + " dmg" : "nothing") + "</span></div>";
   }
   if(dmg && dmg.held){
@@ -72194,7 +72288,7 @@ function paintDamage(){
     h = "";
     for(i = 0; i < dmg.dice.length; i++){
       var dd = dmg.dice[i], dc = dd.effect ? "eff" : (dd.damage ? "hit" : ""), was = dmg.rr[i];
-      h += '<button type="button" class="die ' + dc + (dmgPick.indexOf(i) >= 0 ? " picked" : "") + (was ? " rerolled" : "") + '" data-dmgpick="' + i + '"' + (was ? " disabled" : "") +
+      h += '<button type="button" class="die ' + dc + (dmgPick.indexOf(i) >= 0 ? " picked" : "") + (was ? " rerolled" : "") + '" data-cd="' + dd.face + '" data-dmgpick="' + i + '"' + (was ? " disabled" : "") +
            ' title="' + (was ? "Re-rolled already (was " + was + ")" : "Tap to pick for a Luck re-roll") + '"><span class="face">' + dd.face + '</span><span class="tag">' +
            (dd.effect ? "1 + eff" : dd.damage ? dd.damage + " dmg" : "nothing") + (was ? " \u21bb" : "") + "</span></button>";
     }
@@ -72204,7 +72298,7 @@ function paintDamage(){
          '<button type="button" id="gp-dmg-luck"' + (lk > 0 && dmgPick.length ? "" : " disabled") + ">Re-roll " + (dmgPick.length || "") + " for 1 Luck</button> " +
          '<button type="button" id="gp-dmg-send" class="pri">Apply the damage</button></div>';
   }
-  $("gp-dmg-tray").innerHTML = h;
+  $("gp-dmg-tray").innerHTML = h; try{ $("gp-dmg-tray").setAttribute("data-c03", dmg && dmg.type ? String(dmg.type) : ""); }catch(e){}   /* C-03: the effect face takes the damage type's colour */
 
   h = "";
   if(blastMiss){
@@ -94781,6 +94875,241 @@ last = get(); follow();
   W.HELENA_CENSUS = { pass:pass, gm:gm };
 })();
 </script>
+<script data-suite="cinder-zc01-dice">/* C-01 · DICE YOU CAN SEE, and C-02 · THE BIG MOMENTS (THE HELENA BIBLE, Book C, W11; taken early 2026-12-10, night shift, R.390).  SHOW.
+   C-01 "The d20s and Combat Dice tumble across the roll window as pixel dice and settle on their faces.  Under 1 s."
+   C-02 "A natural 1 on a d20 gets a gold flash and a rising chime; a 20 gets a red flicker and a falling one."
+   - The roller throws, scores and draws its dice as it always did.  A press in the Dice pane that leaves a die with a new face lays a pixel die
+     over it, which tumbles in from the right and lands: 0.6 s, the last one under 0.95 s.  The real die is under it from the first moment,
+     so nothing waits on the show and nothing reads a wrong number.  A Luck re-roll tumbles only the dice re-rolled.
+   - When they land, each natural 1 is ringed in gold and each 20 flickers red twice (under three a second).  One sound for the throw: the
+     rising chime if there is a 1, the falling one if there is a 20 and no 1.
+   - On the device that rolls.  Off with Effects, under Reduce motion and under #plain.  Nothing saved or sent.  Wrapped (R.459).
+   window.HELENA_DICE3 = { throw(elements) } */
+(function(){
+  "use strict";
+  var W = window, D = document, TRAYS = ["gp-tray", "gp-dmg-tray", "tray"], layer = null;
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function F(){ return W.HELENA_FEEL || null; }
+  function off(){ var f = F(); if(!f || f.plain) return true; var p = f.prefs(); return !p.fx || !!p.reduce; }
+  var HEX = '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h6v1h2v2h2v2h1v6h-1v2h-2v2h-2v1H5v-1H3v-2H1v-2H0V5h1V3h2V1h2z" fill="#14110d"/><path d="M5 1h6v1h2v2h2v7h-2v2h-2v2H5v-2H3v-2H1V4h2V2h2z" fill="#e9dfc6"/><path d="M7 1h2v2H7zM3 11h10v1H3zM5 3h2v2H5zM9 3h2v2H9z" fill="#cbb98c"/></svg>';
+  function inTray(id){ var t = D.getElementById(id); return t ? [].slice.call(t.querySelectorAll(".die")) : []; }
+  function said(d){ return d.querySelector(".face").textContent + (d.querySelector(".sub") || d.classList.contains("rerolled") ? "r" : ""); }
+  /* each tray's dice and faces before the press */
+  function look(){ return TRAYS.map(function(id){ var l = inTray(id); return { el:l, f:l.map(said) }; }); }
+  /* the dice thrown since: a throw redraws its tray whole; a Luck re-roll throws only the dice whose face or mark moved */
+  function fresh(was, luck){
+    var out = []; TRAYS.forEach(function(id, i){ var l = inTray(id), w = was[i]; if(!l.length || l.every(function(d){ return w.el.indexOf(d) >= 0; })) return;
+      out = out.concat(luck ? l.filter(function(d, k){ return said(d) !== w.f[k]; }) : l); });
+    return out;
+  }
+  function thrown(list){
+    if(off() || !list.length) return false; list = list.filter(function(d){ var r = d.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < W.innerHeight; }).slice(0, 24); if(!list.length) return false;
+    if(layer) layer.remove(); var L = layer = D.createElement("div"); L.className = "c01"; L.setAttribute("aria-hidden", "true"); D.body.appendChild(L);
+    var ones = [], twenties = [], end = 0, trays = [];
+    /* a whole throw hides its tray's dice until the last one lands; a Luck re-roll leaves the others in sight */
+    list.forEach(function(d){ var t = d.parentNode; if(list.length === t.querySelectorAll(".die").length && trays.indexOf(t) < 0) trays.push(t); });
+    trays.forEach(function(t){ t.classList.add("c01-on"); setTimeout(function(){ t.classList.remove("c01-on"); }, 600 + Math.min(330, (list.length - 1) * 45)); });
+    list.forEach(function(d, i){
+      var r = d.getBoundingClientRect(), cd = d.hasAttribute("data-cd"), face = d.querySelector(".face").textContent.trim(), e = D.createElement("div"), b = D.createElement("b"), wait = Math.min(330, i * 45), t0 = Date.now();
+      e.className = "c01-d" + (cd ? " c01-cd" : ""); e.style.left = r.left + "px"; e.style.top = r.top + "px"; e.style.width = r.width + "px"; e.style.height = r.height + "px"; if(!cd) e.innerHTML = HEX; e.appendChild(b); L.appendChild(e);
+      var set = function(v){ if(cd) b.setAttribute("data-cd", v); else b.textContent = v; }; set(1 + Math.floor(Math.random() * (cd ? 6 : 20)));
+      var iv = setInterval(function(){ if(!e.isConnected || Date.now() - t0 > wait + 480){ clearInterval(iv); set(face); return; } set(1 + Math.floor(Math.random() * (cd ? 6 : 20))); }, 70);
+      var dx = Math.min(260, W.innerWidth - r.right + 30), a = e.animate([{ transform:"translate(" + dx + "px,-46px) rotate(540deg)", opacity:0 }, { transform:"translate(" + dx * .6 + "px,14px) rotate(330deg)", opacity:1, offset:.35 }, { transform:"translate(" + dx * .22 + "px,-16px) rotate(120deg)", offset:.68 }, { transform:"translate(0,0) rotate(0)", opacity:1 }], { duration:600, delay:wait, easing:"ease-out", fill:"both" });
+      a.onfinish = function(){ e.classList.add("c01-set"); setTimeout(function(){ e.remove(); if(L === layer && !L.childElementCount){ L.remove(); layer = null; } }, 130); };
+      end = Math.max(end, wait + 600); if(!cd && face === "1") ones.push(d); if(!cd && face === "20") twenties.push(d);
+    });
+    setTimeout(function(){ safe(function(){ big(ones, "c02-1"); big(twenties, "c02-20"); if(ones.length) F().sound("c02_one", { bus:"fx" }); else if(twenties.length) F().sound("c02_twenty", { bus:"fx" }); }); }, end + 40);
+    return true;
+  }
+  function big(list, cls){ list.forEach(function(d){ var r = d.isConnected ? d.getBoundingClientRect() : null; if(!r || !r.width) return; var e = D.createElement("div"); e.className = "c02 " + cls; e.setAttribute("aria-hidden", "true"); e.style.left = r.left + "px"; e.style.top = r.top + "px"; e.style.width = r.width + "px"; e.style.height = r.height + "px"; D.body.appendChild(e); setTimeout(function(){ e.remove(); }, 900); }); }
+  function notes(a, out, t, list, type){ list.forEach(function(f, i){ var o = a.createOscillator(), g = a.createGain(), s = t + i * .085; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(.0001, s); g.gain.exponentialRampToValueAtTime(.2, s + .012); g.gain.exponentialRampToValueAtTime(.0001, s + .3); o.connect(g); g.connect(out); o.start(s); o.stop(s + .34); }); }
+  (function reg(n){ var f = F(); if(f && f.recipes){ f.recipes.c02_one = function(a, o, t){ notes(a, o, t, [660, 880, 1320], "triangle"); }; f.recipes.c02_twenty = function(a, o, t){ notes(a, o, t, [330, 247, 165], "sawtooth"); }; } else if(n < 60) setTimeout(function(){ reg(n + 1); }, 250); })(0);
+  /* a press anywhere that throws dice: the faces before it, and a moment after it */
+  D.addEventListener("click", function(e){ safe(function(){
+    var b = e.target && e.target.closest ? e.target.closest("button") : null; if(!b || b.classList.contains("die") || off()) return; if(!/roll/i.test((b.id || "") + " " + (b.textContent || ""))) return;
+    var luck = /luck|re-roll/i.test((b.id || "") + " " + (b.textContent || "")), was = look(), done = false, n = 0; (function wait(){ if(done) return; var l = fresh(was, luck); if(l.length){ done = true; thrown(l); } else if(++n < 8) setTimeout(function(){ safe(wait); }, n < 3 ? 16 : 90); })();
+  }); }, true);
+  W.HELENA_DICE3 = { "throw":function(l){ return !!safe(function(){ return thrown([].slice.call(l)); }); } };
+})();
+</script>
+<script data-suite="cinder-zc05-shots">/* BOOK C · WHAT HANGS ON A SHOT (THE HELENA BIBLE, Book C, W11; taken early 2026-12-10, night shift, R.390).  SHOW.  Five items on one hook: P4's shot()
+   calls fired() on every device as it plays an attack it heard.
+   C-04 SLOW-MOTION KILL: "The hit that ends a fight plays its effect at half speed with the screen dimmed.  Once per fight."  When the hit leaves
+        no enemy standing in the turn order's own HP.
+   C-05 SHELL CASINGS AND SCORCH MARKS: "Shots leave a few pixels of brass by the shooter; explosions leave a scorch in the zone until combat
+        ends."  Drawn under the tokens in the map's own picture, so they pan and zoom with it.  At most 60 pieces of brass, 12 scorches.
+   C-11 KILL STREAK: "A character who drops two enemies in one round gets a 'DOUBLE' call-out; three, 'TRIPLE'.  For show."  A drop is an
+        enemy's row going to 0; it belongs to the character whose hit on it was the last one heard.
+   C-12 NEAR MISS: "A roll that failed by 1 shows the shot grazing past with a 'CLOSE' float."  From the roll's own line (its successes against
+        its difficulty): over the target when the shot is played, else over the roller.
+   C-14 BLOOD, SPARKS, ICHOR, OIL: "The hit splash matches the target's family: red for people, green for bugs, sparks and oil for robots.  Off with
+        the Gore switch."  Settings > Feel > Gore, this device's own (Feel's own settings key).
+   Every device draws its own from the events it hears; nothing is sent or saved; a reload clears the marks.  All off with Effects, under Reduce
+   motion and under #plain.  Every call wrapped (R.460).
+   window.HELENA_SHOTS = { fired(shot) -> { slow }, marks() -> { brass, scorch }, clear() } */
+(function(){
+  "use strict";
+  var W = window, D = document, NS = "http://www.w3.org/2000/svg", brass = [], scorch = [], slowFor = null, close = {}, lastHit = {}, hp = null, streak = {}, round = null, sig = "";
+  var GUN = /^(pistol|rifle|mg|heavy|shotgun)$/, ROBOT = /^(protectron|sentrybot|turret|android|hoverbot|drone|synth)$/, BUG = /^(bloodbug|bloatfly|radroach|cazador|stingwing|giantant|giantmantis|cavecricket|beeswarm|radscorpion|gigapede|hermitcrab|mirelurk|angler|floater)$/;
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function F(){ return W.HELENA_FEEL || null; }
+  function off(){ var f = F(); if(!f || f.plain) return true; var p = f.prefs(); return !p.fx || !!p.reduce; }
+  function snap(){ return safe(function(){ return W.HELENA_TURN.cinder.snap(); }); }
+  function fight(){ return safe(function(){ return W.HELENA_TURN.fightNow().id; }) || "fight"; }
+  function bare(n){ return String(n || "").replace(/\s*×\d+\s*$/, "").trim().toUpperCase(); }
+  function tok(id){ return D.querySelector('#zm-layer [data-tok="' + String(id).replace(/["\\]/g, "") + '"]'); }
+  /* a token's middle in the map picture's own units */
+  function at(id){
+    var t = tok(id), v = t && t.closest("svg"), m = v && v.getScreenCTM(); if(!m) return null; var r = t.getBoundingClientRect(); if(!r.width) return null;
+    var p = v.createSVGPoint(); p.x = r.left + r.width / 2; p.y = r.top + r.height / 2; p = p.matrixTransform(m.inverse()); return { x:Math.round(p.x), y:Math.round(p.y) };
+  }
+  /* ---------------------------------------------------------------- C-05 */
+  function rnd(a, b){ return a + Math.random() * (b - a); }
+  function layer(){
+    var l = D.getElementById("zm-layer"), g = D.getElementById("c05-g"); if(!l) return; if(!brass.length && !scorch.length){ if(g) g.remove(); sig = ""; return; }
+    var s = brass.length + "|" + scorch.length + "|" + (brass.length ? brass[brass.length - 1].n : 0) + "|" + (scorch.length ? scorch[scorch.length - 1].n : 0);
+    if(g && g.parentNode === l.parentNode && s === sig) return; sig = s;
+    if(!g){ g = D.createElementNS(NS, "g"); g.id = "c05-g"; g.setAttribute("aria-hidden", "true"); g.setAttribute("shape-rendering", "crispEdges"); g.style.pointerEvents = "none"; }
+    if(g.parentNode !== l.parentNode || g.nextSibling !== l) l.parentNode.insertBefore(g, l);
+    g.innerHTML = scorch.map(function(c){ return '<g transform="translate(' + c.x + " " + c.y + ')"><path d="' + c.d + '" fill="#0c0a08" fill-opacity=".5"/><path d="M-9 -5h18v10h-18z" fill="#0c0a08" fill-opacity=".45"/></g>'; }).join("") +
+      brass.map(function(b){ return '<rect x="' + b.x + '" y="' + b.y + '" width="' + (b.v ? 2 : 4) + '" height="' + (b.v ? 4 : 2) + '" fill="' + (b.c ? "#e0b84a" : "#b8862e") + '"/>'; }).join("");
+  }
+  var serial = 0;
+  function dropBrass(id, n){ var p = at(id); if(!p) return; for(var i = 0; i < n; i++){ var a = rnd(0, 6.28), r = rnd(17, 27); brass.push({ x:Math.round(p.x + Math.cos(a) * r), y:Math.round(p.y + Math.sin(a) * r), v:Math.random() < .5, c:Math.random() < .6, n:++serial }); } while(brass.length > 60) brass.shift(); layer(); }
+  function dropScorch(id){ var p = at(id); if(!p) return; var d = "", i; for(i = 0; i < 14; i++){ var a = i / 14 * 6.28, r = rnd(10, 25); d += "M" + Math.round(Math.cos(a) * r) + " " + Math.round(Math.sin(a) * r * .7) + "h6v5h-6z"; } scorch.push({ x:p.x, y:p.y, d:d, n:++serial }); while(scorch.length > 12) scorch.shift(); layer(); }
+  function clear(){ brass = []; scorch = []; safe(layer); }
+  /* ---------------------------------------------------------------- C-14 */
+  function kind(x){
+    if(String(x.b).indexOf("c:") === 0){ var r = false; (safe(function(){ return W.SUITE_STATE.get().chars; }) || []).forEach(function(c){ if(c && "c:" + c.id === x.b) r = !!c.robot; }); return r ? "robot" : "person"; }
+    var k = safe(function(){ return W.HELENA_SPRITES.key(String((x.B && x.B.ref) || x.b.slice(2)).split("|")[0].split("#")[0]); }) || ""; return ROBOT.test(k) ? "robot" : BUG.test(k) ? "bug" : "person";
+  }
+  var COL = { person:["#b3221c", "#7e1410"], bug:["#8fd03a", "#4f8a1e"], robot:["#ffe27a", "#17130e"] };
+  function splash(c, t, a, b, o){
+    var col = COL[o.k] || COL.person, e = 1 - Math.pow(1 - t, 2), i; c.globalAlpha = t < .6 ? 1 : (1 - t) / .4;
+    for(i = 0; i < o.bits.length; i++){ var q = o.bits[i], x = b.x + q[0] * e, y = b.y + q[1] * e + (o.k === "robot" && i % 2 === 0 ? 0 : 26 * t * t), s = i % 3 ? 3 : 5; c.fillStyle = col[i % 2]; c.fillRect(Math.round(x), Math.round(y), s, s); }
+    c.globalAlpha = 1;
+  }
+  /* ---------------------------------------------------------------- C-04 */
+  function lastOne(){ var s = snap(); if(!s || s.phase === "idle") return false; var en = (s.rows || []).concat(s.fallen || []).filter(function(r){ return r && r.kind === "enemy" && r.hp && r.hp.total > 0; }); return en.length > 0 && en.every(function(r){ return !(+r.hp.now > 0); }); }
+  function dim(ms){ var e = D.getElementById("c04-dim"); if(e) e.remove(); e = D.createElement("div"); e.id = "c04-dim"; e.className = "c04"; e.setAttribute("aria-hidden", "true"); D.body.appendChild(e); setTimeout(function(){ e.classList.add("c04-out"); setTimeout(function(){ e.remove(); }, 450); }, ms); }
+  function fired(x){
+    var out = { slow:false }, f = F(); if(!f || off()) return out;
+    if(!x.miss && slowFor !== fight() && lastOne()){ slowFor = fight(); out.slow = true; dim(x.ms * 2 + 250); }
+    var land = x.ms * (out.slow ? 2 : 1) * .8;
+    if(GUN.test(x.fam)) safe(function(){ dropBrass(x.a, x.fam === "mg" || x.fam === "heavy" ? 5 : x.fam === "shotgun" ? 2 : 3); });
+    if(x.fam === "explosive") setTimeout(function(){ safe(function(){ dropScorch(x.b); }); }, land);
+    if(!x.miss && f.prefs().gore !== false) setTimeout(function(){ safe(function(){ var bits = []; for(var i = 0; i < 16; i++){ var a = rnd(0, 6.28), r = rnd(12, 38); bits.push([Math.cos(a) * r, Math.sin(a) * r - 8]); } f.play(x.b, x.b, "c14_splash", { k:kind(x), bits:bits, ms:520 }); }); }, land);
+    if(x.miss && close[x.a] && Date.now() - close[x.a] < 6000){ delete close[x.a]; f.float(x.b, "CLOSE", { kind:"word miss" }); }
+    return out;
+  }
+  /* ---------------------------------------------------------------- C-11, C-12: the lines every device hears */
+  function onRoll(ev){
+    var d = ev.data || {}, m = /(\d+) success(?:es)? against difficulty (\d+) — failed/.exec(String(d.text || "")); if(!m || +m[2] - +m[1] !== 1 || off()) return;
+    var t = d.token || (d.charId ? "c:" + d.charId : null); if(!t) return; var mark = close[t] = Date.now();
+    setTimeout(function(){ if(close[t] === mark){ delete close[t]; if(!off()) safe(function(){ F().float(t, "CLOSE", { kind:"word miss" }); }); } }, 2500);
+  }
+  function onTurn(ev){ var m = /^[\s—\-]*(.+?) hit (.+?)(?: for (\d+) past DR|[.,;]|$)/i.exec(String((ev.data || {}).text || "")); if(m) lastHit[bare(m[2])] = { by:bare(m[1]), at:Date.now() }; }
+  function look(){
+    var s = snap(); if(!s || s.phase === "idle"){ if(hp){ hp = null; streak = {}; lastHit = {}; clear(); } layer(); return; }
+    if(round !== s.round){ round = s.round; streak = {}; }
+    var now = {}; (s.rows || []).concat(s.fallen || []).forEach(function(r){ if(r && r.kind === "enemy" && r.hp) now[r.id] = { n:+r.hp.now || 0, name:r.name }; });
+    if(hp) Object.keys(now).forEach(function(k){ if(!hp[k] || !(hp[k].n > 0) || now[k].n > 0) return; var h = lastHit[bare(now[k].name)]; if(!h || Date.now() - h.at > 8000) return;
+      var who = (s.rows || []).filter(function(r){ return r && r.kind === "char" && bare(r.name) === h.by; })[0]; if(!who) return; var n = streak[who.id] = (streak[who.id] || 0) + 1;
+      if(n > 1 && !off()) setTimeout(function(){ safe(function(){ F().float(who.id, n === 2 ? "DOUBLE" : n === 3 ? "TRIPLE" : n + " DOWN", { kind:"crit word" }); }); }, 500); });
+    hp = now; layer();
+  }
+  /* ---------------------------------------------------------------- Settings > Feel > Gore */
+  function row(){
+    var pg = safe(function(){ return W.HELENA_MENU.pageEl("sound"); }), f = F(); if(!pg || !f || f.plain) return; var el = D.getElementById("c14-row"), v = f.prefs().gore !== false;
+    if(!el){ el = D.createElement("div"); el.id = "c14-row"; el.className = "zs-block"; el.addEventListener("click", function(e){ if(e.target.closest("[data-c14]")){ F().set("gore", F().prefs().gore === false); safe(row); } }); pg.appendChild(el); }
+    if(el.getAttribute("data-s") === String(v)) return; el.setAttribute("data-s", String(v));
+    el.innerHTML = '<div class="zs-row"><div class="zs-lab"><b>Gore</b><span class="zs-hint">A small splash on a hit.</span></div><div class="zs-ctl"><button type="button" class="zs-switch" data-c14="1" role="switch" aria-checked="' + v + '" aria-label="Gore"><span class="zs-knob"></span><span class="zs-sw-word">' + (v ? "On" : "Off") + "</span></button></div></div>";
+  }
+  (function hook(n){ var f = F(); if(!f || !f.painters || typeof f.on !== "function"){ if(n < 60) setTimeout(function(){ hook(n + 1); }, 250); return; } f.painters.c14_splash = splash; f.on("roll", function(ev){ safe(function(){ onRoll(ev); }); }); f.on("turn", function(ev){ safe(function(){ onTurn(ev); }); }); })(0);
+  setInterval(function(){ safe(look); safe(row); }, 600);
+  W.HELENA_SHOTS = { fired:function(x){ return safe(function(){ return fired(x); }) || { slow:false }; }, marks:function(){ return { brass:brass.length, scorch:scorch.length }; }, clear:clear };
+})();
+</script>
+<script data-suite="cinder-zc06-limbs">/* C-06 · LIMBS THAT SHOW IT (THE HELENA BIBLE, Book C, W11; taken early 2026-12-10, night shift, R.390).  SHOW.
+   "A token whose character has an injured arm or leg shows a small bandage mark on that side."
+   - Read off the character's own injuries (HELENA_BODY.wounds and zone, E-02's reading).  The mark is a small bandage at the token's edge: the
+     character's left is on the right as we look at them, as on the body figure (E-01); an arm's is high, a leg's low.  Not yet treated: a
+     red spot on it.  Treated: plain.  Gone when the injury is.
+   - Drawn in the map's own picture over the tokens, so it pans and zooms with them; redrawn only when a token moves or an injury changes.
+   - It reads.  Still, so Reduce motion keeps it; off with Effects and under #plain.  Wrapped.   window.HELENA_LIMBS = { of(charId) } */
+(function(){
+  "use strict";
+  var W = window, D = document, NS = "http://www.w3.org/2000/svg", sig = "";
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function off(){ var f = W.HELENA_FEEL; return !f || !!f.plain || !f.prefs().fx; }
+  function of(id){ var B = W.HELENA_BODY, o = {}, c = null; (W.SUITE_STATE.get().chars || []).forEach(function(x){ if(x && x.id === id) c = x; }); if(!c || !B) return o; B.wounds(c).forEach(function(w){ var z = w && B.zone(w.loc); if(!/^[lr](arm|leg)$/.test(z || "")) return; if(!w.treated) o[z] = 2; else if(!o[z]) o[z] = 1; }); return o; }
+  function paint(){
+    var l = D.getElementById("zm-layer"), g = D.getElementById("c06-g"); if(!l || !l.getClientRects().length) return; if(off()){ if(g) g.remove(); sig = ""; return; }
+    var v = l.closest("svg"), m = v && v.getScreenCTM(), list = []; if(!m) return; var inv = m.inverse(), k = Math.abs(m.a) || 1;
+    [].forEach.call(l.querySelectorAll('[data-tok^="c:"]'), function(t){ var w = of(t.getAttribute("data-tok").slice(2)); if(!Object.keys(w).length) return;
+      var c = t.querySelector("circle, image") || t, r = c.getBoundingClientRect(); if(!r.width) return; var p = v.createSVGPoint(); p.x = r.left + r.width / 2; p.y = r.top + r.height / 2; p = p.matrixTransform(inv); list.push([Math.round(p.x), Math.round(p.y), Math.round(r.width / k / 2), w]); });
+    var s = JSON.stringify(list); if(g && g.parentNode === l.parentNode && s === sig) return; sig = s; if(!list.length){ if(g) g.remove(); return; }
+    if(!g){ g = D.createElementNS(NS, "g"); g.id = "c06-g"; g.setAttribute("aria-hidden", "true"); g.setAttribute("shape-rendering", "crispEdges"); g.style.pointerEvents = "none"; }
+    if(l.nextSibling !== g) l.parentNode.insertBefore(g, l.nextSibling);
+    g.innerHTML = list.map(function(t){ return Object.keys(t[3]).map(function(z){ var x = t[0] + (z.charAt(0) === "l" ? 1 : -1) * (t[2] - 1) - 4, y = t[1] + (/arm/.test(z) ? -6 : 3); return '<g transform="translate(' + x + " " + y + ')"><path d="M-1 -1h10v7h-10z" fill="#14110d"/><path d="M0 0h8v5h-8z" fill="#f4efe2"/><path d="M2 0h1v5h-1zM5 0h1v5h-1z" fill="#cfc6ae"/>' + (t[3][z] === 2 ? '<path d="M3 1h3v3h-3z" fill="#c22a22"/>' : "") + "</g>"; }).join(""); }).join("");
+  }
+  setInterval(function(){ safe(paint); }, 600);
+  W.HELENA_LIMBS = { of:function(id){ return safe(function(){ return of(id); }) || {}; } };
+})();
+</script>
+<script data-suite="cinder-zc08-sky">/* C-08 · WEATHER ON THE MAP, and C-09 · DAY AND NIGHT ON THE MAP (THE HELENA BIBLE, Book C, W11; taken early 2026-12-10, night shift, R.390).  SHOW.
+   C-08 "Rain, dust, snow and a rad storm as a light moving layer over the map, set by the Overseer or by the road's weather."
+   C-09 "The map dims with the campaign clock; lights in a zone glow at night."
+   - The Overseer's Draw tools on the map (M-14) gain two pickers: Sky (clear, rain, dust, snow, rad storm) and Light (day, dusk, night).  Every
+     device shows the same by one quiet room event ("c08", { sky, light }); the Overseer's device says it again when someone joins.
+   - Left on "As the scene", the sky is the scene's own winter weather when it has one (tools.scene.wx: snow and blizzard snow, the rad storm a
+     rad storm), else clear.
+   - The Suite's clock counts nights and scenes, not hours, so the light is the Overseer's to set (R.461).  At night, zones marked burning or
+     irradiated (B-30) glow.
+   - A layer over the map that takes no press.  Nothing saved: a reload of the Overseer's page starts at As the scene and Day.  Reduce motion:
+     the weather stands still.  Off with Effects and under #plain.  Wrapped.   window.HELENA_SKY = { now(), set({ sky, light }) } */
+(function(){
+  "use strict";
+  var W = window, D = document, SKY = { "":"As the scene", clear:"Clear", rain:"Rain", dust:"Dust", snow:"Snow", rad:"Rad storm" }, LIGHT = { day:"Day", dusk:"Dusk", night:"Night" }, cur = { sky:"", light:"day" }, sig = "", peersWas = 0;
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function off(){ var f = W.HELENA_FEEL; return !f || !!f.plain || !f.prefs().fx; }
+  function Y(){ return W.SUITE_SYNC || null; }
+  function st(){ return safe(function(){ return Y().status(); }) || {}; }
+  function gm(){ var s = st(); return !s.connected || !!s.gm; }
+  function scene(){ var w = safe(function(){ return W.SUITE_STATE.get().tools.scene.wx.key; }) || ""; return w === "snow" || w === "blizzard" ? "snow" : w === "radstorm" ? "rad" : "clear"; }
+  function now(){ return { sky:cur.sky || scene(), light:cur.light, set:cur.sky }; }
+  function say(){ if(st().connected) safe(function(){ Y().emit("c08", { sky:cur.sky, light:cur.light }); }); }
+  function set(o){ if(!gm()) return false; if(o.sky != null && SKY[o.sky]) cur.sky = o.sky; if(o.light != null && LIGHT[o.light]) cur.light = o.light; say(); paint(); return true; }
+  safe(function(){ Y().onEvent(function(ev){ safe(function(){ var d = ev && ev.topic === "c08" ? ev.data : null; if(!d || (ev.actor && ev.actor === st().me)) return; if(SKY[d.sky]) cur.sky = d.sky; if(LIGHT[d.light]) cur.light = d.light; paint(); }); }); });
+  safe(function(){ W.SUITE_STATE.onScope(function(){ cur = { sky:"", light:"day" }; }); });
+  /* someone joined: the Overseer's device says what the sky is */
+  function greet(){ var n = st().connected ? (safe(function(){ return Y().peers().length; }) || 0) : 0; if(n > peersWas && gm() && st().connected && (cur.sky || cur.light !== "day")) setTimeout(say, 1200); peersWas = n; }
+  function glows(v){
+    var z = safe(function(){ return W.HELENA_MAP.map(); }), t = safe(function(){ return W.SUITE_STATE.get().tools.zmarks; }) || {}, vb = (v.getAttribute("viewBox") || "0 0 1080 780").split(/[\s,]+/).map(Number), m = t[String(safe(function(){ return W.SUITE_STATE.get().tools.map.seed; }) || "")] || {};
+    return ((z && z.zones) || []).filter(function(x){ return x && x.cx != null && /^(fire|rad)$/.test(String(m[x.id] || "")); }).map(function(x){ return '<i class="c09-g ' + (m[x.id] === "fire" ? "c09-fire" : "c09-rad") + '" style="left:' + ((x.cx - vb[0]) / vb[2] * 100).toFixed(1) + "%;top:" + ((x.cy - vb[1]) / vb[3] * 100).toFixed(1) + '%"></i>'; }).join("");
+  }
+  function paint(){
+    var l = D.getElementById("zm-layer"), v = l && l.closest("svg"), el = D.getElementById("c08-sky"), n = now(), host = v && v.parentNode;
+    if(!v || off() || !v.getClientRects().length || (n.sky === "clear" && n.light === "day")){ if(el) el.remove(); sig = ""; return; }
+    if(!el){ el = D.createElement("div"); el.id = "c08-sky"; el.setAttribute("aria-hidden", "true"); sig = ""; }
+    if(el.parentNode !== host) host.appendChild(el); if(getComputedStyle(host).position === "static") host.style.position = "relative";
+    var a = v.getBoundingClientRect(), b = host.getBoundingClientRect(), box = [a.left - b.left + host.scrollLeft - host.clientLeft, a.top - b.top + host.scrollTop - host.clientTop, a.width, a.height].map(Math.round);
+    ["left", "top", "width", "height"].forEach(function(k, i){ var px = box[i] + "px"; if(el.style[k] !== px) el.style[k] = px; });
+    var h = (n.light !== "day" ? '<b class="c09-l"></b>' + (n.light === "night" ? glows(v) : "") : "") + (n.sky !== "clear" ? '<b class="c08-w"></b>' : ""), s = n.sky + "|" + n.light + "|" + h; if(s === sig) return; sig = s;
+    el.className = "c08 c08-" + n.sky + " c09-" + n.light; el.innerHTML = h;
+  }
+  /* the Overseer's two pickers in the Draw tools */
+  function tools(){
+    var bar = D.getElementById("m14-bar"), done = bar && bar.querySelector('[data-m14="done"]'), w = bar && bar.querySelector(".c08-p"); if(!done || !gm() || off()){ if(w) w.remove(); return; }
+    if(!w){ w = D.createElement("span"); w.className = "c08-p"; var o = function(m){ return Object.keys(m).map(function(k){ return '<option value="' + k + '">' + m[k] + "</option>"; }).join(""); };
+      w.innerHTML = '<select data-c08="sky" aria-label="Sky over the map">' + o(SKY) + '</select><select data-c08="light" aria-label="Light on the map">' + o(LIGHT) + "</select>";
+      w.addEventListener("change", function(e){ var k = e.target.getAttribute("data-c08"), x = {}; if(!k) return; x[k] = e.target.value; safe(function(){ set(x); }); }); ["click", "pointerdown"].forEach(function(t){ w.addEventListener(t, function(e){ e.stopPropagation(); }); }); bar.insertBefore(w, done); }
+    [].forEach.call(w.querySelectorAll("select"), function(s){ var v = cur[s.getAttribute("data-c08")]; if(s !== D.activeElement && s.value !== v) s.value = v; });
+  }
+  setInterval(function(){ safe(greet); safe(paint); safe(tools); }, 400);
+  W.HELENA_SKY = { now:function(){ return safe(now); }, set:function(o){ return !!safe(function(){ return set(o || {}); }); } };
+})();
+</script>
 <script data-suite="cinder-zc13-overkill">/* C-13 OVERKILL (THE HELENA BIBLE, W2, Book C; taken from the shelf 2026-12-01, night shift).  SHOW.
    "Damage far past what was needed throws the heap a zone back."
    When a lone enemy (not a swarm) goes from some HP to none and the hit that did it, read from the newest log line that names its
@@ -96581,7 +96910,7 @@ last = get(); follow();
   function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   function put(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
   var reducedOS = false; try{ reducedOS = !!(W.matchMedia && W.matchMedia("(prefers-reduced-motion: reduce)").matches); }catch(e){}
-  var DEF = { fx:true, volUi:40, volMusic:50, reduce:reducedOS, shake:true };
+  var DEF = { fx:true, volUi:40, volMusic:50, reduce:reducedOS, shake:true, gore:true };   /* gore: C-14 (12-10), the hit splash */
   /* CMD Z071 (Howl, 11-30): THE ESCAPE HATCH.  #plain in the address loads the page with all of Feel off: no title screen,
      effects, frames, sound or stage.  Nothing is written to this device's settings; drop #plain and reload, and they are back. */
   var PLAIN = false; try{ PLAIN = /(^#|[#&])plain(&|$)/.test(String(W.location.hash || "")); }catch(e){}
@@ -98262,7 +98591,9 @@ last = get(); follow();
     var key = String(A.name).replace(/\s*×\d+\s*$/, "").trim().toUpperCase() + "|" + String(B.name).replace(/\s*×\d+\s*$/, "").trim().toUpperCase();
     var weapon = lastWeapon[key] || ((A.weapons || [])[0] || ""), wname = typeof weapon === "string" ? weapon.split(":")[0] : (weapon.name || "");
     var S = W.HELENA_SOUNDS, fam = S ? S.family(wname) : null, painter = "fx_" + (BY_FAM[fam] || "bullet");
-    f.play(tokOf(A), tokOf(B), painter, { miss:miss, ms:fam === "flamer" ? 800 : fam === "explosive" ? 750 : fam === "laser" ? 380 : 450 });
+    /* Book C (12-10, src/cinder-zc05-shots.js): the last kill runs at half speed; brass, scorches, splashes and close calls hang on the shot */
+    var ms = fam === "flamer" ? 800 : fam === "explosive" ? 750 : fam === "laser" ? 380 : 450, X = W.HELENA_SHOTS ? W.HELENA_SHOTS.fired({ a:tokOf(A), b:tokOf(B), A:A, B:B, miss:!!miss, fam:fam || "", ms:ms }) : null;
+    f.play(tokOf(A), tokOf(B), painter, { miss:miss, ms:ms * (X && X.slow ? 2 : 1) });
     if(miss) return;
     var q = qualities(A, wname);
     setTimeout(function(){
@@ -100256,13 +100587,14 @@ W.HELENA_GEAR = { core:core, suggestFor:suggestFor, accept:accept, sellList:sell
 (function(){
   "use strict";
   var box = null, msg = "", msgAt = 0, open = false;
-  var dogSay = "";
+  var dogSay = "", saOpen = false;
   var FROM_ID = "cl-jab-from", CHEM_ID = "cl-jab-chem";   /* one id each, written by whichever control stands (a select, or a hidden field) */
   function idAttr(x){ return " id=" + JSON.stringify(x); }
   function st0(){ try{ return window.HELENA_SHEETACT ? window.HELENA_SHEETACT.state() : null; }catch(e){ return null; } }
   /* clicking the companion's card on the left (the half frame with the paw) brings her bite into view */
   document.addEventListener("click", function(e){
     var f = e.target && e.target.closest ? e.target.closest(".cl-frame.half") : null; if(!f) return;
+    if(window.innerWidth <= 700 && !saOpen && box){ saOpen = true; open = false; box.removeAttribute("data-h"); try{ paint(); }catch(x){} }   /* her bite is in the fold on a phone */
     setTimeout(function(){ var d = document.getElementById("cl-sa-dog"); if(d){ d.scrollIntoView({ block:"nearest" }); d.classList.add("cl-flash"); setTimeout(function(){ d.classList.remove("cl-flash"); }, 1200); var s = document.getElementById("cl-sa-dog-t"); if(s) s.focus(); } }, 60);
   }, true);
   function on(){ return !!(document.body && document.body.classList.contains("view-cinder")) && document.body.getAttribute("data-cl-tab") === "fight"; }
@@ -100287,7 +100619,8 @@ W.HELENA_GEAR = { core:core, suggestFor:suggestFor, accept:accept, sellList:sell
       document.body.appendChild(box);
       box.addEventListener("click", function(e){
         var t = e.target;
-        if(t.id === "cl-jab-hd"){ open = !open; box.removeAttribute("data-h"); paint(); return; }
+        if(t.id === "cl-jab-hd"){ open = !open; if(window.innerWidth <= 700) saOpen = false; box.removeAttribute("data-h"); paint(); return; }
+        if(t.id === "cl-sa-hd"){ saOpen = !saOpen; open = false; box.removeAttribute("data-h"); paint(); return; }
         var A = window.HELENA_SHEETACT;
         if(A && (t.id === "cl-sa-stealth" || t.id === "cl-sa-stealth-mj")){ try{ A.stealth(t.id === "cl-sa-stealth-mj" ? "major" : ""); }catch(err){} box.removeAttribute("data-h"); setTimeout(paint, 50); return; }
         if(t.id === "cl-sa-bite"){
@@ -100333,6 +100666,8 @@ W.HELENA_GEAR = { core:core, suggestFor:suggestFor, accept:accept, sellList:sell
       }
       sa += '<hr class="cl-sa-hr">';
     }
+    /* 12-10: ON A PHONE these buttons fold away.  Open, they ran from 120 to 500 px: the whole map, on every player's phone whose sheet has them */
+    if(sa && window.innerWidth <= 700) sa = '<button type="button" id="cl-sa-hd" class="cl-jab-hd" aria-expanded="' + saOpen + '">' + (saOpen ? "▾ " : "▸ ") + esc((st && !st.locked && st.name) || "This turn") + "</button>" + (saOpen ? '<div class="cl-sa-all">' + sa + "</div>" : "");
     var h = sa + '<button type="button" id="cl-jab-hd" class="cl-jab-hd" aria-expanded="' + open + '">' + (open ? "▾" : "▸") + " Quick jab (chems)</button>";
     if(open){
       h += (me.length > 1 ? '<label>From <select' + idAttr(FROM_ID) + '>' + me.map(function(c){ return '<option value="' + esc(c.id) + '"' + (String(c.id) === from ? " selected" : "") + ">" + esc(c.name || "unnamed") + "</option>"; }).join("") + "</select></label>"
@@ -112244,6 +112579,7 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
   /* Z079 C7 (12-09): the first ship after 11-29 carries the whole backlog, the things a player sees first at the top.  A new id,
      so every device shows it once per session as before. */
   var RELEASE = { id:"ship-2026-12-10", name:"New since the last game", lines:[
+    "Fixed: on a phone the fight's map and turn order are in full sight. The dice tumble, shots leave brass and scorches, the last kill runs slow, and an injured limb shows on the token. The Overseer can bring rain, snow, dust or night to the map. Journal › Before the game lists what your character still needs.",
     "The Journal has a timeline, the story so far on one page, and a Search over quests, people, places and items. Save the map or a scene as a picture. The roll window names your perks that fit the roll, a legendary find is revealed line by line, and your XP box fills toward the next level.",
     "Fixed: your standing with a faction changes a test's Difficulty again. Standings are meters in the Journal, in town and in the shops, and everyone sees one move. The Overseer can track a quest, and a finished quest gets its stamp. Sheet menu › Character card saves a picture of your character.",
     "Perk cards have a picture, their rule and their page, and one glows while it applies.",
@@ -113041,6 +113377,53 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
   }
   setInterval(function(){ safe(paint); }, 900);
   W.HELENA_SCRAP = { on:on, send:function(i){ return safe(function(){ return send(i); }) || { ok:false }; }, today:today, last:function(i){ return safe(function(){ return last(i); }) || ""; } };
+})();
+</script>
+<script data-suite="cinder-zx08-prep">/* X-08 · PREP CHECK (THE HELENA BIBLE, Book X, W9; taken early 2026-12-10, night shift, R.390).  SHOW.
+   "Before a session each player gets a list: level-ups waiting, things to repair, food and water for the trip."
+   - "Before the game" in the Journal's row of buttons: a player's list is the character this device holds (else the open one); the
+     Overseer's is everyone's.  For each: a level ready, perk ranks not taken, weapons and armour to mend, ammunition low or out,
+     injuries, diseases and addictions; then the party's food, water and HP reserve.  A character with nothing to do says Ready.
+   - Every line is the table's own reading (HELENA_CHAR, H-15's repair list, I-10's problems, B-05's rounds, the bowls).  A tap on a name
+     opens the sheet.  It does nothing by itself and never pops up (R.458).  Nothing saved.  Words, so #plain keeps it.  Wrapped.
+   window.HELENA_PREP = { of(charId) -> [line], open() } */
+(function(){
+  "use strict";
+  var W = window, D = document, back = null;
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function chars(){ return (safe(function(){ return W.SUITE_STATE.get().chars; }) || []).filter(function(c){ return c && c.name; }); }
+  function of(c){
+    var C = W.HELENA_CHAR, out = [], n, seen = {}; if(!c) return out;
+    if(c.unfilled === true) return ["This sheet still says Fill me in"];
+    if((n = safe(function(){ return C.levelsReady(c); }))) out.push(n === 1 ? "Level " + (C.levelNum(c) + 1) + " is ready" : n + " levels are ready");
+    if((n = safe(function(){ return C.perksUnspent(c); }))) out.push(n + (n === 1 ? " perk rank" : " perk ranks") + " not taken yet?");
+    (safe(function(){ return W.HELENA_REPAIRALL.list(c); }) || []).forEach(function(x){ out.push(x.kind === "w" ? "Mend " + x.name + " (" + x.d + (x.d === 1 ? " Degradation" : " Degradations") + (x.cost != null && x.have < x.cost * x.d ? ", short of parts" : "") + ")" : "Repair " + x.name + " (plate " + (Math.round(+c.armour.hp) || 0) + " of " + Math.round(C.armourMaxOf(c)) + ")"); });
+    (c.weapons || []).forEach(function(w){ var a = w && w.name && !seen[w.name] ? safe(function(){ return W.HELENA_AMMO.of(c.id, w.name); }) : null; if(w && w.name) seen[w.name] = 1; if(a && a.state !== "ok") out.push(a.left ? w.name + ": " + a.left + (a.left === 1 ? " round left" : " rounds left") : w.name + ": out of rounds"); });
+    (safe(function(){ return W.HELENA_DOCBAG.problems(c.id); }) || []).forEach(function(p){ out.push(p.name); });
+    return out;
+  }
+  function who(){
+    var all = chars(), s = safe(function(){ return W.SUITE_SYNC.status(); }) || {}; if(!s.connected || s.gm) return all;
+    var own = safe(function(){ return W.SUITE_SYNC.owners(); }) || {}, mine = all.filter(function(c){ return own[String(c.id)] === s.me; }); if(mine.length) return mine;
+    var id = safe(function(){ return W.HELENA_CHAR.current(); }); return all.filter(function(c){ return c.id === id; });
+  }
+  function html(){
+    var b = safe(function(){ return W.HELENA_POOL.read(); }), n = chars().length;
+    return "<h2>Before the game</h2>" + (who().map(function(c){ var l = of(c); return '<section><button type="button" class="x08-n" data-x08="' + esc(c.id) + '">' + esc(c.name) + "</button>" + (l.length ? "<ul>" + l.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : '<p class="x08-ok">Ready</p>') + "</section>"; }).join("") || "<p>No character on this device yet.</p>") +
+      (b ? '<section><b class="x08-n">The party’s bowls</b><p>Food ' + (Math.round(+b.food) || 0) + " · Water " + (Math.round(+b.water) || 0) + " · HP reserve " + (Math.round(+b.hp) || 0) + " · " + n + (n === 1 ? " mouth" : " mouths") + "</p></section>" : "");
+  }
+  function close(){ var o = D.getElementById("x08-over"); if(o) o.remove(); if(back && back.isConnected) safe(function(){ back.focus(); }); back = null; }
+  function open(){
+    close(); back = D.activeElement; var o = D.createElement("div"); o.id = "x08-over"; o.className = "x08-over"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Before the game");
+    o.innerHTML = '<div class="x08-box"><button type="button" class="x08-x">Close</button>' + html() + "</div>";
+    o.addEventListener("click", function(e){ var b = e.target.closest("[data-x08]"); if(e.target === o || e.target.closest(".x08-x")) close(); else if(b) safe(function(){ var id = b.getAttribute("data-x08"); back = null; close(); if(D.body.classList.contains("view-cinder")) W.CINDER.tab("sheets"); else W.SUITE_SHELL.show("sheets"); setTimeout(function(){ safe(function(){ W.HELENA_CHAR.open(id); }); }, 60); }); });
+    o.addEventListener("keydown", function(e){ if(e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); close(); } });
+    D.body.appendChild(o); o.querySelector(".x08-x").focus(); return true;
+  }
+  function button(){ var a = D.getElementById("o18-btn"); if(!a || !D.getElementById("o15-btn") || D.getElementById("x08-btn")) return; var b = D.createElement("button"); b.type = "button"; b.id = "x08-btn"; b.className = "o18-btn"; b.textContent = "Before the game"; b.title = "What each character still has to do"; b.addEventListener("click", function(e){ e.preventDefault(); safe(open); }); a.parentNode.insertBefore(b, a); }
+  setInterval(function(){ safe(button); }, 1000);
+  W.HELENA_PREP = { of:function(id){ return safe(function(){ return of(chars().filter(function(c){ return c.id === id; })[0]); }) || []; }, open:function(){ return !!safe(open); } };
 })();
 </script>
 <script data-suite="cinder-zz80-sessionon">/* Z080 §4 / Z079 C5 (Howl, 12-09): SESSION ON.  "Never mid-game.  While the room's Session on toggle is on, ships queue up, and
