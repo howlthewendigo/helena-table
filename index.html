@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helena Suite — Fallout 2d20 table tools</title>
-<script data-suite="build">window.SUITE_BUILD={id:"d618a5a9",at:"2026-12-10 07:08 UTC"};</script>
+<script data-suite="build">window.SUITE_BUILD={id:"27ecac0a",at:"2026-12-10 07:33 UTC"};</script>
 <!-- Built by build-suite.js. Do not hand-edit: change the file under src/ (or the
      zone map generator in its own folder) and re-run `node build-suite.js`. -->
 <style>
@@ -6170,6 +6170,19 @@ html.feel-still .c08-w{animation:none}
 html.feel-plain .c13-ghost{ display:none; } html.feel-plain #stage .zm-tok.c13-land{ animation:none !important; }
 @media (prefers-reduced-motion: reduce){ #stage .zm-tok.c13-land{ animation:none !important; } }
 </style>
+<style data-suite="cinder-zc15-clear">/* C-15 · CLEAR, over the fight's summary (src/cinder-zc15-clear.js) */
+.c15{text-align:center;margin:0 0 10px}
+.c15-w{font-size:calc(var(--fs-3xl) * 1.5);line-height:1;font-weight:700;letter-spacing:.22em;padding-left:.22em;text-transform:uppercase;color:#7fd05a;animation:c15in .45s cubic-bezier(.2,1.4,.4,1) both}
+.c15-p{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.c15-p figure{margin:0;width:64px}
+.c15-p figure span{display:block;width:60px;height:60px;margin:0 auto;overflow:hidden;background:#8b957c;border:2px solid #b08a4a;border-radius:4px}
+.c15-p figure :is(img, svg){display:block;width:100%;height:100%;object-fit:cover}
+.c15-p figcaption{font-size:var(--fs-sm);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c15-down{filter:grayscale(1) brightness(.6)}
+@keyframes c15in{from{opacity:0;transform:scale(1.8)}}
+html.feel-still .c15-w{animation:none}
+@media (prefers-reduced-motion:reduce){ .c15-w{animation:none} }
+</style>
 <style data-suite="cinder-zc16-pause">/* C-16 (Bible W2, shelf): the Overseer's dramatic pause (cinder-zc16-pause.js). */
 .c16{ margin-top:12px; padding:10px 14px; } .c16-row{ display:flex; align-items:center; gap:12px; justify-content:space-between; flex-wrap:wrap; }
 .c16-row small{ display:block; font-size:var(--fs-sm); opacity:.75; margin-top:2px; max-width:46ch; } .c16-btn{ min-height:44px; min-width:88px; padding:0 18px; font-weight:700; }
@@ -8751,6 +8764,11 @@ html body.view-cinder #tb-session-go{ min-height:32px; padding-left:12px; paddin
 .zs-fold > summary{ min-height:44px; display:flex; align-items:center; font-weight:700; cursor:pointer; }
 .zs-fold .zs-folded{ padding:0 0 6px 4px; }
 </style>
+<style data-suite="cinder-zs13-captions">/* S-13 · captions for sounds (src/cinder-zs13-captions.js) */
+.s13{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:9420;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;max-width:calc(100vw - 24px)}
+.s13 span{padding:3px 12px;font-size:var(--fs-base);line-height:1.35;color:#fff;background:rgba(0,0,0,.82);border-radius:4px}
+@media print{ .s13{display:none} }
+</style>
 <style data-suite="cinder-zs15-season">/* S-15 · Seasonal dress (src/cinder-zs15-season.js): the title's costume and the map's light seasonal layer */
 .s15-title{ display:flex; justify-content:center; margin:-4px 0 6px; pointer-events:none; }
 .s15-scarf{ width:min(260px, 60vw); height:auto; image-rendering:pixelated; } .s15-pumpkin{ width:56px; height:56px; image-rendering:pixelated; }
@@ -9939,7 +9957,7 @@ html.s055-nopull, html.s055-nopull body{ overscroll-behavior-y:contain; }
 <header class="suite-bar" role="tablist" aria-label="Modes">
   <div class="suite-brand"><b>Helena Suite</b><span>Alt+1&hellip;9, Alt+0 to switch</span></div>
   <!-- Z037 H: the room (a button to the rail's Table box), Rejoin while Solo, and this page's build -->
-  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-10 07:08 UTC">d618a5a9</small></div>
+  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-10 07:33 UTC">27ecac0a</small></div>
     <button class="suite-mode" role="tab" id="mode-suite-fight" data-mode="fight" aria-controls="suite-stage" aria-selected="true">Fight<small>Turn order</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-map" data-mode="map" aria-controls="suite-stage" aria-selected="false">Maps<small>The zone map</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-enc" data-mode="enc" aria-controls="suite-stage" aria-selected="false">Encounter<small>Encounter builder, stat blocks</small></button>
@@ -94245,13 +94263,18 @@ function lightNeutral(c){ return c && c.a > 0.3 && lum(c) > 0.38 && chroma(c) < 
 var SKIP = { SCRIPT:1, STYLE:1, LINK:1, META:1, CANVAS:1, IMG:1, VIDEO:1, svg:1, SVG:1, BR:1, HR:1, OPTION:1 };
 
 /* the colour actually behind an element: the first ancestor-or-self background that covers */
-function groundOf(e){
+/* W-06 (12-10): `known`, when given, remembers each element's answer for one pass.  The pass that asks only changes ink, never a ground. */
+function groundOf(e, known){
+  var path = [], out = null;
   while(e && e.nodeType === 1){
+    if(known && known.has(e)){ out = known.get(e); break; }
+    path.push(e);
     var c = rgb(W.getComputedStyle(e).backgroundColor);
-    if(c && c.a > 0.5) return c;
+    if(c && c.a > 0.5){ out = c; break; }
     e = e.parentElement;
   }
-  return null;
+  if(known) for(var i = 0; i < path.length; i++) known.set(path[i], out);
+  return out;
 }
 function clear(){
   ["z35-dk", "z35-ink", "z35-ink2", "z35-sdk", "z35-sink"].forEach(function(k){
@@ -94272,6 +94295,47 @@ function sweep(roots){
     var all = D.body.getElementsByTagName("*");
     for(i = 0; i < all.length; i++) take(all[i]);
   }
+  passes(list);
+  sweepSvg(roots);
+}
+/* W-06 (12-10): THE WHOLE PAGE, WHAT IS SEEN FIRST.  At a phone's speed the whole-page sweep took a second or more, three times while the page opened and again after a
+   press anywhere (every 3 s at most): most of it on the tabs nobody was looking at.  Now a whole-page sweep walks only what is displayed, and each hidden part it
+   passes is swept once, in the browser's idle moments, in small pieces; so a tab is already dark when it is opened, as before, and is walked again when it is. */
+var rest = [], rested = typeof WeakSet === "function" ? new WeakSet() : null, resting = false;
+function quick(){
+  if(!night) return; if(!rested){ sweep(); return; }
+  var list = [], svgs = [], stack = [D.body];
+  while(stack.length){
+    var e = stack.pop(), k;
+    if(e !== D.body){
+      if(W.getComputedStyle(e).display === "none"){ if(!rested.has(e)){ rested.add(e); rest.push(e); } continue; }
+      list.push(e);
+    }
+    for(k = e.lastElementChild; k; k = k.previousElementSibling){
+      if(k.namespaceURI !== "http://www.w3.org/1999/xhtml"){ if(k.tagName === "svg") svgs.push(k); }
+      else if(!SKIP[k.tagName]) stack.push(k);
+    }
+  }
+  passes(list);
+  svgs = svgs.filter(function(v){ return v.getClientRects().length > 0; }); if(svgs.length) sweepSvg(svgs);
+  idly();
+}
+function idly(){
+  if(resting || !rest.length) return; resting = true;
+  var go = function(d){
+    resting = false; var t0 = Date.now();
+    while(night && rest.length && (d && d.timeRemaining ? d.timeRemaining() > 3 : Date.now() - t0 < 8)){
+      var r = rest.shift(); if(!D.body.contains(r)) continue;
+      if(r.getElementsByTagName("*").length <= 60){ try{ sweep([r]); }catch(e){} continue; }
+      if(r.namespaceURI === "http://www.w3.org/1999/xhtml" && !SKIP[r.tagName]) try{ passes([r]); }catch(e){}
+      rest = Array.prototype.slice.call(r.children).concat(rest);
+    }
+    if(night) idly(); else rest = [];
+  };
+  if(typeof W.requestIdleCallback === "function") W.requestIdleCallback(go, { timeout:2000 }); else setTimeout(go, 60);
+}
+function passes(list){
+  var i, e, cs, c, known = typeof Map === "function" ? new Map() : null;
   /* pass 1: the light surfaces */
   for(i = 0; i < list.length; i++){
     e = list[i];
@@ -94290,12 +94354,12 @@ function sweep(roots){
     if(cs.display === "none") continue;
     c = rgb(cs.color);
     if(!c || chroma(c) > 60) continue;
-    var L = lum(c), gb = groundOf(e);
+    var L = lum(c); if(L >= 0.3) continue;       /* light ink is left alone whatever it stands on */
+    var gb = groundOf(e, known);
     if(gb && lum(gb) > 0.2) continue;            /* ink on a brass or coloured chip keeps its colour */
     if(L < 0.12 || (L < 0.3 && /^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName))) e.classList.add("z35-ink");
     else if(L < 0.3) e.classList.add("z35-ink2");
   }
-  sweepSvg(roots);
 }
 /* pass 3: drawings outside the map (the sheet's paper doll): paper fills go Burnt, neutral dark lettering goes Ash */
 function sweepSvg(roots){
@@ -94321,7 +94385,10 @@ function later(roots){
   setTimeout(function(){
     queued = false; if(busy) return; busy = true;
     var whole = full && Date.now() - lastFull > 3000, r = pending; pending = []; full = false;
-    try{ if(whole){ lastFull = Date.now(); sweep(); } else if(r.length) sweep(r); }catch(e){}
+    /* what changed is swept by name even beside a whole sweep, which no longer walks the hidden tabs it may be in */
+    try{ if(whole){ lastFull = Date.now(); quick(); }
+      if(rested) r = r.filter(function(x){ if(x.getClientRects().length) return true; rest.push(x); return false; });   /* a hidden pane redrawn: in idle time */
+      if(r.length) sweep(r); idly(); }catch(e){}
     busy = false;
   }, 120);
 }
@@ -94336,7 +94403,7 @@ function set(v, quiet){
   if(!quiet){ chosen = night; try{ W.localStorage.setItem(KEY, night ? "1" : "paper"); }catch(e){} }
   if(D.body.classList.contains("cl-night") !== night) D.body.classList.toggle("cl-night", night);   /* a write only on a change */
   paintSwitches();
-  if(night){ try{ sweep(); }catch(e){} } else clear();
+  if(night){ if(rested) rested = new WeakSet(); rest = []; try{ quick(); }catch(e){} } else clear();
   subs.forEach(function(fn){ try{ fn(night); }catch(e){} });
   try{ D.dispatchEvent(new CustomEvent("suite:night", { detail:{ on:night } })); }catch(e){}
 }
@@ -95940,7 +96007,7 @@ last = get(); follow();
     var old = D.getElementById("b24-card"); if(old) old.remove();
     var c = D.createElement("div"); c.id = "b24-card"; c.className = "b24-veil";
     var rows = Object.keys(r.per).map(function(n){ var p = r.per[n]; return "<tr><th>" + esc(n) + "</th><td>" + p.dealt + "</td><td>" + p.taken + "</td><td>" + (p.rounds || "–") + "</td></tr>"; }).join("");
-    c.innerHTML = '<div class="b24-card" role="dialog" aria-modal="true" aria-labelledby="b24-h"><b id="b24-h">The fight is over</b>' +
+    c.innerHTML = '<div class="b24-card" role="dialog" aria-modal="true" aria-labelledby="b24-h">' + (W.HELENA_CLEAR ? W.HELENA_CLEAR.banner() : "") + '<b id="b24-h">The fight is over</b>' +
       '<p>' + r.rounds + (r.rounds === 1 ? " round" : " rounds") + " · " + esc(mins(r.ms)) + (r.ammo ? " · " + r.ammo + " rounds of ammunition" : "") + "</p>" +
       '<table class="b24-t"><thead><tr><th></th><th>Dealt</th><th>Taken</th><th>Ammo</th></tr></thead><tbody>' + rows + "</tbody></table>" +
       (r.best ? '<p class="b24-best">Best hit: <b>' + esc(r.best.by) + "</b> on " + esc(r.best.to) + ", <b>" + r.best.n + "</b> past DR</p>" : '<p class="b24-best">No hits landed.</p>') +
@@ -96710,6 +96777,7 @@ last = get(); follow();
     var out = { slow:false }, f = F(); if(!f || off()) return out;
     if(!x.miss && slowFor !== fight() && lastOne()){ slowFor = fight(); out.slow = true; dim(x.ms * 2 + 250); }
     var land = x.ms * (out.slow ? 2 : 1) * .8;
+    if(W.HELENA_NUDGE) W.HELENA_NUDGE.to(x.a, x.b);   /* C-10: a phone's map follows the attack */
     if(GUN.test(x.fam)) safe(function(){ dropBrass(x.a, x.fam === "mg" || x.fam === "heavy" ? 5 : x.fam === "shotgun" ? 2 : 3); });
     if(x.fam === "explosive") setTimeout(function(){ safe(function(){ dropScorch(x.b); }); }, land);
     if(!x.miss && f.prefs().gore !== false) setTimeout(function(){ safe(function(){ var bits = []; for(var i = 0; i < 16; i++){ var a = rnd(0, 6.28), r = rnd(12, 38); bits.push([Math.cos(a) * r, Math.sin(a) * r - 8]); } f.play(x.b, x.b, "c14_splash", { k:kind(x), bits:bits, ms:520 }); }); }, land);
@@ -96902,6 +96970,42 @@ last = get(); follow();
   }
   setInterval(function(){ safe(tick); }, 250);
   W.HELENA_OVERKILL = { last:function(){ return last; } };
+})();
+</script>
+<script data-suite="cinder-zc15-clear">/* C-15 · VICTORY SCREEN (THE HELENA BIBLE, Book C, W11; taken early 2026-12-10, night shift, R.390).  SHOW.
+   "The fight's end banner: 'CLEAR' with the party's portraits and the fight summary beneath."
+   - B-24's card at the end of a fight opens with a banner when every enemy was down: CLEAR, and the portraits of the characters who were in the turn
+     order (their own picture, else the body figure's head, E-08), a character at 0 HP greyed.  A fight ended with an enemy standing keeps
+     B-24's plain "The fight is over".  The summary beneath is B-24's own, unchanged.
+   - It reads the turn order while the fight runs, so it knows who was there when it ends.  The banner lands once; still under Reduce motion.
+     Under #plain B-24 draws no card.  Wrapped.   window.HELENA_CLEAR = { banner() -> html } */
+/* C-10 · CAMERA NUDGE (same night).  "On a phone, the map eases to keep the attacker and the target both on screen during an attack."
+   - At phone width with the map zoomed in: as an attack plays, the map slides so both tokens are in sight, or the target when both don't fit.
+     Nothing moves if they are already in sight, if a finger touched the map in the last 3 seconds, or under Reduce motion (R.463).
+   window.HELENA_NUDGE = { to(tokenA, tokenB) } */
+(function(){
+  "use strict";
+  var W = window, D = document, last = null, touched = 0;
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function watch(){ var s = safe(function(){ return W.HELENA_TURN.cinder.snap(); }); if(!s || s.phase === "idle") return; var all = (s.rows || []).concat(s.fallen || []), foes = all.filter(function(r){ return r && r.kind === "enemy" && r.hp && r.hp.total > 0; }); last = { at:Date.now(), clear:foes.length > 0 && foes.every(function(r){ return !(+r.hp.now > 0); }), who:all.filter(function(r){ return r && r.kind === "char"; }).map(function(r){ return String(r.ref || String(r.id).slice(2)); }) }; }
+  function banner(){
+    if(!last || !last.clear || Date.now() - last.at > 8000) return ""; var ch = W.SUITE_STATE.get().chars || [];
+    return '<div class="c15"><div class="c15-w">Clear</div><div class="c15-p">' + last.who.map(function(id){ var c = ch.filter(function(x){ return x && String(x.id) === id; })[0]; if(!c) return ""; var u = safe(function(){ return W.HELENA_PORTRAIT.of(c.id); }), b = u ? '<img src="' + esc(u) + '" alt="">' : safe(function(){ return W.HELENA_BODY.svg(c, { viewBox:"3 0 18 18", tap:false, states:{} }); }) || "";
+      return '<figure class="' + (+c.hp > 0 ? "" : "c15-down") + '"><span aria-hidden="true">' + b + "</span><figcaption>" + esc(c.name) + "</figcaption></figure>"; }).join("") + "</div></div>";
+  }
+  function nudge(a, b){
+    if(W.innerWidth > 700 || Date.now() - touched < 3000) return false; var f = W.HELENA_FEEL; if(!f || f.plain || f.prefs().reduce) return false;
+    var A = D.querySelector('#zm-layer [data-tok="' + String(a).replace(/["\\]/g, "") + '"]'), B = D.querySelector('#zm-layer [data-tok="' + String(b).replace(/["\\]/g, "") + '"]'); if(!B) return false;
+    var s = B.parentElement; while(s && s !== D.body){ var o = getComputedStyle(s); if((s.scrollWidth > s.clientWidth + 4 || s.scrollHeight > s.clientHeight + 4) && /auto|scroll/.test(o.overflowX + o.overflowY)) break; s = s.parentElement; } if(!s || s === D.body) return false;
+    var v = s.getBoundingClientRect(), p = B.getBoundingClientRect(), q = A ? A.getBoundingClientRect() : p, seen = function(r){ return r.left >= v.left + 8 && r.right <= v.right - 8 && r.top >= v.top + 8 && r.bottom <= v.bottom - 8; }; if(seen(p) && seen(q)) return false;
+    var l = Math.min(p.left, q.left), r = Math.max(p.right, q.right), t = Math.min(p.top, q.top), m = Math.max(p.bottom, q.bottom); if(r - l > v.width - 24 || m - t > v.height - 24){ l = p.left; r = p.right; t = p.top; m = p.bottom; }
+    s.scrollTo({ left:s.scrollLeft + (l + r) / 2 - (v.left + v.width / 2), top:s.scrollTop + (t + m) / 2 - (v.top + v.height / 2), behavior:"smooth" }); return true;
+  }
+  ["pointerdown", "touchmove", "wheel"].forEach(function(k){ D.addEventListener(k, function(e){ if(e.target && e.target.closest && e.target.closest("#fold-map")) touched = Date.now(); }, { passive:true, capture:true }); });
+  setInterval(function(){ safe(watch); }, 500);
+  W.HELENA_CLEAR = { banner:function(){ return safe(banner) || ""; } };
+  W.HELENA_NUDGE = { to:function(a, b){ return !!safe(function(){ return nudge(a, b); }); } };
 })();
 </script>
 <script data-suite="cinder-zc16-pause">/* C-16 THE OVERSEER'S DRAMATIC PAUSE (THE HELENA BIBLE, W2, Book C; taken from the shelf 2026-12-01, night shift).  SHOW.
@@ -98624,7 +98728,7 @@ last = get(); follow();
   function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   function put(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
   var reducedOS = false; try{ reducedOS = !!(W.matchMedia && W.matchMedia("(prefers-reduced-motion: reduce)").matches); }catch(e){}
-  var DEF = { fx:true, volUi:40, volMusic:50, reduce:reducedOS, shake:true, gore:true };   /* gore: C-14 (12-10), the hit splash */
+  var DEF = { fx:true, volUi:40, volMusic:50, reduce:reducedOS, shake:true, gore:true, captions:false };   /* gore: C-14 (12-10), the hit splash */
   /* CMD Z071 (Howl, 11-30): THE ESCAPE HATCH.  #plain in the address loads the page with all of Feel off: no title screen,
      effects, frames, sound or stage.  Nothing is written to this device's settings; drop #plain and reload, and they are back. */
   var PLAIN = false; try{ PLAIN = /(^#|[#&])plain(&|$)/.test(String(W.location.hash || "")); }catch(e){}
@@ -100635,7 +100739,10 @@ last = get(); follow();
     [["feel-frame-sw", m.frame], ["feel-mono-sw", m.mono]].forEach(function(p){ var s = D.getElementById(p[0]); if(!s) return; s.setAttribute("aria-checked", String(p[1])); var w = s.querySelector(".zs-sw-word"); if(w) w.textContent = p[1] ? "On" : "Off"; });
   }
 
-  function tick(){ safe(mark); safe(boot); safe(dialBox); safe(function(){ apply(false); }); }
+  /* W-06 (12-10): a tab change is looked for at every tick, and marks and colours the new tab at once (boot); the rest, which measures every panel on the page, runs
+     every fourth tick (1.2 s), and not at all while the page is in the background */
+  var ticks = 0;
+  function tick(){ if(D.hidden) return; safe(boot); if(ticks++ % 4) return; safe(mark); safe(dialBox); safe(function(){ apply(false); }); }
   function start(){
     if(!D.body) return setTimeout(start, 50);
     var f = F(); if(f) f.onPrefs(function(){ apply(true); });
@@ -101299,9 +101406,9 @@ last = get(); follow();
     var base = /vault/i.test((p.town || "") + " " + (p.to || "")) && p.where !== "road" ? "hum" : campOpen() ? "fire" : p.where === "road" ? "wind" : "crowd";
     return { base:base, storm:storm, where:p.where, town:p.town || "", to:p.to || "" };
   }
-  var amb = {}, ambKey = "";
+  var amb = {}, ambKey = "", ambRest = false;   /* W-08 (12-10): an idle screen rests the ambience */
   function ambience(){
-    var a = ctx(), on = a && mine().amb && F().prefs().fx !== undefined, pl = placeNow(), v = musicVol();
+    var a = ctx(), on = a && !ambRest && mine().amb && F().prefs().fx !== undefined, pl = placeNow(), v = musicVol();
     R.classList.toggle("amb-radstorm", !!pl.storm && !!(F() && F().prefs().fx));
     var want = {}; if(on && v > 0){ want[pl.base] = 1; if(pl.storm) want.storm = 1; }
     var key = Object.keys(want).sort().join(",") + "@" + v.toFixed(2) + "@" + (want.crowd ? (safe(function(){ return W.HELENA_TOWNSOUND.size(); }) || "") : "");
@@ -101433,7 +101540,7 @@ last = get(); follow();
     var f = F(); if(f) f.onPrefs(function(){ ambKey = ""; tick(); });
     setInterval(tick, 1000);
   })();
-  W.HELENA_TITLE = { show:function(force){ show(force !== false); }, close:close, radio:{ stations:stations, set:setStation, now:function(){ return station; }, add:addStation }, ambience:{ place:placeNow, now:function(){ return Object.keys(amb); } }, recap:recap, duck:duck };
+  W.HELENA_TITLE = { show:function(force){ show(force !== false); }, close:close, radio:{ stations:stations, set:setStation, now:function(){ return station; }, add:addStation }, ambience:{ place:placeNow, rest:function(v){ ambRest = !!v; ambKey = ""; safe(ambience); }, now:function(){ return Object.keys(amb); } }, recap:recap, duck:duck };
 })();
 </script>
 <script data-suite="cinder-zfa-rewards">/* Z070 P10 (day shift of 2026-11-30): REWARDS.  Six things, the last of the catalogue, because two of them add saved fields:
@@ -112270,6 +112377,46 @@ W.HELENA_MENU = { open:open, close:close, isOpen:isOpen, page:function(){ return
 show("display"); veil.hidden = true;
 })(window);
 </script>
+<script data-suite="cinder-zs13-captions">/* S-13 · CAPTIONS FOR SOUNDS (THE HELENA BIBLE, Book S, W11; taken early 2026-12-10, night shift, R.390).  SHOW.
+   "An option that shows a small caption for each important sound ('a roar, to the east')."
+   - Settings > Feel > Captions for sounds, off until switched on (it is an option): this device's own, in Feel's settings.  It works with the sound
+     off too, which is when it is wanted.
+   - Important: creatures' calls, people's cries, the world's sounds (a clank, a geiger, a fall), the Overseer's voice box, and the table's moments
+     (your turn is next, a legendary find).  Never the interface, steps, dice or talk blips.  Where: a sound placed on the map says left, right or
+     straight ahead of the map's middle as west or east.  The same caption shows once in 2 seconds; three at most, 3 seconds each.
+   - Words, so Reduce motion keeps it; #plain plays and captions nothing.  Wrapped (R.463).   window.HELENA_CAPTIONS = { words(name), show(text) } */
+(function(){
+  "use strict";
+  var W = window, D = document, seen = {};
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function F(){ return W.HELENA_FEEL || null; }
+  function on(){ var f = F(); return !!f && !f.plain && f.prefs().captions === true; }
+  function plainName(s){ return s.replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim(); }
+  function words(k){
+    k = String(k); var m;
+    if((m = /^v_(.+?)_(arrive|hurt|die)$/.exec(k))) return "a " + plainName(m[1]) + (m[2] === "hurt" ? " of pain" : m[2] === "die" ? ", dying" : "");
+    if(/^n1[16]_/.test(k)) return "a creature's call";
+    if((m = /^p_.*_(hit|gasp|down)$/.exec(k))) return m[1] === "hit" ? "a cry of pain" : m[1] === "gasp" ? "a gasp" : "a last cry";
+    var SAID = { w_clank:"a clank of metal", w_sizzle:"a sizzle", w_geiger:"a geiger counter clicks", w_injury:"a bone cracks", w_kill:"something falls", "vb-door":"a door slams", "vb-shot":"a shot, far off", "vb-scream":"a scream", "vb-alarm":"an alarm", "vb-thunder":"thunder", "vb-static":"radio static" }; if(SAID[k]) return SAID[k];
+    return { b2_chime:"a chime: you're next", f19_legend:"a shimmer: a legendary find" }[k] || (/^c16_/.test(k) ? "a held note" : "");
+  }
+  function where(t){ if(!t) return ""; var e = D.querySelector('#zm-layer [data-tok="' + String(t).replace(/["\\]/g, "") + '"]'), v = e && e.closest("svg"); if(!v) return ""; var a = e.getBoundingClientRect(), b = v.getBoundingClientRect(); if(!b.width) return ""; var x = (a.left + a.width / 2 - b.left) / b.width; return x < .38 ? ", to the west" : x > .62 ? ", to the east" : ""; }
+  function show(t){
+    if(!t || (seen[t] && Date.now() - seen[t] < 2000)) return false; seen[t] = Date.now();
+    var h = D.getElementById("s13-cap"); if(!h){ h = D.createElement("div"); h.id = "s13-cap"; h.className = "s13"; D.body.appendChild(h); } while(h.childElementCount > 2) h.firstChild.remove();
+    var e = D.createElement("span"); e.textContent = "[" + t + "]"; h.appendChild(e); setTimeout(function(){ e.remove(); if(h && !h.childElementCount) h.remove(); }, 3000); return true;
+  }
+  (function hook(n){ var f = F(); if(!f || typeof f.sound !== "function"){ if(n < 60) setTimeout(function(){ hook(n + 1); }, 250); return; } var was = f.sound; f.sound = function(name, o){ safe(function(){ if(on() && !(o && o.try) && !(f.soundOff && f.soundOff(name))){ var w = words(name); if(w) show(w + where(o && o.tok)); } }); return was.apply(this, arguments); }; })(0);
+  function row(){
+    var pg = safe(function(){ return W.HELENA_MENU.pageEl("sound"); }), f = F(); if(!pg || !f || f.plain) return; var el = D.getElementById("s13-row"), v = on();
+    if(!el){ el = D.createElement("div"); el.id = "s13-row"; el.className = "zs-block"; el.addEventListener("click", function(e){ if(e.target.closest("[data-s13]")){ F().set("captions", !on()); safe(row); } }); pg.appendChild(el); }
+    if(el.getAttribute("data-s") === String(v)) return; el.setAttribute("data-s", String(v));
+    el.innerHTML = '<div class="zs-row"><div class="zs-lab"><b>Captions for sounds</b><span class="zs-hint">Says the important sounds in words.</span></div><div class="zs-ctl"><button type="button" class="zs-switch" data-s13="1" role="switch" aria-checked="' + v + '" aria-label="Captions for sounds"><span class="zs-knob"></span><span class="zs-sw-word">' + (v ? "On" : "Off") + "</span></button></div></div>";
+  }
+  setInterval(function(){ safe(row); }, 700);
+  W.HELENA_CAPTIONS = { words:words, show:function(t){ return !!safe(function(){ return show(t); }); } };
+})();
+</script>
 <script data-suite="cinder-zs15-season">/* S-15 · SEASONAL DRESS (THE HELENA BIBLE, Book S, Shelf; built 2026-12-06, night shift).  SHOW.
    "For a holiday week the title screen and the map's weather wear a small costume. The Overseer can turn it off."
    - The weeks, by this device's own date: the winter holidays, 20 December to 2 January (snow), and Halloween week, 25 to 31 October
@@ -114293,6 +114440,7 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
   /* Z079 C7 (12-09): the first ship after 11-29 carries the whole backlog, the things a player sees first at the top.  A new id,
      so every device shows it once per session as before. */
   var RELEASE = { id:"ship-2026-12-10", name:"New since the last game", lines:[
+    "The Suite opens faster, above all on phones, and a phone left alone rests its battery. A won fight ends on CLEAR with the party's portraits. Settings › Feel › Captions for sounds says the important sounds in words.",
     "Fixed: on a phone the fight's map and turn order are in full sight. The dice tumble, shots leave brass and scorches, the last kill runs slow, and an injured limb shows on the token. The Overseer can bring rain, snow, dust or night to the map. Journal › Before the game lists what your character still needs.",
     "The Journal has a timeline, the story so far on one page, and a Search over quests, people, places and items. Save the map or a scene as a picture. The roll window names your perks that fit the roll, a legendary find is revealed line by line, and your XP box fills toward the next level.",
     "Fixed: your standing with a faction changes a test's Difficulty again. Standings are meters in the Journal, in town and in the shops, and everyone sees one move. The Overseer can track a quest, and a finished quest gets its stamp. Sheet menu › Character card saves a picture of your character.",
@@ -114970,6 +115118,27 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
     rd.readAsText(f);
   }, true);
   W.HELENA_RESTORESHOW = { diff:diff };
+})();
+</script>
+<script data-suite="cinder-zw08-idle">/* W-08 · BATTERY (THE HELENA BIBLE, Book W, W11; taken early 2026-12-10, night shift, R.390).  SHOW.
+   "With the screen idle for 30 s, animations and ambience pause."
+   - Idle: 30 seconds with no press, key, scroll or pointer on this device and nothing heard from the room.  Then every animation that loops for ever
+     (the glow of a button, weather, flames) is paused where it stands, and the ambience goes silent.  The next press, or the next thing anyone
+     at the table does, starts them again.
+   - An animation with an end is never paused, so a banner, a card or a die that arrives always finishes.  The radio plays on: it is music
+     someone chose (R.463).  Nothing saved.  Wrapped.   window.HELENA_IDLE = { now() -> bool } */
+(function(){
+  "use strict";
+  var W = window, D = document, WAIT = 30000, at = Date.now(), idle = false, held = [];
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function sleep(){ (D.getAnimations ? D.getAnimations() : []).forEach(function(a){ var t = safe(function(){ return a.effect.getComputedTiming(); }); if(t && t.iterations === Infinity && a.playState === "running"){ a.pause(); held.push(a); } }); }
+  function wake(){ at = Date.now(); if(!idle) return; idle = false; D.documentElement.classList.remove("w08-idle"); held.forEach(function(a){ safe(function(){ if(a.playState === "paused") a.play(); }); }); held = []; safe(function(){ W.HELENA_TITLE.ambience.rest(false); }); }
+  ["pointerdown", "pointermove", "keydown", "wheel", "touchstart", "scroll"].forEach(function(k){ D.addEventListener(k, wake, { passive:true, capture:true }); });
+  D.addEventListener("visibilitychange", wake);
+  /* the devices' own background notes (health, reports) are not the table doing something: with them the screen never rested in a room */
+  var QUIET = /^(w9|u7|u8|u9|d32|undoseal|snapshot)$/; safe(function(){ W.SUITE_SYNC.onEvent(function(ev){ if(ev && ev.topic && !QUIET.test(ev.topic)) wake(); }); });
+  setInterval(function(){ if(!idle && Date.now() - at > WAIT){ idle = true; D.documentElement.classList.add("w08-idle"); safe(function(){ W.HELENA_TITLE.ambience.rest(true); }); } if(idle) safe(sleep); }, 3000);
+  W.HELENA_IDLE = { now:function(){ return idle; }, held:function(){ return held.length; } };
 })();
 </script>
 <script data-suite="cinder-zw09-health">/* W-09 HEALTH CHECK (THE HELENA BIBLE, W2, Book W; taken from the shelf 2026-12-01, night shift).
@@ -116175,9 +116344,13 @@ window.HELENA_OUR_TABLE = "helena-table:1:eyJ1IjoiaHR0cHM6Ly9iaHJleXdwZ2ppZXJvbm
     if(!cin) return "";                              /* Classic keeps its modes' places itself */
     var t = b.getAttribute("data-cl-tab"); return t ? "cinder:" + t : "";
   }
+  /* W-06 (12-10): only what has scrolled can have a place to keep.  This read the size of every element with an id four times a second (5% of a phone's core, left alone) */
+  var moved = new Set(), dirty = true;
+  D.addEventListener("scroll", function(e){ dirty = true; var t = e.target; if(t && t.nodeType === 1 && t.id) moved.add(t.id); }, { capture:true, passive:true });
+  W.addEventListener("scroll", function(){ dirty = true; }, { passive:true });
   function scrollers(){
     var out = [];
-    D.querySelectorAll("[id]").forEach(function(e){
+    moved.forEach(function(id){ var e = D.getElementById(id); if(!e) return;
       if(e.scrollHeight <= e.clientHeight + 20 || e.clientHeight < 80) return;
       var oy = safe(function(){ return W.getComputedStyle(e).overflowY; }) || "";
       if(/auto|scroll/.test(oy) && e.getClientRects().length) out.push(e);
@@ -116195,11 +116368,12 @@ window.HELENA_OUR_TABLE = "helena-table:1:eyJ1IjoiaHR0cHM6Ly9iaHJleXdwZ2ppZXJvbm
     var k = key(); if(!k) return;
     if(cur === null){ cur = k; return; }
     if(k !== cur){
-      cur = k; var s = kept[k];
+      cur = k; dirty = true; var s = kept[k];
       if(s){ settling = Date.now() + 700; put(s); W.requestAnimationFrame(function(){ safe(function(){ put(s); }); }); setTimeout(function(){ safe(function(){ put(s); }); }, 250); }
       return;
     }
     if(Date.now() < settling) return;                /* while a return is settling, its own restore is not taken as the new place */
+    if(!dirty && kept[k]) return; dirty = false;
     kept[k] = snap();
   }
   W.HELENA_SPARKS.add({ id:ID, name:"Each tab keeps its place", views:"Cinder only (Classic already keeps each mode's place)",
