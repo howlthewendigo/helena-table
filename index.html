@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helena Suite — Fallout 2d20 table tools</title>
-<script data-suite="build">window.SUITE_BUILD={id:"85e46c60",at:"2026-12-10 08:14 UTC"};</script>
+<script data-suite="build">window.SUITE_BUILD={id:"1ae1e2f7",at:"2026-12-10 08:57 UTC"};</script>
 <!-- Built by build-suite.js. Do not hand-edit: change the file under src/ (or the
      zone map generator in its own folder) and re-run `node build-suite.js`. -->
 <style>
@@ -6300,6 +6300,8 @@ html.feel-plain .e12-live{animation:none !important;box-shadow:none !important}
 @media (prefers-reduced-motion:reduce){ .e12-live{animation:none !important} }
 @media print{ .e12-pic, .e12-page{display:none} }
 html.feel-still .e12-live{animation:none !important}
+/* S-09 (12-10): not by colour alone - seen with no colour the glow was hard to tell from the card beside it */
+:is(.cx-perk, .cs-perk).e12-live::after{content:"● Applies now";display:block;clear:both;margin-top:4px;font-size:var(--fs-md);font-weight:700}
 </style>
 <style data-suite="cinder-ze13-changed">/* E-13 · What changed (src/cinder-ze13-changed.js): the strip at the top of the sheet; one fade, none under Reduce motion */
 .e13-changed{ margin:4px 10px 8px; padding:6px 10px; border:1px solid rgba(156,122,60,.55); border-radius:10px; background:rgba(34,28,23,.92); color:#f2e6c8; }
@@ -8815,6 +8817,51 @@ html.feel-frame.s01-bare .feel-fg{box-shadow:none}
 @media (max-width:600px), (max-height:620px){ .s03{left:12px;bottom:10px;font-size:var(--fs-xs)} }
 @media (max-height:560px){ .s03{display:none} }
 </style>
+<style data-suite="cinder-zs04-icons">/* S-04 (cinder-zs04-icons.js): where each icon sits.  The pictures themselves are in the piece's own stylesheet. */
+html:not(.feel-plain):not(.feel-off) .cl-tab::before{ width:12px; margin-right:7px !important; opacity:.85; }
+/* a spine with no room to spare keeps its words only */
+@media (max-width:1279px){ html .cl-tab.cl-tab::before{ display:none !important; } }
+/* the phone bar: the picture over the word */
+html:not(.feel-plain):not(.feel-off) .cl-pbtn::before{ display:block !important; width:18px !important; height:18px !important; margin:0 auto 3px !important; }
+html:not(.feel-plain):not(.feel-off) .cl-mbtn::before{ width:18px !important; height:18px !important; vertical-align:-3px !important; }
+/* Classic's strip stacks its children, so the picture stands beside the name */
+html:not(.feel-plain):not(.feel-off) .suite-mode{ position:relative; padding-left:28px !important; }
+html:not(.feel-plain):not(.feel-off) .suite-mode::before{ position:absolute; left:10px; top:50%; margin:-6px 0 0 !important; }
+@media (max-width:700px){ html:not(.feel-plain):not(.feel-off) .suite-mode::before{ top:24px; } }
+/* What can I do? stacks its children too: beside the words, so the strip keeps its height */
+html:not(.feel-plain):not(.feel-off) .b15-b[class]{ position:relative; padding-left:28px !important; }
+html:not(.feel-plain):not(.feel-off) .b15-b::before{ position:absolute; left:9px; top:50%; margin:-6px 0 0 !important; }
+/* under a token: the picture in place of the letter, the same 12 px */
+html:not(.feel-plain):not(.feel-off) .feel-mark-c7 .c7-t:not(:empty)[class*=" c7-"]{ font-size:0; }
+html:not(.feel-plain):not(.feel-off) .feel-mark-c7 .c7-t::before{ width:10px !important; height:10px !important; margin:1px !important; vertical-align:top !important; }
+/* P7's icons: the picture in place of the letter */
+html:not(.feel-plain):not(.feel-off) .c7-ic > i{ font-size:0; }
+html:not(.feel-plain):not(.feel-off) .c7-ic > i::before{ width:18px !important; height:18px !important; margin:0 !important; }
+/* S-06: the bar like Cinder's, the picture over the word; the row the same */
+html:not(.feel-plain):not(.feel-off) :is(#s06-bar, .s06-btns) button::before{ display:block !important; width:18px !important; height:18px !important; margin:0 auto 3px !important; }
+</style>
+<style data-suite="cinder-zs06-thumb">/* S-06 (cinder-zs06-thumb.js): Classic's bottom bar and the turn's row, phones only */
+#s06-bar, #s06-more, #s06-row{ display:none; }
+@media (max-width:700px){
+  body.s06-tabs{ padding-bottom:60px; } body.s06-tabs.s06-acts{ padding-bottom:116px; } body.view-cinder.s06-acts{ padding-bottom:116px; }
+  #s06-bar{ display:flex; position:fixed; left:0; right:0; bottom:0; height:56px; z-index:80; background:#12140f; border-top:2px solid #3a4130; }
+  #s06-bar button{ flex:1 1 0; min-width:0; min-height:44px; padding:0 2px; background:transparent; color:#c9cdb8; border:0; border-top:3px solid transparent; font:inherit; font-size:var(--fs-sm); cursor:pointer; touch-action:manipulation; }
+  #s06-bar button[aria-current]{ border-top-color:#f0b429; color:#f0b429; background:#22261b; }
+  #s06-more{ display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; position:fixed; left:0; right:0; bottom:56px; z-index:81; padding:12px; background:#1a1d15; border-top:2px solid #3a4130; box-shadow:0 -8px 20px rgba(0,0,0,.5); }
+  #s06-more button, .s06-a{ min-height:48px; background:#22261b; color:#efeadb; border:1px solid #4a513c; border-radius:4px; font:inherit; font-size:var(--fs-base); cursor:pointer; touch-action:manipulation; }
+  #s06-row{ display:block; position:fixed; left:0; right:0; bottom:56px; z-index:40; background:#17140f; border-top:1px solid #6b5a3a; }
+  .s06-btns{ display:flex; gap:6px; padding:4px 6px; }
+  .s06-btns button{ flex:1 1 0; min-width:0; min-height:46px; padding:0 4px; background:#2b2419; color:#f2e6c8; border:1px solid #8a7348; border-radius:4px; font:inherit; font-size:var(--fs-base); cursor:pointer; touch-action:manipulation; }
+  .s06-btns button[aria-expanded="true"]{ border-color:#f0c060; color:#f0c060; } .s06-btns .s06-end{ background:#c8521c; color:#fff; border-color:#e8875a; font-weight:700; }
+  .s06-list{ display:grid; grid-template-columns:1fr 1fr; gap:6px; max-height:46vh; overflow:auto; padding:8px 6px 4px; border-bottom:1px solid #3a3226; }
+  .s06-a small{ display:block; font-size:var(--fs-sm); opacity:.85; } .s06-a:disabled{ opacity:.55; cursor:default; }
+  #s06-bar button:focus-visible, #s06-more button:focus-visible, #s06-row button:focus-visible{ outline:3px solid #ffd36b; outline-offset:-3px; }
+  /* what sat on the bottom edge in Classic now sits on the bar */
+  body.s06-tabs #tool-turn .card{ scroll-margin-top:112px; }
+  body.s06-tabs .qb-bar{ bottom:56px !important; } body.s06-tabs.qb-on{ padding-bottom:calc(56px + 190px); }
+  body.s06-tabs .o05{ bottom:66px; } body.s06-acts .o05{ bottom:122px !important; }
+}
+</style>
 <style data-suite="cinder-zs13-captions">/* S-13 · captions for sounds (src/cinder-zs13-captions.js) */
 .s13{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:9420;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;max-width:calc(100vw - 24px)}
 .s13 span{padding:3px 12px;font-size:var(--fs-base);line-height:1.35;color:#fff;background:rgba(0,0,0,.82);border-radius:4px}
@@ -9335,6 +9382,30 @@ body.view-cinder:not([data-cl-tab="fight"]) #cl-flog{ display:none !important; }
   html body.view-cinder[data-cl-tab="fight"] .l16 > .l16-form{right:auto;left:-44px}
   html body.view-cinder[data-cl-tab="fight"] .l06:has(> .l06-menu:not([hidden])), html body.view-cinder[data-cl-tab="fight"] .l16:has(> .l16-form:not([hidden])){z-index:60}
 }
+</style>
+<style data-suite="cinder-zzz-typescale">/* S-05 · ONE TYPE SCALE (THE HELENA BIBLE, Book S, W11; taken early 2026-12-10, night shift, R.390).  SHOW.
+   "Six text sizes at most on any screen, none under 12 px."
+   THE SIX: 12, 13, 15, 17, 20 and 24 px (--fs-xs and --fs-sm are both 12 now; --fs-3xl, 28, stays for full-screen cards).  Loaded last of the cinder
+   sheets, by name.  Each rule below names a text that was off the scale when zoe/outbox/shots/S-05/measure.py read every tab in both views
+   at 1440 and 390, and puts it on the nearest step.  Sizes only.  Easier reading (src/display-modes.js) re-reads these rules and enlarges them too.
+   Left alone: the map's own drawing (SVG, it scales with the map) and the two pieces of display lettering (a portrait's initial, the deal's total). */
+:root{ --fs-xs:12px; }
+/* 12: was 9 to 11.5 */
+html body :is(.hp-row > span:not(.hp-now), .b14-row b, .cl-next, .feel-mark b, .cl-nm, .cl-exh, .f05-h, .zm-cmark, .zm-h, .zm-cc, .zm-pick .zm-hp, .zm-hide, .cs-cbadge span, .cs-skills th, .suite-build,
+  .cl-acts, .cl-slot, .cl-slot kbd, .fc-line time, #mc-count){ font-size:var(--fs-sm) !important; }
+/* 13: was 12.5 to 13.5 */
+html body :is(.stage-btn, .t02-btn, .m22-row .btn, .t11-n, #cs-init-line, #mc-lg-enc, #cs-id-more > summary, .cs-skills td.n select, #suite-stage summary > small){ font-size:var(--fs-md) !important; }
+/* 15: was 14 to 16 */
+html body :is(.b1-t, .char-jump-dot, .suite-fold-n, .cl-end, #cs-level, #cs-hp){ font-size:var(--fs-base) !important; }
+/* 17: was 17.3 and 18 */
+html body :is(.cl-disc, .lg-pool .pool-nums b){ font-size:var(--fs-lg) !important; }
+/* 20: was 21 and 22 */
+html body :is(#mc-buytot, #mc-selltot, [id^="cs-sp-"], #cs-luck, #cl-bar big){ font-size:var(--fs-xl) !important; }
+/* 24: was 28 */
+html body .cl-pip{ font-size:var(--fs-2xl) !important; }
+/* the AP meter's two names at 12 need a little more room; on a phone they are one letter each */
+@media (min-width:701px){ html body .b14-row small{ width:68px; font-size:var(--fs-sm); } }
+@media (max-width:700px){ html body .b14-row small{ font-size:0 !important; } html body .b14-row small::first-letter{ font-size:var(--fs-sm); } }
 </style>
 <style data-suite="spark-0-switches">/* Z075 §4: Settings › Sparks (src/spark-0-switches.js) */
 #zs-menu .spark-meta{ display:block; font-size:var(--fs-sm, 12px); opacity:.75; letter-spacing:.04em; }
@@ -10018,7 +10089,7 @@ html.s055-nopull, html.s055-nopull body{ overscroll-behavior-y:contain; }
 <header class="suite-bar" role="tablist" aria-label="Modes">
   <div class="suite-brand"><b>Helena Suite</b><span>Alt+1&hellip;9, Alt+0 to switch</span></div>
   <!-- Z037 H: the room (a button to the rail's Table box), Rejoin while Solo, and this page's build -->
-  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-10 08:14 UTC">85e46c60</small></div>
+  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-10 08:57 UTC">1ae1e2f7</small></div>
     <button class="suite-mode" role="tab" id="mode-suite-fight" data-mode="fight" aria-controls="suite-stage" aria-selected="true">Fight<small>Turn order</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-map" data-mode="map" aria-controls="suite-stage" aria-selected="false">Maps<small>The zone map</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-enc" data-mode="enc" aria-controls="suite-stage" aria-selected="false">Encounter<small>Encounter builder, stat blocks</small></button>
@@ -112582,6 +112653,166 @@ show("display"); veil.hidden = true;
   W.HELENA_BOOTLOG = { lines:function(){ return safe(lines) || []; } };
 })();
 </script>
+<script data-suite="cinder-zs04-icons">/* S-04 · ICONS FOR EVERYTHING (THE HELENA BIBLE, Book S, W11; taken early 2026-12-10, night shift, R.390).  SHOW.
+   "One set of our own pixel icons for every tab, action, damage type, effect and condition, used everywhere."
+   - 12 x 12 pixel pictures of our own, drawn here as rows of text, one set for both views.
+   - They stand in front of the words that were already there, as a stylesheet's ::before in the word's own colour: no element, no word and no
+     spoken name changes, nothing repaints, nothing moves.
+   - Where: the tabs (Cinder's spine, its phone bar and More; Classic's strip); the turn's actions (ACTIONS and What can I do?); the Attack
+     buttons; Phys, En and Rad on the worn set; the damage effects' chips (B-10); the sheet's condition icons (P7), in place of their letters.
+   - Under #plain and with Effects off: none (the rules all ask for neither class).  Wrapped (R.469).
+   window.HELENA_PIX = { names(), uri(name) } */
+(function(){
+  "use strict";
+  var W = window, D = document;
+  var P = {
+    fight:"#.........#.|##.......##.|.##.....##..|..##...##...|...##.##....|....###.....|....###.....|.#.##.##.#..|.###...###..|..##...##...|.####.####..|##.......##.",
+    skull:"...######...|..########..|.##########.|.##########.|.#..####..#.|.#..####..#.|.####..####.|..###..###..|...######...|...#.##.#...|...#.##.#...|............",
+    map:"............|.###....###.|#..##..##..#|#...####...#|#...#..#...#|#.#.#..#...#|#..##..#.#.#|#...#..##..#|#...####...#|#..##..##..#|.###....###.|............",
+    person:"....####....|...######...|...######...|...######...|....####....|............|..########..|.##########.|.##########.|.##.####.##.|.##.####.##.|............",
+    road:"............|....#..#....|....#..#....|...#.##.#...|...#.##.#...|..#......#..|..#..##..#..|.#...##...#.|.#...##...#.|#..........#|#....##....#|#....##....#",
+    tent:".....##.....|.....##.....|....####....|....####....|...##..##...|...##..##...|..##....##..|..##....##..|.###....###.|.##......##.|############|............",
+    cap:"...#.##.#...|..########..|.###....###.|.##......##.|###..##..###|.##.####.##.|.##.####.##.|###..##..###|.##......##.|.###....###.|..########..|...#.##.#...",
+    book:"............|.####..####.|######.#####|#....##....#|#.##.##.##.#|#....##....#|#.##.##.##.#|#....##....#|#.##.##.##.#|#....##....#|######.#####|.....##.....",
+    list:"............|##.#########|##.#########|............|............|##.#######..|##.#######..|............|............|##.#########|##.#########|............",
+    flag:".##.........|.#########..|.##########.|.##########.|.#########..|.########...|.#########..|.##..........|.##.........|.##.........|.##.........|.##.........",
+    wrench:".......###..|......##....|......#....#|......##..##|......######|.....######.|....####....|...####.....|..####......|.####.......|###.........|.#..........",
+    eye:"............|............|...######...|..##....##..|.##..##..##.|##..####..##|##..####..##|.##..##..##.|..##....##..|...######...|............|............",
+    talk:"............|.##########.|############|############|##.##.##.###|############|############|.##########.|...##.......|..##........|.##.........|............",
+    dots:"............|............|............|............|............|##...##...##|##...##...##|............|............|............|............|............",
+    die:"............|.##########.|.#........#.|.#.##..##.#.|.#.##..##.#.|.#........#.|.#........#.|.#.##..##.#.|.#.##..##.#.|.#........#.|.##########.|............",
+    aim:".....##.....|.....##.....|...######...|..##.##.##..|..#......#..|####.##.####|####.##.####|..#......#..|..##.##.##..|...######...|.....##.....|.....##.....",
+    hand:"............|....#.#.....|..#.#.#.#...|..#.#.#.#...|..#.#.#.#...|..#######.#.|..#######.#.|..#########.|..########..|...######...|....####....|....####....",
+    draw:"....####....|...#....#...|..########..|.##########.|.##########.|.#...##...#.|.#.######.#.|.##########.|.##########.|.##########.|.##########.|..########..",
+    move:"............|.....##.....|.....###....|.....####...|###########.|############|############|###########.|.....####...|.....###....|.....##.....|............",
+    sprint:"............|#...#.......|##..##......|.##..##.....|..##..##....|...##..##...|...##..##...|..##..##....|.##..##.....|##..##......|#...#.......|............",
+    needle:".........#..|........###.|.......#.###|......#.#.#.|.....###.#..|....#####...|...#####....|..#####.....|..####......|..##........|.#..........|#...........",
+    prone:"............|............|............|............|.##.........|####........|####.#######|.##.########|.....#######|............|############|............",
+    shield:".##########.|############|######....##|######....##|######....##|######....##|##....######|##....#####.|.#....#####.|..#...####..|...#..###...|.....##.....",
+    horn:".........##.|.......####.|.....######.|##########.#|##########.#|##########.#|##########.#|.....######.|.##....####.|.##......##.|.###........|............",
+    cross:"............|....####....|....####....|....####....|.##########.|.##########.|.##########.|.##########.|....####....|....####....|....####....|............",
+    two:"..##....##..|.####..####.|.####..####.|..##....##..|............|.##########.|############|#####..#####|#####..#####|.###....###.|.###....###.|............",
+    clock:"...######...|..##....##..|.##..##..##.|.#...##...#.|##...##...##|#....##....#|#....####..#|##...####.##|.#........#.|.##......##.|..##....##..|...######...",
+    skip:"............|.#....#...##|.##...##..##|.###..###.##|.####.######|.###########|.###########|.####.######|.###..###.##|.##...##..##|.#....#...##|............",
+    bullet:"............|............|............|..#######...|..########..|.#.########.|.#.#########|.#.#########|.#.########.|..########..|..#######...|............",
+    bolt:".......###..|......###...|.....###....|....###.....|...#######..|..#######...|.....###....|....###.....|...###......|..###.......|..##........|..#.........",
+    rad:"..##....##..|.####..####.|.####..####.|#####..#####|####....####|....####....|....####....|............|....####....|...######...|...######...|....####....",
+    crack:"#####.######|####..######|####.#######|###..#######|####..######|#####..#####|#####.######|####..######|###..###.###|###.###..###|##..###.####|##.####.####",
+    burst:".##..##..##.|.##..##..##.|####.##.####|####.##.####|####.##.####|####.##.####|............|####.##.####|............|............|............|............",
+    axe:"......###...|.....#####..|....#######.|...########.|..####.####.|..###.####..|.....####...|....###.##..|...###......|..###.......|.###........|.##.........",
+    drop:".....##.....|.....##.....|....####....|....####....|...######...|..########..|..########..|.###.######.|.##..######.|.###..#####.|..########..|...######...",
+    down:"....####....|....####....|....####....|....####....|.##########.|..########..|...######...|....####....|.....##.....|............|############|############",
+    flame:".....#......|.....##.....|....###.....|...####..#..|..#####.##..|..########..|.#########..|.####.#####.|.###...####.|.###...####.|..###..###..|...######...",
+    pierce:"....##......|....##......|....##......|....##..#...|....##..##..|############|############|....##..##..|....##..#...|....##......|....##......|....##......",
+    claw:"..#...#...#.|..#...#...#.|.##..##..##.|.##..##..##.|.##..##..##.|.##..##..##.|##..##..##..|##..##..##..|##..##..##..|#...#...#...|#...#...#...|............",
+    fan:"#....##....#|##...##...##|.#...##...#.|.##..##..##.|..#..##..#..|..##.##.##..|...#.##.#...|...######...|....####....|.....##.....|.....##.....|............",
+    star:".....##.....|.....##.....|....####....|############|.##########.|..########..|...######...|..########..|..###..###..|.###....###.|.#........#.|............",
+    fangs:"############|############|############|.###....###.|.###....###.|.###....###.|..##....##..|..##....##..|..#......#..|..#......#..|............|............",
+    germ:".....##.....|.#...##...#.|..########..|...######...|..##.#####..|#########.##|####.#######|..######.#..|...######...|..########..|.#...##...#.|.....##.....",
+    glass:"############|.#........#.|.##########.|..########..|...######...|....####....|....#..#....|...#.##.#...|..#.####.#..|.#.######.#.|.##########.|############",
+    cup:"..#..#..#...|...#..#..#..|..#..#..#...|............|.########...|.##########.|.########..#|.########..#|.##########.|.########...|..######....|............",
+    moon:"....####....|..####......|.####.......|.###........|####........|####........|####........|#####......#|.#####....##|.##########.|..########..|....####...."
+  };
+  var uris = {};
+  function uri(n){
+    if(uris[n]) return uris[n]; var d = "";
+    (P[n] || "").split("|").forEach(function(r, y){ for(var x = 0; x < 12; x++) if(r.charAt(x) === "#"){ var e = x; while(r.charAt(e) === "#" && e < 12) e++; d += "M" + x + " " + y + "h" + (e - x) + "v1h-" + (e - x) + "z"; x = e; } });
+    return (uris[n] = "url(\"data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="' + d + '"/></svg>') + "\")");
+  }
+  var TAB = { fight:"fight", encounter:"skull", enc:"skull", maps:"map", map:"map", sheets:"person", road:"road", travel:"road", camp:"tent", trader:"cap", shop:"cap", journal:"book", log:"list", quests:"flag",
+    workbench:"wrench", craft:"wrench", overseer:"eye", loot:"eye", chat:"talk", more:"dots", dice:"die" };
+  var ACT = { aim:"aim", draw:"draw", interact:"hand", move:"move", chem:"needle", prone:"prone", defend:"shield", rally:"horn", sprint:"sprint", firstaid:"cross", assist:"two", ready:"clock", pass:"skip", test:"die" };
+  var FX = { Breaking:"crack", Burst:"burst", Cleaving:"axe", Contaminating:"drop", Knockdown:"down", Persistent:"flame", Piercing:"pierce", Radioactive:"rad", Rending:"claw", Spread:"fan", Stun:"star", Vicious:"fangs" };
+  var KIND = { dz:"germ", addict:"glass", chem:"needle", food:"cup", buff:"moon", cond:"star", inj:"cross" };
+  function css(){
+    var ON = "html:not(.feel-plain):not(.feel-off) ", out = [], all = [];
+    function add(sel, n){ all.push(ON + sel); out.push(ON + sel + "{--s04:" + uri(n) + "}"); }
+    Object.keys(TAB).forEach(function(k){ [".cl-tab", ".cl-pbtn", ".cl-mbtn"].forEach(function(c){ add(c + '[data-cl-tab="' + k + '"]::before', TAB[k]); }); add('.suite-mode[data-mode="' + k + '"]::before', TAB[k]); });
+    Object.keys(TAB).forEach(function(k){ add('#s06-bar [data-s06="' + k + '"]::before', TAB[k]); add('#s06-more [data-s06="' + k + '"]::before', TAB[k]); });   /* S-06's bar */
+    [['[data-s06l="attack"]', 'fight'], ['[data-s06l="acts"]', 'hand'], ['[data-s06d]', 'die'], ['[data-s06e]', 'skip']].forEach(function(x){ add('#s06-row ' + x[0] + '::before', x[1]); });
+    Object.keys(ACT).forEach(function(k){ add('button[data-named="' + k + '"]::before', ACT[k]); add('.b15-b[data-b15k="' + k + '"]::before', ACT[k]); });
+    add(".b15-b[data-b15wi]::before", "fight"); add('#tool-turn button[data-act="attack"]::before', "fight"); add('#tool-char td.act button[data-act="attack"]::before', "fight");
+    ["bullet", "bolt", "rad"].forEach(function(n, i){ add(".cx-dr > div:nth-child(" + (i + 1) + ")::before", n); });
+    Object.keys(FX).forEach(function(k){ add('.b10-chip[data-b10="' + k + '"]::before', FX[k]); });
+    Object.keys(KIND).forEach(function(k){ add(".c7-ic.c7-" + k + " > i::before", KIND[k]); add(".feel-mark-c7 .c7-t.c7-" + k + "::before", KIND[k]); });
+    add('.c7-ic[data-c7="cd:Prone"] > i::before', "prone");
+    [["stun", "star"], ["persistent", "flame"], ["bleeding", "drop"], ["prone", "prone"]].forEach(function(x){ [".cl-cond", "#tool-turn"].forEach(function(h){ add(h + " .kwt[data-kw^=\"" + x[0] + "\"]::before", x[1]); }); });
+    return all.join(",") + '{content:"";display:inline-block;width:12px;height:12px;flex:none;vertical-align:-1px;margin-right:6px;background:currentColor;-webkit-mask:var(--s04) center/contain no-repeat;mask:var(--s04) center/contain no-repeat}' + out.join("");
+  }
+  try{ var s = D.createElement("style"); s.id = "s04-icons"; s.textContent = css(); D.head.insertBefore(s, D.head.firstChild); }catch(e){}
+  W.HELENA_PIX = { names:function(){ return Object.keys(P); }, uri:uri };
+})();
+</script>
+<script data-suite="cinder-zs06-thumb">/* S-06 · PHONE, ONE-HANDED (THE HELENA BIBLE, Book S, W11; taken early 2026-12-10, night shift, R.390).  SHOW.
+   "On a phone every common action is reachable by the thumb at the bottom of the screen; tabs move to a bottom bar."
+   - TABS: Cinder has had its bottom bar since Z032.  Classic gets one like it at 700 px and under: Fight, Character, Road, Journal, More (the
+     rest of the strip's tabs, as the strip shows them).  The strip at the top stays where it was.
+   - ACTIONS: on Fight, in both views, while it is the turn of a character this device may act for, one row above the bar: Attack, Actions, Dice,
+     End turn.  Attack and Actions open a short list above the thumb: B-15's own list (HELENA_CANDO.now), greyed with its own reasons.
+     Every press is a door that was already there: the turn order's attack and named actions, the page's own Dice and End turn.
+   - Nothing saved.  Nothing on a wider screen or under #plain.  Wrapped (R.471).
+   window.HELENA_THUMB = { row() } */
+(function(){
+  "use strict";
+  var W = window, D = document, MQ = W.matchMedia ? W.matchMedia("(max-width:700px)") : { matches:false }, list = "";
+  var BAR = [["fight", "Fight"], ["sheets", "Character"], ["travel", "Road"], ["log", "Journal"], ["more", "More"]];
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function plain(){ var f = W.HELENA_FEEL; return !!(f && f.plain); }
+  function cinder(){ return !!safe(function(){ return W.CINDER.on(); }); }
+  function on(){ return MQ.matches && !plain(); }
+  function shut(id){ var m = D.getElementById(id); if(m) m.remove(); }
+  /* ---- Classic's bar */
+  function active(){ return safe(function(){ return W.SUITE_SHELL.active(); }) || ""; }
+  function more(){
+    if(D.getElementById("s06-more")) return shut("s06-more");
+    var m = D.createElement("div"); m.id = "s06-more"; m.setAttribute("role", "group"); m.setAttribute("aria-label", "More tabs");
+    m.innerHTML = [].filter.call(D.querySelectorAll(".suite-mode[data-mode]"), function(b){ return b.getClientRects().length && !BAR.some(function(x){ return x[0] === b.getAttribute("data-mode"); }); })
+      .map(function(b){ return '<button type="button" data-s06="' + esc(b.getAttribute("data-mode")) + '">' + esc((b.firstChild && b.firstChild.textContent || "").trim()) + "</button>"; }).join("");
+    D.body.appendChild(m);
+  }
+  function bar(){
+    var want = on() && !cinder(), b = D.getElementById("s06-bar"); D.body.classList.toggle("s06-tabs", want);
+    if(!want){ if(b) b.remove(); shut("s06-more"); return; }
+    if(!b){ b = D.createElement("nav"); b.id = "s06-bar"; b.setAttribute("aria-label", "Tabs");
+      b.innerHTML = BAR.map(function(x){ return '<button type="button" data-s06="' + x[0] + '">' + x[1] + "</button>"; }).join(""); D.body.appendChild(b); }
+    var a = active(), hit = BAR.some(function(x){ return x[0] === a; }) ? a : "more";
+    if(b.getAttribute("data-on") !== hit){ b.setAttribute("data-on", hit); [].forEach.call(b.children, function(c){ var y = c.getAttribute("data-s06") === hit; if(y) c.setAttribute("aria-current", "page"); else c.removeAttribute("aria-current"); }); }
+  }
+  /* ---- the row */
+  function onFight(){ return cinder() ? D.body.getAttribute("data-cl-tab") === "fight" : active() === "fight"; }
+  function endBtn(){ var b = cinder() ? D.querySelector("#cl-bar .cl-end") : D.getElementById("tt-next"); return b && !b.disabled && b.getClientRects().length ? b : null; }
+  function row(){ return on() && onFight() ? safe(function(){ return W.HELENA_CANDO.now(); }) : null; }
+  function acts(v){ return v.acts.map(function(a, i){ return [a, i]; }).filter(function(x){ return (x[0].wi != null) === (list === "attack"); }); }
+  function paint(){
+    bar();
+    var v = row(), el = D.getElementById("s06-row"); D.body.classList.toggle("s06-acts", !!v);
+    if(!v){ list = ""; if(el) el.remove(); return; }
+    if(!el){ el = D.createElement("div"); el.id = "s06-row"; el.setAttribute("role", "group"); D.body.appendChild(el); }
+    var end = !!endBtn(), sig = JSON.stringify([v, list, end]); if(el.getAttribute("data-sig") === sig) return; el.setAttribute("data-sig", sig); el.setAttribute("aria-label", v.name + "'s turn");
+    el.innerHTML = (list ? '<div class="s06-list">' + acts(v).map(function(x){ var a = x[0]; return '<button type="button" class="s06-a" data-s06a="' + x[1] + '"' + (a.why ? " disabled" : "") + ">" + esc(a.label.replace(/^Attack: /, "")) + (a.why ? "<small>" + esc(a.why) + "</small>" : "") + "</button>"; }).join("") + "</div>" : "") +
+      '<div class="s06-btns"><button type="button" data-s06l="attack" aria-expanded="' + (list === "attack") + '">Attack</button><button type="button" data-s06l="acts" aria-expanded="' + (list === "acts") + '">Actions</button>' +
+      '<button type="button" data-s06d="1">Dice</button>' + (end ? '<button type="button" class="s06-end" data-s06e="1">End turn</button>' : "") + "</div>";
+  }
+  function later(){ setTimeout(function(){ safe(paint); }, 120); }
+  D.addEventListener("click", function(e){ safe(function(){
+    var t = e.target && e.target.closest ? e.target : null; if(!t) return;
+    var tab = t.closest("[data-s06]"), l = t.closest("[data-s06l]"), a = t.closest("[data-s06a]");
+    if(tab){ var k = tab.getAttribute("data-s06"); if(k === "more") more(); else { shut("s06-more"); W.SUITE_SHELL.show(k); W.scrollTo(0, 0); } return later(); }
+    if(!t.closest("#s06-more")) shut("s06-more");
+    if(l){ var w = l.getAttribute("data-s06l"); list = list === w ? "" : w; return paint(); }
+    if(a){ var v = row(), x = v && v.acts[+a.getAttribute("data-s06a")]; list = ""; if(x && !x.why){ if(x.wi != null){ W.HELENA_TURN.cinder.attack(x.wi, null); if(!cinder()) setTimeout(function(){ safe(function(){ D.getElementById("tt-atk-w").closest(".card").scrollIntoView({ block:"start" }); }); }, 250); } else W.HELENA_TURN.cinder.named(v.id, x.key); } return later(); }
+    if(t.closest("[data-s06d]")){ list = ""; var d = cinder() ? D.querySelector("#cl-bar [data-dice]") : null; if(d) d.click(); else W.SUITE_SHELL.showRoll(); return later(); }
+    if(t.closest("[data-s06e]")){ list = ""; var b = endBtn(); if(b) b.click(); return later(); }
+    if(list && !t.closest("#s06-row")){ list = ""; paint(); }
+  }); });
+  D.addEventListener("keydown", function(e){ if(e.key === "Escape" && (list || D.getElementById("s06-more"))){ list = ""; shut("s06-more"); safe(paint); } });
+  ["suite-mode", "cinder-tab", "cinder-view"].forEach(function(n){ D.addEventListener(n, later); });
+  if(MQ.addEventListener) MQ.addEventListener("change", later);
+  setInterval(function(){ if(MQ.matches || D.getElementById("s06-bar") || D.getElementById("s06-row")) safe(paint); }, 700);
+  W.HELENA_THUMB = { row:row };
+})();
+</script>
 <script data-suite="cinder-zs11-names">/* S-11 · SCREEN READER LABELS (THE HELENA BIBLE, Book S, W11; taken early 2026-12-10, night shift, R.390).  SHOW.
    "Every button and bar has a spoken label; a roll's result is announced."
    - zoe/audit/s11_names.py asks the browser for every control's spoken name on every tab, both views: these are the ones that had none (a box whose words stand
@@ -114668,6 +114899,8 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
   /* Z079 C7 (12-09): the first ship after 11-29 carries the whole backlog, the things a player sees first at the top.  A new id,
      so every device shows it once per session as before. */
   var RELEASE = { id:"ship-2026-12-10", name:"New since the last game", lines:[
+    "Every tab, action and condition has its own little picture, no text is tiny any more, and on a phone your turn's Attack, Actions and Dice sit right above the tabs, which Classic now has at the bottom too.",
+    "A perk that applies right now says so in words, not only by its glow.",
     "The Tables have a dealer, with opinions.",
     "Target practice on the title screen: every Hands-on game, with your best score. Settings › Feel has frame styles and a screen glass. On a phone the whole turn order is in sight, and every box has a name for screen readers.",
     "The Suite opens faster, above all on phones, and a phone left alone rests its battery. A won fight ends on CLEAR with the party's portraits. Settings › Feel › Captions for sounds says the important sounds in words.",
