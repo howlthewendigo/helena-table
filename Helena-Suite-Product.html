@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helena Suite — Fallout 2d20 table tools</title>
-<script data-suite="build">window.SUITE_BUILD={id:"ac62ab05",at:"2026-12-10 00:18 UTC"};</script>
+<script data-suite="build">window.SUITE_BUILD={id:"dba0e2d3",at:"2026-12-10 06:07 UTC"};</script>
 <!-- Built by build-suite.js. Do not hand-edit: change the file under src/ (or the
      zone map generator in its own folder) and re-run `node build-suite.js`. -->
 <style>
@@ -6198,6 +6198,17 @@ html.feel-plain .d0-win{ display:none !important; }
 html.feel-still .e1-crip, html.feel-still .e1-spark{ animation:none; }
 @media (prefers-reduced-motion: reduce){ .e1-crip, .e1-spark{ animation:none; } }
 </style>
+<style data-suite="cinder-ze12-perkart">/* E-12 · perk cards: the picture, the page, the glow (src/cinder-ze12-perkart.js) */
+.e12-pic{width:36px;height:36px;flex:0 0 auto;fill:var(--e12,#6B5B45);background:#F3EBD6;border:1px solid var(--e12,#6B5B45);border-radius:3px}
+.cx-perk .e12-pic{float:left;margin:0 8px 4px 0}
+.cs-perk-top .e12-pic{width:32px;height:32px}
+.e12-page{font-size:var(--fs-sm);opacity:.8;margin-top:2px}
+.cx-perk.e12-live, .cs-perk.e12-live{outline:2px solid #E0A526;outline-offset:1px;box-shadow:0 0 12px rgba(224,165,38,.65);animation:e12glow 2.4s ease-in-out infinite}
+@keyframes e12glow{50%{box-shadow:0 0 4px rgba(224,165,38,.3)}}
+html.feel-plain .e12-live{animation:none !important;box-shadow:none !important}
+@media (prefers-reduced-motion:reduce){ .e12-live{animation:none !important} }
+@media print{ .e12-pic, .e12-page{display:none} }
+</style>
 <style data-suite="cinder-ze13-changed">/* E-13 · What changed (src/cinder-ze13-changed.js): the strip at the top of the sheet; one fade, none under Reduce motion */
 .e13-changed{ margin:4px 10px 8px; padding:6px 10px; border:1px solid rgba(156,122,60,.55); border-radius:10px; background:rgba(34,28,23,.92); color:#f2e6c8; }
 .e13-h{ display:block; font-size:var(--fs-xs); letter-spacing:.08em; text-transform:uppercase; color:#bfae8a; margin-bottom:2px; }
@@ -9665,7 +9676,7 @@ html.s055-nopull, html.s055-nopull body{ overscroll-behavior-y:contain; }
 <header class="suite-bar" role="tablist" aria-label="Modes">
   <div class="suite-brand"><b>Helena Suite</b><span>Alt+1&hellip;9, Alt+0 to switch</span></div>
   <!-- Z037 H: the room (a button to the rail's Table box), Rejoin while Solo, and this page's build -->
-  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-10 00:18 UTC">ac62ab05</small></div>
+  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-10 06:07 UTC">dba0e2d3</small></div>
     <button class="suite-mode" role="tab" id="mode-suite-fight" data-mode="fight" aria-controls="suite-stage" aria-selected="true">Fight<small>Turn order</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-map" data-mode="map" aria-controls="suite-stage" aria-selected="false">Maps<small>The zone map</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-enc" data-mode="enc" aria-controls="suite-stage" aria-selected="false">Encounter<small>Encounter builder, stat blocks</small></button>
@@ -91057,7 +91068,8 @@ window.CINDER_COMBAT = { paint:function(){ paint(true); }, select:pick, selected
     putCard(box, '<h3 class="cx-h">Perk cards</h3><div class="cx-perks">' + list.map(function(p){
       var f = null; try{ f = P && typeof P.find === "function" ? P.find(p.name) : null; }catch(e){ f = null; }
       var text = (f && f.text) || p.text || "", folio = f && f.folio ? f.folio : "";
-      return '<div class="cx-perk"><b>' + esc(p.name) + (+p.rank > 1 ? " &middot; rank " + (+p.rank) : "") + "</b>" +
+      var A = window.HELENA_PERKART;   /* E-12: the picture, and the glow while the perk's own condition holds */
+      return '<div class="cx-perk' + (A && A.live(p, c) ? " e12-live" : "") + '">' + (A ? A.pic(p.name) : "") + "<b>" + esc(p.name) + (+p.rank > 1 ? " &middot; rank " + (+p.rank) : "") + "</b>" +
         (folio ? '<div class="cx-folio">Part X &middot; p.' + esc(folio) + "</div>" : "") + "<div>" + esc(text) + "</div></div>";
     }).join("") + "</div>");
   }
@@ -95929,6 +95941,74 @@ last = get(); follow();
     return '<span class="e8-port" style="--e8-bg:' + esc(tint || "#5a6a5a") + '">' + svg(c, { viewBox:"3 0 18 18", cls:"e8-svg", tap:false, noArmour:!!o.noArmour }) + "</span>";
   }
   W.HELENA_BODY = { svg:svg, portrait:portrait, states:states, family:family, parts:PARTS, label:LABEL, pa:paInfo, wounds:woundsOf, zone:zone };
+})();
+</script>
+<script data-suite="cinder-ze12-perkart">/* E-12 · PERK CARDS (THE HELENA BIBLE, Book E, W7; taken early 2026-12-10, night shift, R.390).  SHOW.
+   "Each perk is a card with its picture, its rule in the Guide's words and its page.  A perk that applies right now glows."
+   - Cinder's perk cards (src/cinder-4-sheet.js paintPerks) already print the rule and the folio; this adds the picture and the glow.
+     Classic's perk cards are the sheet's own boxes: each gets the picture at its head and its Part X page at its foot.
+   - The picture: our own pixel art on a 12 x 12 grid, one for each attribute the perk asks for first (Part X's own requirement), and a
+     star for a perk that asks for none.  Drawn as SVG squares, never through a canvas (a guarded browser scrambles those, Z087).
+   - Applies right now: only where Part X's text names a state the sheet itself holds, read off the engine's numbers (hp, effMax):
+     Adrenaline Rush and Serendipity (below a third of maximum HP), Dead Man Sprinting (below half).  No other perk glows (R.447).
+   - No saved field.  Under #plain and Reduce motion the glow is a still border.  Wrapped.
+   window.HELENA_PERKART = { pic(name) -> html, live(perk, c) -> bool, page(name) -> text } */
+(function(){
+  "use strict";
+  var W = window, D = document;
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  var ART = {
+    STR:["............", ".##......##.", "###......###", "###......###", "############", "############", "###......###", "###......###", ".##......##.", "............", "............", "............"],
+    PER:["............", "............", "...######...", "..#......#..", ".#...##...#.", "#...####...#", "#...####...#", ".#...##...#.", "..#......#..", "...######...", "............", "............"],
+    END:["............", "..##....##..", ".####..####.", "############", "############", "############", ".##########.", "..########..", "...######...", "....####....", ".....##.....", "............"],
+    CHA:["............", ".##########.", "############", "##.##..##.##", "############", "############", ".##########.", "...###......", "..###.......", "..#.........", "............", "............"],
+    INT:["....####....", "...######...", "..########..", "..########..", "..########..", "...######...", "....####....", "....####....", "............", "....####....", ".....##.....", "............"],
+    AGI:["......###...", ".....####...", "....####....", "...####.....", "..########..", ".########...", "....####....", "...####.....", "..####......", "..###.......", "..#.........", "............"],
+    LCK:["...##..##...", "..########..", "..########..", ".####..####.", "#####..#####", ".##########.", ".####..####.", "#####..#####", ".###.##.###.", ".....##.....", "......##....", "............"],
+    ANY:[".....##.....", ".....##.....", "....####....", "############", ".##########.", "..########..", "...######...", "..########..", "..###..###..", ".##......##.", "............", "............"]
+  };
+  var TINT = { STR:"#B5483A", PER:"#B07A1E", END:"#5E7F35", CHA:"#A0528C", INT:"#2F5E9E", AGI:"#2A8A82", LCK:"#7A6A1C", ANY:"#6B5B45" };
+  function row(name){ return safe(function(){ return W.HELENA_PERKS.find(name); }); }
+  function attrOf(name){
+    var f = row(name), a = f && Array.isArray(f.attrs) && f.attrs[0] ? f.attrs[0].a : null;
+    if(!a && f && f.req) a = (/\b(STR|PER|END|CHA|INT|AGI|LCK)\b/.exec(typeof f.req === "string" ? f.req : JSON.stringify(f.req)) || [])[1];
+    return ART[a] ? a : "ANY";
+  }
+  function pic(name){
+    var k = attrOf(name), s = "";
+    ART[k].forEach(function(line, y){ var m, re = /#+/g; while((m = re.exec(line))) s += '<rect x="' + m.index + '" y="' + y + '" width="' + m[0].length + '" height="1"/>'; });
+    return '<svg class="e12-pic" viewBox="-2 -2 16 16" aria-hidden="true" shape-rendering="crispEdges" data-e12="' + k + '" style="--e12:' + TINT[k] + '">' + s + "</svg>";
+  }
+  var BELOW = { "adrenaline rush":3, "serendipity":3, "dead man sprinting":2 };
+  function live(p, c){
+    var n = BELOW[String(p && p.name || "").trim().toLowerCase()]; if(!n || !c) return false;
+    var hp = +c.hp, mx = safe(function(){ return W.HELENA_CHAR.effMax(c); });
+    return isFinite(hp) && mx > 0 && hp * n < mx;
+  }
+  function page(name){ var f = row(name); return f && f.folio ? "Part X · p." + f.folio : ""; }
+  /* Classic's boxes: decorated in place, only when a card lacks its picture or its state moved */
+  function classic(){
+    var host = D.getElementById("cs-perks"); if(!host || !host.getClientRects().length) return;
+    var id = safe(function(){ return W.HELENA_CHAR.current(); }), c = null;
+    (safe(function(){ return W.SUITE_STATE.get().chars; }) || []).forEach(function(x){ if(x && x.id === id) c = x; });
+    if(!c || !Array.isArray(c.perks)) return;
+    Array.prototype.forEach.call(host.querySelectorAll(".cs-perk[data-pk]"), function(d){
+      var p = c.perks[+d.getAttribute("data-pk")], top = d.querySelector(".cs-perk-top"); if(!p || !top) return;
+      var own = String(p.text || "").trim() !== "", key = p.name + (own ? "|own" : "");
+      if(d.getAttribute("data-e12n") !== key){
+        d.setAttribute("data-e12n", key);
+        var o = top.querySelector(".e12-pic"); if(o) top.removeChild(o);
+        top.insertAdjacentHTML("afterbegin", pic(p.name));
+        var f = d.querySelector(".e12-page"), t = page(p.name);
+        if(!f && t){ f = D.createElement("div"); f.className = "e12-page"; d.appendChild(f); }
+        var rw = row(p.name); if(t && !own && rw && rw.text) t = rw.text + " (" + t + ")";   /* the Guide's words while the player's own box is empty */
+        if(f) f.textContent = t;
+      }
+      var on = live(p, c); if(d.classList.contains("e12-live") !== on) d.classList.toggle("e12-live", on);
+    });
+  }
+  setInterval(function(){ safe(classic); }, 900);
+  W.HELENA_PERKART = { pic:function(n){ return safe(function(){ return pic(n); }) || ""; }, live:function(p, c){ return !!safe(function(){ return live(p, c); }); }, page:function(n){ return safe(function(){ return page(n); }) || ""; } };
 })();
 </script>
 <script data-suite="cinder-ze13-changed">/* E-13 · WHAT CHANGED (THE HELENA BIBLE, Book E, W3; taken from the shelf 2026-12-05, night shift).  SHOW.
@@ -111259,6 +111339,7 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
   /* Z079 C7 (12-09): the first ship after 11-29 carries the whole backlog, the things a player sees first at the top.  A new id,
      so every device shows it once per session as before. */
   var RELEASE = { id:"ship-2026-12-10", name:"New since the last game", lines:[
+    "Perk cards have a picture, their rule and their page, and one glows while it applies.",
     "The repeating blip in a room is gone (it was the turn card and the log replaying their sounds). A power-armour token no longer turns to stripes on a browser that guards its canvas.",
     "The band at the top of the Character tab is gone: the Simple view, the Simple / Standard / Full switch, the status line and the stat dials.",
     "An attack with no target named (a grenade at a zone) rolls at the attacker's own number. The buff and morale cards leave when the fight ends. The trailer restarts; Sound off silences everything. The header shows the real scene number, and the Fight tab's cards no longer linger over other tabs.",
