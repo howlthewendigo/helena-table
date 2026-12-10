@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helena Suite — Fallout 2d20 table tools</title>
-<script data-suite="build">window.SUITE_BUILD={id:"1ae1e2f7",at:"2026-12-10 08:57 UTC"};</script>
+<script data-suite="build">window.SUITE_BUILD={id:"4b91a557",at:"2026-12-10 09:20 UTC"};</script>
 <!-- Built by build-suite.js. Do not hand-edit: change the file under src/ (or the
      zone map generator in its own folder) and re-run `node build-suite.js`. -->
 <style>
@@ -8862,6 +8862,46 @@ html:not(.feel-plain):not(.feel-off) :is(#s06-bar, .s06-btns) button::before{ di
   body.s06-tabs .o05{ bottom:66px; } body.s06-acts .o05{ bottom:122px !important; }
 }
 </style>
+<style data-suite="cinder-zs07-side">/* S-07 and S-08 (cinder-zs07-side.js): the side sheet, and the two layouts that make room for it */
+#s07{ position:fixed; z-index:32; box-sizing:border-box; overflow:auto; padding:10px 12px; background:#191611; color:#f2e6c8; border:1px solid #6b5a3a; border-radius:4px; font-size:var(--fs-md); line-height:1.35; }
+#s07[hidden]{ display:none; }
+.s07-h{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 8px; } .s07-h b{ font-size:var(--fs-lg); overflow:hidden; text-overflow:ellipsis; }
+#s07 button{ font:inherit; color:inherit; background:#2b2419; border:1px solid #6b5a3a; border-radius:4px; cursor:pointer; min-height:44px; padding:4px 10px; } #s07 button:disabled{ cursor:default; border-color:transparent; background:transparent; }
+#s07 button:focus-visible{ outline:3px solid #ffd36b; outline-offset:1px; }
+.s07-b{ display:grid; grid-template-columns:44px 1fr auto; align-items:center; gap:8px; margin:0 0 5px; } .s07-b i{ height:10px; border:1px solid #8a7348; border-radius:2px; overflow:hidden; } .s07-b u{ display:block; height:100%; background:#b8402f; } .s07-b.pl u{ background:#6f8ba3; }
+.s07-dr{ display:flex; flex-wrap:wrap; gap:2px 14px; margin:6px 0 8px; }
+.s07-c{ display:flex; flex-wrap:wrap; gap:4px; margin:0 0 8px; padding:0; list-style:none; } .s07-c li{ padding:2px 8px; border:1px solid #8a7348; border-radius:10px; } .s07-c small{ font-size:var(--fs-sm); opacity:.85; }
+.s07-s{ display:grid; grid-template-columns:1fr 1fr; gap:4px; } #s07 .s07-s button{ display:flex; align-items:center; justify-content:space-between; gap:6px; min-width:0; padding:4px 8px; text-align:left; } .s07-s b{ color:#f0c060; font-size:var(--fs-base); }
+
+/* ---- tablet, Cinder: the map and the sheet side by side; the fight bar whole, the actions in one row that scrolls */
+@media (min-width:701px) and (max-width:1199px){
+  body.view-cinder.s07-tablet #s07{ right:12px; width:336px; }
+  body.view-cinder.s07-tablet #cl-flog{ max-height:150px !important; }
+  html body.view-cinder.s07-tablet[data-cl-tab="fight"] #cinder-ov-bottom{ max-height:none; }
+  html body.view-cinder.s07-tablet[data-cl-tab="fight"] #cinder-ov-bottom #cl-bar{ height:auto; min-height:0; max-height:none; overflow:visible; }
+  body.view-cinder.s07-tablet .b15-btns{ flex-wrap:nowrap; overflow-x:auto; } body.view-cinder.s07-tablet .b15-b{ flex:0 0 auto; min-height:44px; }
+}
+/* ---- tablet, Classic */
+@media (min-width:1000px) and (max-width:1199px){
+  body.s07-tablet:not(.view-cinder) #suite-stage{ margin-right:312px; }
+  body.s07-tablet:not(.view-cinder) #s07{ top:136px; right:6px; bottom:8px; width:300px; }
+}
+/* ---- wide: the sheet left, the map in the middle, the log right */
+@media (min-width:1700px){
+  body.view-cinder.s08-wide #s07{ left:96px; top:var(--cl-top); bottom:0; width:304px; border-radius:0; border-width:0 1px 0 0; }
+  html body.view-cinder.s08-wide[data-cl-tab="fight"] #suite-stage > #fold-map{ left:304px; }
+  html body.view-cinder.s08-wide[data-cl-tab="fight"] #cinder-ov-bottom, html body.view-cinder.s08-wide[data-cl-tab="fight"] #suite-stage > #fold-dice{ left:400px; }
+  html body.view-cinder.s08-wide[data-cl-tab="fight"] #cl-ribbon{ left:540px; right:376px; width:auto; max-width:none; transform:none; }
+  body.view-cinder.s08-wide:not(.s08-mtc) #cl-flog:has(> .cl-flog-log:not([hidden])){ height:100vh; }
+  body.view-cinder.s08-wide:not(.s08-mtc) #cl-flog .cl-flog-log{ max-height:none; }
+  body.s08-wide:not(.view-cinder) #suite-stage{ margin-left:316px; margin-right:372px; }
+  body.s08-wide:not(.view-cinder) #s07{ left:6px; top:96px; bottom:8px; width:304px; }
+  body.s08-wide:not(.view-cinder) #suite-stage > #fold-log{ display:block !important; position:fixed; right:6px; top:96px; bottom:8px; width:360px !important; min-width:0 !important; max-width:360px !important; box-sizing:border-box; overflow:auto; z-index:32; margin:0; background:#12140f; }
+  body.s08-wide:not(.view-cinder) #suite-stage > #fold-log > .tool[hidden]{ display:block !important; }
+}
+/* Classic's header at tablet width: the room, the Overseer and the build id ran 46 px past the window; the box ends before Setup now and its contents shrink to fit */
+@media (min-width:701px) and (max-width:1199px){ body:not(.view-cinder) #suite-where{ max-width:calc(100vw - 112px); overflow-x:clip; } }
+</style>
 <style data-suite="cinder-zs13-captions">/* S-13 · captions for sounds (src/cinder-zs13-captions.js) */
 .s13{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:9420;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;max-width:calc(100vw - 24px)}
 .s13 span{padding:3px 12px;font-size:var(--fs-base);line-height:1.35;color:#fff;background:rgba(0,0,0,.82);border-radius:4px}
@@ -10089,7 +10129,7 @@ html.s055-nopull, html.s055-nopull body{ overscroll-behavior-y:contain; }
 <header class="suite-bar" role="tablist" aria-label="Modes">
   <div class="suite-brand"><b>Helena Suite</b><span>Alt+1&hellip;9, Alt+0 to switch</span></div>
   <!-- Z037 H: the room (a button to the rail's Table box), Rejoin while Solo, and this page's build -->
-  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-10 08:57 UTC">1ae1e2f7</small></div>
+  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-10 09:20 UTC">4b91a557</small></div>
     <button class="suite-mode" role="tab" id="mode-suite-fight" data-mode="fight" aria-controls="suite-stage" aria-selected="true">Fight<small>Turn order</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-map" data-mode="map" aria-controls="suite-stage" aria-selected="false">Maps<small>The zone map</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-enc" data-mode="enc" aria-controls="suite-stage" aria-selected="false">Encounter<small>Encounter builder, stat blocks</small></button>
@@ -100874,6 +100914,7 @@ W.HELENA_GEAR = { core:core, suggestFor:suggestFor, accept:accept, sellList:sell
 (function(){
   "use strict";
   var box = null, msg = "", msgAt = 0, open = false;
+  function narrow(){ return window.innerWidth <= 700 || document.body.classList.contains("s07-tablet"); }   /* S-07: a tablet folds them too, to make room for the side sheet */
   var dogSay = "", saOpen = false;
   var FROM_ID = "cl-jab-from", CHEM_ID = "cl-jab-chem";   /* one id each, written by whichever control stands (a select, or a hidden field) */
   function idAttr(x){ return " id=" + JSON.stringify(x); }
@@ -100881,7 +100922,7 @@ W.HELENA_GEAR = { core:core, suggestFor:suggestFor, accept:accept, sellList:sell
   /* clicking the companion's card on the left (the half frame with the paw) brings her bite into view */
   document.addEventListener("click", function(e){
     var f = e.target && e.target.closest ? e.target.closest(".cl-frame.half") : null; if(!f) return;
-    if(window.innerWidth <= 700 && !saOpen && box){ saOpen = true; open = false; box.removeAttribute("data-h"); try{ paint(); }catch(x){} }   /* her bite is in the fold on a phone */
+    if(narrow() && !saOpen && box){ saOpen = true; open = false; box.removeAttribute("data-h"); try{ paint(); }catch(x){} }   /* her bite is in the fold on a phone */
     setTimeout(function(){ var d = document.getElementById("cl-sa-dog"); if(d){ d.scrollIntoView({ block:"nearest" }); d.classList.add("cl-flash"); setTimeout(function(){ d.classList.remove("cl-flash"); }, 1200); var s = document.getElementById("cl-sa-dog-t"); if(s) s.focus(); } }, 60);
   }, true);
   function on(){ return !!(document.body && document.body.classList.contains("view-cinder")) && document.body.getAttribute("data-cl-tab") === "fight"; }
@@ -100906,7 +100947,7 @@ W.HELENA_GEAR = { core:core, suggestFor:suggestFor, accept:accept, sellList:sell
       document.body.appendChild(box);
       box.addEventListener("click", function(e){
         var t = e.target;
-        if(t.id === "cl-jab-hd"){ open = !open; if(window.innerWidth <= 700) saOpen = false; box.removeAttribute("data-h"); paint(); return; }
+        if(t.id === "cl-jab-hd"){ open = !open; if(narrow()) saOpen = false; box.removeAttribute("data-h"); paint(); return; }
         if(t.id === "cl-sa-hd"){ saOpen = !saOpen; open = false; box.removeAttribute("data-h"); paint(); return; }
         var A = window.HELENA_SHEETACT;
         if(A && (t.id === "cl-sa-stealth" || t.id === "cl-sa-stealth-mj")){ try{ A.stealth(t.id === "cl-sa-stealth-mj" ? "major" : ""); }catch(err){} box.removeAttribute("data-h"); setTimeout(paint, 50); return; }
@@ -100954,7 +100995,7 @@ W.HELENA_GEAR = { core:core, suggestFor:suggestFor, accept:accept, sellList:sell
       sa += '<hr class="cl-sa-hr">';
     }
     /* 12-10: ON A PHONE these buttons fold away.  Open, they ran from 120 to 500 px: the whole map, on every player's phone whose sheet has them */
-    if(sa && window.innerWidth <= 700) sa = '<button type="button" id="cl-sa-hd" class="cl-jab-hd" aria-expanded="' + saOpen + '">' + (saOpen ? "▾ " : "▸ ") + esc((st && !st.locked && st.name) || "This turn") + "</button>" + (saOpen ? '<div class="cl-sa-all">' + sa + "</div>" : "");
+    if(sa && narrow()) sa = '<button type="button" id="cl-sa-hd" class="cl-jab-hd" aria-expanded="' + saOpen + '">' + (saOpen ? "▾ " : "▸ ") + esc((st && !st.locked && st.name) || "This turn") + "</button>" + (saOpen ? '<div class="cl-sa-all">' + sa + "</div>" : "");
     var h = sa + '<button type="button" id="cl-jab-hd" class="cl-jab-hd" aria-expanded="' + open + '">' + (open ? "▾" : "▸") + " Quick jab (chems)</button>";
     if(open){
       h += (me.length > 1 ? '<label>From <select' + idAttr(FROM_ID) + '>' + me.map(function(c){ return '<option value="' + esc(c.id) + '"' + (String(c.id) === from ? " selected" : "") + ">" + esc(c.name || "unnamed") + "</option>"; }).join("") + "</select></label>"
@@ -111099,6 +111140,75 @@ show("display"); veil.hidden = true;
   W.HELENA_THUMB = { row:row };
 })();
 </script>
+<script data-suite="cinder-zs07-side">/* S-07 · TABLET LAYOUT and S-08 · WIDE LAYOUT (THE HELENA BIBLE, Book S, W11; taken early 2026-12-10, night shift, R.390).  SHOW.
+   S-07 "A two-column layout for tablets: map and sheet side by side."
+   S-08 "On a wide screen: map in the middle, sheet left, log right, nothing wasted."
+   - THE SIDE SHEET: a column with one character's name, HP, plate, resistances, Defense, conditions and skills, and a button to the whole sheet.  A
+     skill opens the roll window for that character (HELENA_ROLL.open), on a device that may roll for it.
+   - Whose: the sheet this device holds; on the Overseer's device and Solo, whoever's turn it is, else the last one shown.
+   - WHERE.  Tablet: Cinder 701 to 1199 px wide, on Fight, in the right column (the character's own fight buttons fold, as on a phone, to make the room);
+     Classic 1000 to 1199 px, on Fight and Maps, at the right.  Wide: 1700 px and over, at the left; the log at the right (Cinder's fight log takes
+     the column's free height; Classic brings its Journal pane beside Fight and Maps).  Between 1200 and 1699 px nothing changes.
+   - Every number is the sheet's own door (effMax, armourDR, armourMaxOf, defenseOf, attrOf, the skill's rank).  Nothing saved.  None under #plain.
+     Wrapped (R.472).
+   window.HELENA_SIDE = { who(), mode() } */
+(function(){
+  "use strict";
+  var W = window, D = document, last = null;
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function cinder(){ return !!safe(function(){ return W.CINDER.on(); }); }
+  function chars(){ return (safe(function(){ return W.SUITE_STATE.get().chars; }) || []).filter(function(c){ return c && c.id != null; }); }
+  function byId(id){ return chars().filter(function(c){ return String(c.id) === String(id); })[0] || null; }
+  function mode(){
+    var f = W.HELENA_FEEL, w = W.innerWidth, c = cinder(); if((f && f.plain) || D.documentElement.classList.contains("a18-wall")) return "";
+    var a = c ? D.body.getAttribute("data-cl-tab") : safe(function(){ return W.SUITE_SHELL.active(); });
+    if(c ? a !== "fight" : (a !== "fight" && a !== "map") || !D.body.classList.contains("rail-shut")) return "";
+    return w >= 1700 ? "wide" : w < 1200 && w > (c ? 700 : 999) ? "tablet" : "";
+  }
+  function who(){
+    var m = safe(function(){ return W.SUITE_MINE.id(); }), c = m != null ? byId(m) : null; if(c) return c;
+    var s = safe(function(){ return W.HELENA_TURN.cinder.snap(); }), r = s && s.phase !== "idle" ? (s.rows || []).filter(function(x){ return x.id === s.cur && x.kind === "char"; })[0] : null;
+    return (r && byId(r.ref)) || (last != null && byId(last)) || chars()[0] || null;
+  }
+  function may(c){ var s = safe(function(){ return W.SUITE_SYNC.status(); }) || {}; if(!s.connected || s.gm) return true; return (safe(function(){ return W.SUITE_SYNC.owners(); }) || {})[String(c.id)] === s.me; }
+  function bar(cls, label, n, mx){ return '<div class="s07-b ' + cls + '"><span>' + label + "</span><i><u style=\"width:" + (mx > 0 ? Math.max(0, Math.min(100, n / mx * 100)) : 0).toFixed(0) + '%"></u></i><b>' + n + " / " + mx + "</b></div>"; }
+  function html(c){
+    var H = W.HELENA_CHAR, n = function(v){ return Math.max(0, Math.round(+v || 0)); }, a = c.armour || {}, ok = may(c);
+    var conds = safe(function(){ return W.HELENA_COND.iconsOf(c); }) || [], dr = [["Phys", "Phys"], ["En", "Energy"], ["Rad", "Rad"]].map(function(t){ var v = safe(function(){ return H.armourDR(c, t[0]); }); return "<span>" + t[1] + " <b>" + (v === Infinity ? "immune" : v == null ? "?" : esc(v)) + "</b></span>"; }).join("");
+    return '<div class="s07-h"><b>' + esc(c.name || "No name") + '</b><button type="button" data-s07open="1">Whole sheet</button></div>' +
+      bar("hp", "HP", n(c.hp), n(safe(function(){ return H.effMax(c); }))) + (a.name ? bar("pl", "Plate", n(a.hp), n(safe(function(){ return H.armourMaxOf(c); }))) : "") +
+      '<div class="s07-dr">' + dr + "<span>Defense <b>" + esc(safe(function(){ return H.defenseOf(c); })) + "</b></span></div>" +
+      (conds.length ? '<ul class="s07-c">' + conds.map(function(x){ return "<li>" + esc(x.name) + (x.left ? " <small>" + esc(x.left) + "</small>" : "") + "</li>"; }).join("") + "</ul>" : "") +
+      '<div class="s07-s" role="group" aria-label="Skills">' + (H.SKILLS || []).map(function(r){ var s = (c.skills || {})[r[0]] || {}, at = r[1];
+        return '<button type="button" data-s07s="' + esc(r[0]) + '" data-s07a="' + esc(at) + '"' + (ok ? "" : " disabled") + ' title="Roll ' + esc(at + " + " + r[0]) + '"><span>' + (s.tag ? "★ " : "") + esc(r[0]) + "</span><b>" + (n(H.attrOf(c, at)) + n(s.rank)) + "</b></button>"; }).join("") + "</div>";
+  }
+  function roll(c, sk, at){
+    W.HELENA_ROLL.open({ kind:"test", source:"Side sheet", id:"s07-" + c.id + "-" + Date.now().toString(36), charId:String(c.id), attacker:{ id:String(c.id), kind:"char", ref:String(c.id), name:c.name }, attr:at, skill:sk, difficulty:1 });
+    if(cinder() && !D.body.classList.contains("cl-dice-open")){ var b = D.querySelector('.cl-dice[data-dice="1"]'); if(b) b.click(); }
+  }
+  function paint(){
+    var m = mode(), c = m ? who() : null, el = D.getElementById("s07"), B = D.body.classList; if(!c) m = "";
+    if(B.contains("s07-tablet") !== (m === "tablet")) B.toggle("s07-tablet", m === "tablet"); if(B.contains("s08-wide") !== (m === "wide")){ B.toggle("s08-wide", m === "wide"); safe(function(){ W.dispatchEvent(new Event("resize")); }); }
+    if(!m){ if(el) el.remove(); return; }
+    last = c.id;
+    var mt = D.getElementById("cl-mtc"), mr = mt && mt.getClientRects().length ? mt.getBoundingClientRect() : null, card = !!(mr && mr.right > W.innerWidth - 340); if(B.contains("s08-mtc") !== card) B.toggle("s08-mtc", card);   /* the creature card docks at the top of the right column */
+    if(!el){ el = D.createElement("aside"); el.id = "s07"; el.setAttribute("aria-label", "The sheet, in short"); D.body.appendChild(el);
+      el.addEventListener("click", function(e){ safe(function(){ var k = byId(last), t = e.target; if(!k || !t.closest) return; var s = t.closest("[data-s07s]");
+        if(s) return roll(k, s.getAttribute("data-s07s"), s.getAttribute("data-s07a"));
+        if(t.closest("[data-s07open]")){ W.HELENA_USE.open(String(k.id)); if(cinder()) W.CINDER.tab("sheets"); else W.SUITE_SHELL.show("sheets"); } }); }); }
+    if(m === "tablet" && cinder()){   /* the right column's free height: under the Overseer's bar, over the fight log */
+      var q = D.getElementById("cl-quick"), l = D.getElementById("cl-flog"), r = q && q.getClientRects().length ? q.getBoundingClientRect().bottom + 8 : 96, b = l && l.getClientRects().length ? l.getBoundingClientRect().top - 8 : W.innerHeight - 12;
+      if(card) r = Math.max(r, mr.bottom + 8); var tp = Math.round(r) + "px", hh = Math.round(b - r) + "px"; if(el.style.top !== tp) el.style.top = tp; if(el.style.height !== hh) el.style.height = hh; el.hidden = b - r < 120;
+    } else if(el.style.top || el.hidden){ el.style.top = el.style.height = ""; el.hidden = false; }
+    var h = safe(function(){ return html(c); }); if(h == null){ el.remove(); return; }
+    if(el._h !== h){ el._h = h; var y = el.scrollTop; el.innerHTML = h; el.scrollTop = y; }
+  }
+  setInterval(function(){ if(W.innerWidth > 700 || D.getElementById("s07")) safe(paint); }, 700);
+  ["suite-mode", "cinder-tab", "cinder-view"].forEach(function(n){ D.addEventListener(n, function(){ setTimeout(function(){ safe(paint); }, 60); }); });
+  W.HELENA_SIDE = { who:function(){ var c = who(); return c ? c.id : null; }, mode:mode };
+})();
+</script>
 <script data-suite="cinder-zs11-names">/* S-11 · SCREEN READER LABELS (THE HELENA BIBLE, Book S, W11; taken early 2026-12-10, night shift, R.390).  SHOW.
    "Every button and bar has a spoken label; a roll's result is announced."
    - zoe/audit/s11_names.py asks the browser for every control's spoken name on every tab, both views: these are the ones that had none (a box whose words stand
@@ -113185,6 +113295,7 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
   /* Z079 C7 (12-09): the first ship after 11-29 carries the whole backlog, the things a player sees first at the top.  A new id,
      so every device shows it once per session as before. */
   var RELEASE = { id:"ship-2026-12-10", name:"New since the last game", lines:[
+    "On a tablet or a wide screen your sheet, in short, stands beside the map in a fight: health, conditions, and every skill ready to roll.",
     "Every tab, action and condition has its own little picture, no text is tiny any more, and on a phone your turn's Attack, Actions and Dice sit right above the tabs, which Classic now has at the bottom too.",
     "A perk that applies right now says so in words, not only by its glow.",
     "The Tables have a dealer, with opinions.",
