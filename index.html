@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helena Suite — Fallout 2d20 table tools</title>
-<script data-suite="build">window.SUITE_BUILD={id:"4b91a557",at:"2026-12-10 09:20 UTC"};</script>
+<script data-suite="build">window.SUITE_BUILD={id:"c8191697",at:"2026-12-10 09:44 UTC"};</script>
 <!-- Built by build-suite.js. Do not hand-edit: change the file under src/ (or the
      zone map generator in its own folder) and re-run `node build-suite.js`. -->
 <style>
@@ -8902,6 +8902,14 @@ html:not(.feel-plain):not(.feel-off) :is(#s06-bar, .s06-btns) button::before{ di
 /* Classic's header at tablet width: the room, the Overseer and the build id ran 46 px past the window; the box ends before Setup now and its contents shrink to fit */
 @media (min-width:701px) and (max-width:1199px){ body:not(.view-cinder) #suite-where{ max-width:calc(100vw - 112px); overflow-x:clip; } }
 </style>
+<style data-suite="cinder-zs12-keys">/* S-12 (cinder-zs12-keys.js): the ring while the keyboard is in use, and the map's frame */
+html.s12-keys body :is(button, a, input, select, textarea, summary, [tabindex]):focus{ outline:3px solid #ffd36b !important; outline-offset:2px !important; }
+html.s12-keys body svg [tabindex]:focus > rect:first-child{ stroke:#ffd36b; stroke-width:1; }
+/* seen only while it has the focus */
+#s12-map{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; padding:0; }
+#s12-map:focus{ position:fixed; left:50%; top:calc(var(--cl-top, 90px) + 76px); transform:translateX(-50%); z-index:60; width:auto; height:auto; min-height:36px; max-width:80vw; clip-path:none; overflow:hidden; text-overflow:ellipsis; padding:6px 16px; background:#17140f; color:#ffe9a8; border:1px solid #ffd36b; border-radius:4px; font-size:var(--fs-base); }
+#s12-frame{ position:fixed; z-index:31; box-sizing:border-box; pointer-events:none; border:3px solid #ffd36b; box-shadow:0 0 0 2px #17140f, inset 0 0 0 2px #17140f; }
+</style>
 <style data-suite="cinder-zs13-captions">/* S-13 · captions for sounds (src/cinder-zs13-captions.js) */
 .s13{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:9420;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;max-width:calc(100vw - 24px)}
 .s13 span{padding:3px 12px;font-size:var(--fs-base);line-height:1.35;color:#fff;background:rgba(0,0,0,.82);border-radius:4px}
@@ -9446,6 +9454,12 @@ html body .cl-pip{ font-size:var(--fs-2xl) !important; }
 /* the AP meter's two names at 12 need a little more room; on a phone they are one letter each */
 @media (min-width:701px){ html body .b14-row small{ width:68px; font-size:var(--fs-sm); } }
 @media (max-width:700px){ html body .b14-row small{ font-size:0 !important; } html body .b14-row small::first-letter{ font-size:var(--fs-sm); } }
+/* S-10 (12-10): with Easier reading on, what broke or was cut at these sizes: the AP meter's names, End turn, the bottom bar, two header buttons */
+@media (min-width:701px){ html.dm-dyslexia body .b14-row small{ width:88px; white-space:nowrap; letter-spacing:0 !important; } }
+html.dm-dyslexia body #cl-bar .cl-end{ height:auto !important; max-height:none; line-height:1.15 !important; padding:4px 8px; letter-spacing:0 !important; word-spacing:0 !important; white-space:nowrap; }
+@media (min-width:701px){ html.dm-dyslexia body.view-cinder[data-cl-tab="fight"] #cinder-ov-bottom{ max-height:none !important; } html.dm-dyslexia body.view-cinder[data-cl-tab="fight"] #cinder-ov-bottom #cl-bar{ height:auto !important; max-height:none !important; overflow:visible !important; } }
+html.dm-dyslexia body #s06-bar button{ letter-spacing:0 !important; word-spacing:0 !important; line-height:1.2 !important; white-space:nowrap; font-size:var(--fs-sm) !important; }
+html.dm-dyslexia body :is(.stage-btn, .t02-btn){ letter-spacing:0 !important; width:auto; min-width:max-content; }
 </style>
 <style data-suite="spark-0-switches">/* Z075 §4: Settings › Sparks (src/spark-0-switches.js) */
 #zs-menu .spark-meta{ display:block; font-size:var(--fs-sm, 12px); opacity:.75; letter-spacing:.04em; }
@@ -10129,7 +10143,7 @@ html.s055-nopull, html.s055-nopull body{ overscroll-behavior-y:contain; }
 <header class="suite-bar" role="tablist" aria-label="Modes">
   <div class="suite-brand"><b>Helena Suite</b><span>Alt+1&hellip;9, Alt+0 to switch</span></div>
   <!-- Z037 H: the room (a button to the rail's Table box), Rejoin while Solo, and this page's build -->
-  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-10 09:20 UTC">4b91a557</small></div>
+  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-10 09:44 UTC">c8191697</small></div>
     <button class="suite-mode" role="tab" id="mode-suite-fight" data-mode="fight" aria-controls="suite-stage" aria-selected="true">Fight<small>Turn order</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-map" data-mode="map" aria-controls="suite-stage" aria-selected="false">Maps<small>The zone map</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-enc" data-mode="enc" aria-controls="suite-stage" aria-selected="false">Encounter<small>Encounter builder, stat blocks</small></button>
@@ -112946,6 +112960,73 @@ show("display"); veil.hidden = true;
   window.HELENA_NAMES = { run:function(){ return safe(run) || 0; } };
 })();
 </script>
+<script data-suite="cinder-zs12-keys">/* S-12 · KEYBOARD PLAY (THE HELENA BIBLE, Book S, W11; taken early 2026-12-10, night shift, R.390).  SHOW.
+   "Every action on a desktop can be done from the keyboard, with a visible focus ring."
+   zoe/outbox/shots/S-12/measure.py read every tab for what a mouse can press and Tab cannot reach, and for what takes the focus with no ring:
+   - THE RING: from the first Tab until the mouse is pressed (html.s12-keys), whatever has the focus has a ring.  The sheet's and the Trader's boxes had none.
+   - SPACE: on a button reached with Tab, Space presses that button.  In Cinder on the Overseer's device it ended the turn instead.  After a
+     mouse press, Space is End turn again.
+   - THE MAP: one stop, "Map zones".  Arrows move a frame from zone to zone and say its name and who stands there; Enter presses the zone, as a
+     click does.  So a token moves by keys: Enter on its chip (Tokens), then its zone.  Home goes to the zone of whoever's turn it is.
+   - The party's cards in Cinder's Fight and Cap Collector's box are Tab stops, and Enter presses them.
+   Each press is the page's own click.  Nothing saved.  Under #plain only the ring and Space stay.  Wrapped (R.473).
+   window.HELENA_KEYPLAY = { zone() } */
+(function(){
+  "use strict";
+  var W = window, D = document, R = D.documentElement, cur = null, LIKE = '#cl-party .cl-frame[data-row], #mc-capcol';
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function plain(){ var f = W.HELENA_FEEL; return !!(f && f.plain); }
+  function keys(v){ if(R.classList.contains("s12-keys") !== v) R.classList.toggle("s12-keys", v); }
+  W.addEventListener("pointerdown", function(){ keys(false); }, true);
+  W.addEventListener("keydown", function(e){
+    if(e.key === "Tab"){ keys(true); safe(tend); }
+    /* on the window, before Cinder's own handler on the document: the browser still presses the button itself at keyup */
+    else if(e.key === " " && R.classList.contains("s12-keys") && e.target && e.target.matches && e.target.matches("button, summary, a[href]") && !e.defaultPrevented) e.stopPropagation();
+  }, true);
+  /* ---- cards that are not buttons */
+  function like(){ [].forEach.call(D.querySelectorAll(LIKE), function(x){ if(!x.hasAttribute("tabindex")){ x.setAttribute("tabindex", "0"); if(!x.hasAttribute("role")) x.setAttribute("role", "button"); } }); }
+  D.addEventListener("keydown", function(e){ safe(function(){ var t = e.target; if((e.key !== "Enter" && e.key !== " ") || !t.matches || !t.matches(LIKE)) return; e.preventDefault(); e.stopPropagation(); t.click();
+    var id = t.getAttribute("data-row"); if(id) setTimeout(function(){ safe(function(){ like(); [].forEach.call(D.querySelectorAll("#cl-party .cl-frame[data-row]"), function(x){ if(x.getAttribute("data-row") === id && D.activeElement === D.body) x.focus(); }); }); }, 60); }); }, true);
+  /* ---- the map */
+  function zones(){ return [].map.call(D.querySelectorAll("#stage g.zone[data-z]"), function(g){ var p = g.querySelector("path") || g, r = p.getBoundingClientRect(); return { z:+g.getAttribute("data-z"), p:p, r:r, x:r.left + r.width / 2, y:r.top + r.height / 2 }; }).filter(function(o, i, a){ return o.r.width > 2 && a.findIndex(function(q){ return q.z === o.z; }) === i; }); }
+  function at(z){ return zones().filter(function(o){ return o.z === z; })[0] || null; }
+  function turnZone(){ return safe(function(){ var s = W.HELENA_TURN.cinder.snap(), r = s.rows.filter(function(x){ return x.id === s.cur; })[0], n = r && D.querySelector('#zm-layer g.zm-tok[data-tok="' + (r.kind === "char" ? "c:" + r.ref : "e:" + r.ref + "#0") + '"]'); return n ? +n.getAttribute("data-zone") : null; }); }
+  function words(z){
+    var n = safe(function(){ return W.SUITE_TOKENS.zoneName(z); }) || "Zone " + z;
+    var t = [].filter.call(D.querySelectorAll("#zm-layer g.zm-tok[data-zone]"), function(g){ return +g.getAttribute("data-zone") === z; }).map(function(g){ var x = g.querySelector("title"); return x ? x.textContent.split(" — ")[0].split("\n")[0].trim() : ""; }).filter(Boolean);
+    return n + (t.length ? ": " + t.slice(0, 4).join(", ") + (t.length > 4 ? " and " + (t.length - 4) + " more" : "") : "");
+  }
+  function show(){
+    var f = D.getElementById("s12-frame"), b = D.getElementById("s12-map"), o = cur != null && b && D.activeElement === b ? at(cur) : null;
+    if(!o){ if(f) f.remove(); return; }
+    if(!f){ f = D.createElement("div"); f.id = "s12-frame"; f.setAttribute("aria-hidden", "true"); D.body.appendChild(f); }
+    f.style.cssText = "left:" + o.r.left + "px;top:" + o.r.top + "px;width:" + o.r.width + "px;height:" + o.r.height + "px"; var w = words(cur); if(b.textContent !== w) b.textContent = w;
+  }
+  function step(dx, dy){
+    var l = zones(), c = at(cur) || l[0]; if(!c) return; var best = null, bd = 1e9;
+    l.forEach(function(o){ if(o.z === c.z) return; var x = o.x - c.x, y = o.y - c.y, along = x * dx + y * dy, off = Math.abs(x * dy) + Math.abs(y * dx); if(along <= 4 || off > along * 2) return; var d = along + off * 1.5; if(d < bd){ bd = d; best = o; } });
+    if(best) cur = best.z;
+  }
+  function press(){ var o = at(cur); if(!o) return; var x = o.x, y = o.y;   /* a zone that is not a box may not hold its own middle: try around it */
+    for(var i = 0; i < 25; i++){ var px = o.r.left + o.r.width * ((i % 5) + .5) / 5, py = o.r.top + o.r.height * (Math.floor(i / 5) + .5) / 5, pt = safe(function(){ var q = o.p.ownerSVGElement.createSVGPoint(); q.x = px; q.y = py; return o.p.isPointInFill(q.matrixTransform(o.p.getScreenCTM().inverse())); }); if(pt){ x = px; y = py; break; } }
+    o.p.dispatchEvent(new MouseEvent("click", { bubbles:true, cancelable:true, view:W, clientX:x, clientY:y })); }
+  function stop(){
+    var st = D.getElementById("stage"), b = D.getElementById("s12-map"); if(plain() || !st || !st.parentNode){ if(b) b.remove(); return; }
+    var sp = D.getElementById("cinder-spine"), cin = safe(function(){ return W.CINDER.on(); }) && sp, seen = st.getClientRects().length;   /* Cinder hides what stands beside its map: there the stop follows the tabs */
+    if(!seen){ if(b) b.remove(); return; }
+    if(b && (cin ? b.previousSibling === sp : b.nextSibling === st)) return;
+    if(!b){ b = D.createElement("button"); b.type = "button"; b.id = "s12-map"; b.textContent = "Map zones"; b.setAttribute("aria-live", "polite"); b.title = "Map zones: arrows pick one, Enter presses it, Home is whoever's turn it is";
+      b.addEventListener("focus", function(){ safe(function(){ if(cur == null || !at(cur)){ var t = turnZone(), l = zones(); cur = t != null && at(t) ? t : l[0] ? l[0].z : null; } show(); }); });
+      b.addEventListener("blur", function(){ safe(show); b.textContent = "Map zones"; });
+      b.addEventListener("click", function(e){ if(e.detail === 0) safe(press); });
+      b.addEventListener("keydown", function(e){ var d = { ArrowLeft:[-1, 0], ArrowRight:[1, 0], ArrowUp:[0, -1], ArrowDown:[0, 1] }[e.key]; if(!d && e.key !== "Home") return; e.preventDefault(); e.stopPropagation(); safe(function(){ if(d) step(d[0], d[1]); else { var t = turnZone(); if(t != null) cur = t; } show(); }); }); }
+    if(cin) sp.parentNode.insertBefore(b, sp.nextSibling); else st.parentNode.insertBefore(b, st);
+  }
+  function tend(){ if(!plain()) like(); stop(); show(); }
+  setInterval(function(){ if(R.classList.contains("s12-keys")) safe(tend); }, 800);   /* nothing runs until a Tab is pressed */
+  W.HELENA_KEYPLAY = { zone:function(){ return cur; } };
+})();
+</script>
 <script data-suite="cinder-zs13-captions">/* S-13 · CAPTIONS FOR SOUNDS (THE HELENA BIBLE, Book S, W11; taken early 2026-12-10, night shift, R.390).  SHOW.
    "An option that shows a small caption for each important sound ('a roar, to the east')."
    - Settings > Feel > Captions for sounds, off until switched on (it is an option): this device's own, in Feel's settings.  It works with the sound
@@ -115009,6 +115090,7 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
   /* Z079 C7 (12-09): the first ship after 11-29 carries the whole backlog, the things a player sees first at the top.  A new id,
      so every device shows it once per session as before. */
   var RELEASE = { id:"ship-2026-12-10", name:"New since the last game", lines:[
+    "You can play from the keyboard: Tab shows a yellow ring, the arrows walk the map zone by zone, and Enter moves your token.",
     "On a tablet or a wide screen your sheet, in short, stands beside the map in a fight: health, conditions, and every skill ready to roll.",
     "Every tab, action and condition has its own little picture, no text is tiny any more, and on a phone your turn's Attack, Actions and Dice sit right above the tabs, which Classic now has at the bottom too.",
     "A perk that applies right now says so in words, not only by its glow.",
