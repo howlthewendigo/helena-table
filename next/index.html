@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helena Suite — Fallout 2d20 table tools</title>
-<script data-suite="build">window.SUITE_BUILD={id:"dba0e2d3",at:"2026-12-10 06:07 UTC"};</script>
+<script data-suite="build">window.SUITE_BUILD={id:"16cb2f67",at:"2026-12-10 06:26 UTC"};</script>
 <!-- Built by build-suite.js. Do not hand-edit: change the file under src/ (or the
      zone map generator in its own folder) and re-run `node build-suite.js`. -->
 <style>
@@ -6208,6 +6208,7 @@ html.feel-still .e1-crip, html.feel-still .e1-spark{ animation:none; }
 html.feel-plain .e12-live{animation:none !important;box-shadow:none !important}
 @media (prefers-reduced-motion:reduce){ .e12-live{animation:none !important} }
 @media print{ .e12-pic, .e12-page{display:none} }
+html.feel-still .e12-live{animation:none !important}
 </style>
 <style data-suite="cinder-ze13-changed">/* E-13 · What changed (src/cinder-ze13-changed.js): the strip at the top of the sheet; one fade, none under Reduce motion */
 .e13-changed{ margin:4px 10px 8px; padding:6px 10px; border:1px solid rgba(156,122,60,.55); border-radius:10px; background:rgba(34,28,23,.92); color:#f2e6c8; }
@@ -6242,6 +6243,17 @@ html.feel-still .e13-flash{ animation:none; }
 .e16-summary{ margin:4px 10px 6px; padding:6px 10px; border-left:3px solid #6fae7a; background:rgba(34,28,23,.8); color:#f2e6c8; font-size:var(--fs-sm); line-height:1.35; }
 .e16-summary.some{ border-left-color:#e8a33a; }
 .e16-summary.bad{ border-left-color:#d0402a; }
+</style>
+<style data-suite="cinder-ze18-card">/* E-18 · the character card's window (src/cinder-ze18-card.js) */
+.e18-over{position:fixed;inset:0;z-index:10121;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(8,6,4,.84)}
+.e18-box{display:flex;flex-direction:column;gap:10px;align-items:center;max-width:100%;max-height:100%}
+.e18-img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px);box-shadow:0 8px 40px rgba(0,0,0,.6)}
+.e18-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.e18-bar button{min-height:44px;padding:6px 16px;font:inherit;font-size:var(--fs-base);cursor:pointer;color:#f2e6c8;background:#2b2118;border:1px solid #9c7a3c;border-radius:3px}
+.e18-bar button[data-e18="save"]{background:#7a5a22;color:#fff}
+.e18-said{color:#f2e6c8;font-size:var(--fs-md)}
+.e18-said:empty{display:none}
+@media print{ .e18-over{display:none} }
 </style>
 <style data-suite="cinder-ze19-compare">/* E-19 · Compare (src/cinder-ze19-compare.js): the held item beside the one in use, in F-03's card look */
 .e19-t{ width:100%; border-collapse:collapse; margin:8px 0; font-size:var(--fs-sm); }
@@ -7436,6 +7448,12 @@ body.view-cinder[data-cl-tab="fight"] #suite-stage > #fold-dice.cl-win{ display:
 .k09-door{ margin:4px 0 8px 6px; padding:2px 12px; }
 @media (max-width:600px){ .k09{ top:56px; } }
 </style>
+<style data-suite="cinder-zk14-standing">/* K-14 · the gate's sign and the shops' line (src/cinder-zk14-standing.js) */
+.k14-line{border-left:5px solid var(--k14,#8a8170);padding:6px 10px;margin:6px 0;font-size:var(--fs-base);line-height:1.4}
+.k14-line small{opacity:.8}
+.k14-gate{display:inline-flex;align-items:center;gap:6px;margin-right:8px;padding:2px 8px 2px 4px;border:1px solid var(--k14,#8a8170);border-radius:3px;font-size:var(--fs-md)}
+.k14-gate svg{width:36px;height:30px;flex:0 0 auto}
+</style>
 <style data-suite="cinder-zk17-needs">/* K-17 (Bible W2, shelf): a settlement's needs as bars (cinder-zk17-needs.js). */
 .k17-bars{ display:grid; gap:6px; margin:8px 0 10px; max-width:520px; }
 .k17-b{ display:grid; grid-template-columns:56px 1fr auto; align-items:center; gap:8px; font-size:var(--fs-md); }
@@ -7916,6 +7934,61 @@ html.feel-plain .l22{ border-width:1px; box-shadow:none; }
 #cl-quick .cl-q-req{ margin:2px 0 6px; padding:6px; border:1px solid #f0b429; border-radius:4px; background:#2a2416; }
 #cl-quick .cl-q-rq{ margin:4px 0; line-height:1.5; }
 #cl-quick .cl-q-rq button{ margin-left:4px; }
+</style>
+<style data-suite="cinder-zo05-track">/* O-05 · the tracked quest's tab (src/cinder-zo05-track.js) */
+.o05{position:fixed;right:10px;bottom:10px;z-index:60;display:flex;align-items:stretch;max-width:min(320px,calc(100vw - 20px));background:#1c1712;color:#f2ead8;border:1px solid #b08a4a;border-left:4px solid #e0a526;border-radius:4px;box-shadow:0 3px 14px rgba(0,0,0,.45)}
+.o05 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+.o05-go{display:flex;flex-direction:column;justify-content:center;gap:1px;min-width:0;padding:5px 4px 5px 10px;text-align:left}
+.o05-go b{font-size:var(--fs-md);color:#ffd27a}
+.o05-go span{font-size:var(--fs-base);line-height:1.25}
+.o05-go b,.o05-go span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.o05-x{flex:0 0 40px;font-size:var(--fs-lg)}
+button[data-o05]{margin-left:auto;min-height:32px}
+button[data-o05][aria-pressed="true"]{border-color:#e0a526;color:#e0a526}
+@media (max-width:600px){ body.view-cinder .o05{bottom:66px} button[data-o05]{margin-left:0;min-height:44px} }
+@media print{ .o05{display:none} }
+</style>
+<style data-suite="cinder-zo06-questdone">/* O-06 · the quest's banner and stamp (src/cinder-zo06-questdone.js) */
+.o06{position:fixed;left:0;right:0;top:18%;z-index:9340;display:flex;justify-content:center;padding:0 12px;cursor:pointer;animation:o06in .35s ease-out}
+.o06-card{position:relative;width:min(520px,100%);box-sizing:border-box;padding:18px 22px 16px;text-align:center;background:#1c1712;color:#f2ead8;border:2px solid #b08a4a;border-radius:6px;box-shadow:0 10px 50px rgba(0,0,0,.65)}
+.o06-h{font-size:var(--fs-md);letter-spacing:.28em;text-transform:uppercase;color:#c9b48a}
+.o06-n{font-size:var(--fs-2xl);line-height:1.2;margin:4px 0 10px;overflow-wrap:anywhere}
+.o06-stamp{display:inline-block;padding:3px 16px;font-size:var(--fs-xl);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#7fd05a;border:3px solid #7fd05a;border-radius:4px;transform:rotate(-5deg);animation:o06stamp .45s .35s cubic-bezier(.2,1.4,.4,1) both}
+.o06-got{list-style:none;margin:14px 0 0;padding:0;font-size:var(--fs-base);line-height:1.5}
+.o06-got li{overflow-wrap:anywhere}
+@keyframes o06in{from{opacity:0;transform:translateY(-14px)}}
+@keyframes o06stamp{from{opacity:0;transform:rotate(-5deg) scale(2.4)}}
+@media (prefers-reduced-motion:reduce){ .o06,.o06-stamp{animation:none} }
+@media print{ .o06{display:none} }
+html.feel-still .o06, html.feel-still .o06-stamp{animation:none}
+</style>
+<style data-suite="cinder-zo07-repmeter">/* O-07 · the reputation meter (src/cinder-zo07-repmeter.js); O-08 uses the same bar */
+.o07-all{margin:6px 0 10px}
+.o07-row{margin:0 0 12px;max-width:640px}
+.o07-row > b{display:block;font-size:var(--fs-base);margin-bottom:3px}
+.o07-bar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+.o07-bar .o07-s{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;min-height:44px;margin:0;padding:3px 1px;font:inherit;color:inherit;background:transparent;border:1px solid var(--o07);border-bottom-width:4px;border-radius:3px;cursor:pointer;opacity:.62}
+.o07-bar .o07-s i{font-style:normal;font-weight:700;font-size:var(--fs-base);line-height:1.1;white-space:nowrap}
+.o07-bar .o07-s span{font-size:var(--fs-sm);line-height:1.1;overflow:hidden;max-width:100%;text-overflow:ellipsis}
+html:is(#x, *) body:is(#y, *) .o07-bar .o07-s.on{opacity:1;background:var(--o07) !important;color:#fff !important}
+html:is(#x, *) body:is(#y, *) .o07-bar .o07-s.on :is(i, span){color:#fff !important}
+.o07-gives{font-size:var(--fs-md);line-height:1.35;margin-top:3px;opacity:.9}
+@media print{ .o07-all{display:none} }
+@media (max-width:600px){ .o07-bar{gap:2px} .o07-bar .o07-s{padding:3px 0} html:is(#x, *) body:is(#y, *) .o07-bar .o07-s span{font-size:var(--fs-xs) !important;letter-spacing:-.02em;text-overflow:clip;overflow:visible;font-family:system-ui,sans-serif} }
+</style>
+<style data-suite="cinder-zo08-repmoves">/* O-08 · "will remember that" (src/cinder-zo08-repmoves.js); the meter is O-07's */
+.o08{position:fixed;left:0;right:0;top:96px;z-index:9330;display:flex;justify-content:center;padding:0 10px;pointer-events:none;animation:o08in .3s ease-out}
+.o08-card{pointer-events:auto;cursor:pointer;width:min(460px,100%);box-sizing:border-box;padding:12px 14px;background:#1c1712;color:#f2ead8;border:1px solid #b08a4a;border-left:5px solid #5e8f3a;border-radius:5px;box-shadow:0 6px 30px rgba(0,0,0,.55);font-size:var(--fs-base);line-height:1.4}
+.o08-card.o08-down{border-left-color:#b5332b}
+.o08-card > b{font-size:var(--fs-lg);overflow-wrap:anywhere}
+.o08-m{margin-top:8px}
+.o08-m .o07-s{pointer-events:none}
+.o08-land{animation:o08land .5s ease-out}
+@keyframes o08in{from{opacity:0;transform:translateY(-10px)}}
+@keyframes o08land{from{transform:scale(1.25)}}
+html.feel-still .o08, html.feel-still .o08-land{animation:none}
+@media (prefers-reduced-motion:reduce){ .o08,.o08-land{animation:none} }
+@media print{ .o08{display:none} }
 </style>
 <style data-suite="cinder-zo18-chronicle">/* O-18 · Export the chronicle (src/cinder-zo18-chronicle.js): the button and the booklet's frame on screen (the booklet's own look is in the script) */
 .o18-btn{ margin:0 0 8px; min-height:36px; }
@@ -9676,7 +9749,7 @@ html.s055-nopull, html.s055-nopull body{ overscroll-behavior-y:contain; }
 <header class="suite-bar" role="tablist" aria-label="Modes">
   <div class="suite-brand"><b>Helena Suite</b><span>Alt+1&hellip;9, Alt+0 to switch</span></div>
   <!-- Z037 H: the room (a button to the rail's Table box), Rejoin while Solo, and this page's build -->
-  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-10 06:07 UTC">dba0e2d3</small></div>
+  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-10 06:26 UTC">16cb2f67</small></div>
     <button class="suite-mode" role="tab" id="mode-suite-fight" data-mode="fight" aria-controls="suite-stage" aria-selected="true">Fight<small>Turn order</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-map" data-mode="map" aria-controls="suite-stage" aria-selected="false">Maps<small>The zone map</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-enc" data-mode="enc" aria-controls="suite-stage" aria-selected="false">Encounter<small>Encounter builder, stat blocks</small></button>
@@ -29040,6 +29113,9 @@ function setPool(which, v){
      mind, melee, guns, dr, attacks, abilities, sprite, at }] }, optional, absent on every old save (no homebrew made here).  The
      Overseer's (src/cinder-zn14-homebrew.js); every device adds them to the Encounter's creature list with the HOMEBREW mark. */
   GM_OWNED.homebrew = 1; MULTI.homebrew = 1; NOTE.homebrew = "Making creatures is the Overseer's — your change was not shared";
+  /* O-05 (Bible W7, 12-10): the tracked quest - tools.track = { q:"<quest id>" }, optional, absent on every old save (nothing tracked).
+     The Overseer's (src/cinder-zo05-track.js); every device shows its next step. */
+  GM_OWNED.track = 1; MULTI.track = 1; NOTE.track = "Tracking a quest is the Overseer's — your change was not shared";
   /* ROOM CONVERGENCE (2026-09-29): a slice with ONE owner-tool but MANY writers — the fusion rack's
      draw log: anyone at the table may spend a frame, each spend unshifts a line, and set() writes the
      rack's whole slice.  Two same-instant spends: the loser's re-run (pushKey / lostPush) put its
@@ -39177,14 +39253,17 @@ var CH = {
        list rank is no one's standing, and a sheet with no rank of its own starts at Neutral (2) */
     return raw && typeof raw === "object" && raw.each === true ? { factions:out, each:true } : { factions:out };
   },
-  repStep: function(f){
+  /* 12-10: the rule has a name of its own. HELENA_CHAR.repStep is taken over further down by the quest reward door (Z050 P3), and while the
+     Difficulty read repStep every faction gave "+0 Difficulty (undefined)" */
+  repStep: function(f){ return CH.repDiff(f); },
+  repDiff: function(f){
     var r = Math.max(0, Math.min(5, Math.round(+(f && f.rank) || 0))), who = String((f && f.name) || "the faction");
     return r === 0 ? { n:2, what:"Hostile with " + who }
                    : { n:-r, what:"Reputation " + r + " with " + who };
   },
   /* the offer, in the picker's words: "−3 Difficulty (Reputation 3 with the Brotherhood)" */
   repOffer: function(f){
-    var st = CH.repStep(f);
+    var st = CH.repDiff(f);
     return (st.n < 0 ? "\u2212" + (-st.n) : "+" + st.n) + " Difficulty (" + st.what + ")";
   },
   /* CMD Z019 (Zoe's ruling, 2026-10-22): REPUTATION IS EACH CHARACTER'S.  Guide p.v: "a rank from 0 to 5, held separately for
@@ -39235,7 +39314,7 @@ var CH = {
       if(E && E.immobile) immobile = true;
       else if(E && E.step) parts.push({ n:E.step, what:"carrying too much" });
     }
-    if(o.faction) parts.push(CH.repStep(o.faction));
+    if(o.faction) parts.push(CH.repDiff(o.faction));
     if(o.gear && Array.isArray(o.gear.parts)) o.gear.parts.forEach(function(p){ parts.push(p); });   /* Howl 10-31: a robot's gear */
     var sum = 0; parts.forEach(function(p){ sum += p.n; });
     var said = parts.map(function(p){ return (p.n < 0 ? "\u2212" + (-p.n) : "+" + p.n) + " " + p.what; });
@@ -80816,6 +80895,11 @@ function qsRepBox(factions, rep, xid){
     return '<select id="qs-x-rep-' + xid + (i ? "-" + i : "") + '" data-f="rep" data-q="' + xid + '" aria-label="reputation reward">' + qsRepOpts(factions, r, others) + '</select>';
   }).join("") + (free && steps.length < QS.REP_MAX ? '<button type="button" data-act="rep-add" data-q="' + xid + '">Add a faction</button>' : "") + '</div>';
 }
+/* O-05 (Bible W7, 12-10): the card's Track button, when the piece is on the page (src/cinder-zo05-track.js presses and repaints it) */
+function qsTrack(id){
+  var K = typeof window !== "undefined" ? window.HELENA_TRACK : null; if(!K) return "";
+  var on = K.id() === id; return '<button type="button" data-o05="' + qsEsc(id) + '" aria-pressed="' + on + '">' + (on ? "Tracked" : "Track") + "</button>";
+}
 /* one open quest */
 function qsCard(q, sheets, ui){
   var who = ui.who[q.id] || null, armed = ui.armed === q.id, dOff = ui.dref[q.id] === true, xid = qsEsc(q.id);
@@ -80823,7 +80907,7 @@ function qsCard(q, sheets, ui){
     '<div class="qs-qh"><span class="qs-qn">' + qsEsc(q.name) + '</span>' +
     '<span class="qs-tag">' + q.kind + ' · level ' + q.level + '</span>' +
     (q.giver ? '<span class="qs-when">for ' + qsEsc(q.giver) + '</span>' : "") +
-    '<span class="qs-when">started ' + qsEsc(qsWhen(q.opened.at, q.opened.session) || "—") + '</span></div>';
+    '<span class="qs-when">started ' + qsEsc(qsWhen(q.opened.at, q.opened.session) || "—") + '</span>' + qsTrack(q.id) + '</div>';
   /* round 6 (skeptic A): a Start's Luck refresh still owed (questCore owed) — offered unless this device's own
      Start of it is still waiting on the table (ui.wait), whose second phase makes it by itself */
   var ow = q.opened && Array.isArray(q.opened.owed) ? q.opened.owed : [];
@@ -92787,8 +92871,11 @@ window.CINDER_COMBAT = { paint:function(){ paint(true); }, select:pick, selected
         (folio ? '<div class="cx-folio">Part X &middot; p.' + esc(folio) + "</div>" : "") + "<div>" + esc(text) + "</div></div>";
     }).join("") + "</div>");
   }
-  function paintRep(){
+  function paintRep(c){
     var box = $("cx-rep"); if(!box) return;
+    /* O-07: the open character's standing as meters (src/cinder-zo07-repmeter.js); without the piece, the lines it always had */
+    var M = window.HELENA_REPMETER, mh = c && M ? M.sheet(c) : "";
+    if(mh){ putCard(box, '<h3 class="cx-h">Reputation</h3>' + mh); return; }
     var sel = $("cs-skill-rep"), rows = [];
     if(sel) Array.prototype.forEach.call(sel.options, function(o){ if(o.value) rows.push(o.textContent); });
     putCard(box, '<h3 class="cx-h">Reputation</h3>' + (rows.length
@@ -92799,7 +92886,7 @@ window.CINDER_COMBAT = { paint:function(){ paint(true); }, select:pick, selected
     paintQ = false;
     if(!wrap) return;
     var r = charNow();
-    paintPortrait(r.c); paintDoll(r.c, r.m); paintPerks(r.c); paintRep();
+    paintPortrait(r.c); paintDoll(r.c, r.m); paintPerks(r.c); paintRep(r.c);
   }
   function later(){ if(paintQ) return; paintQ = true; (window.requestAnimationFrame || setTimeout)(paint); }
   function sync(){ if(isOn()){ if(!wrap) build(); else later(); } else if(wrap) tearDown(); }
@@ -97931,6 +98018,88 @@ last = get(); follow();
   }
   setInterval(function(){ safe(paint); }, 800);
   W.HELENA_SUMMARY = { of:function(c){ return (safe(function(){ return of(c); }) || []).map(function(x){ return x.w; }); } };
+})();
+</script>
+<script data-suite="cinder-ze18-card">/* E-18 · CHARACTER CARD (THE HELENA BIBLE, Book E, W7; taken early 2026-12-10, night shift, R.390).  SHOW.
+   "A share-ready picture of the character: portrait, name, origin, level, three best skills, two feats.  Saved as an image."
+   - The Sheet menu (both views) gets "Character card": the open sheet's card in a window, with Save picture.
+   - The portrait is the character's own picture (HELENA_PORTRAIT, Z085), else the body figure's head and shoulders (HELENA_BODY, E-08).
+     Three best skills: the highest ranks on the sheet, a tagged skill first on a tie.  Two feats: the two newest awarded (P10).  Feats
+     are left out when there are none.  Every number is the sheet's own.
+   - Nothing about the room, the player or the table is on it.  Nothing is saved to the table and nothing is sent anywhere: the picture is
+     made on this device and downloaded by the browser (PNG; an SVG file where the browser guards its canvas, Z087).
+   Wrapped.  window.HELENA_CARD = { svg(charId) -> text, open(charId) } */
+(function(){
+  "use strict";
+  var W = window, D = document, WD = 600, HT = 840, NS = "http://www.w3.org/2000/svg";
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function charOf(id){ var c = null; (safe(function(){ return W.SUITE_STATE.get().chars; }) || []).forEach(function(x){ if(x && String(x.id) === String(id)) c = x; }); return c; }
+  function best(c){
+    var k = c && c.skills && typeof c.skills === "object" ? c.skills : {};
+    return Object.keys(k).map(function(n){ var v = k[n]; return { n:n, r:Math.round(+(v && typeof v === "object" ? v.rank : v)) || 0, t:!!(v && v.tag) }; })
+      .filter(function(s){ return s.r > 0; }).sort(function(a, b){ return b.r - a.r || (b.t ? 1 : 0) - (a.t ? 1 : 0) || a.n.localeCompare(b.n); }).slice(0, 3);
+  }
+  function feats(c){ return (safe(function(){ return W.HELENA_REWARDS.feats(c.id); }) || []).map(function(f){ return String(f.name || ""); }).filter(Boolean).slice(-2).reverse(); }
+  /* a line that must fit: smaller when long, squeezed to the width at the last */
+  function line(t, y, size, max, o){
+    t = String(t); o = o || {}; var est = t.length * size * .56; while(est > max && size > 17){ size -= 2; est = t.length * size * .56; }
+    return '<text x="' + (o.x || WD / 2) + '" y="' + y + '" font-size="' + size + '" text-anchor="' + (o.a || "middle") + '" fill="' + (o.c || "#2b2118") + '"' + (o.b ? ' font-weight="700"' : "") + (est > max ? ' textLength="' + max + '" lengthAdjust="spacingAndGlyphs"' : "") + ">" + esc(t) + "</text>";
+  }
+  function portrait(c){
+    var u = safe(function(){ return W.HELENA_PORTRAIT.of(c.id); });
+    if(u) return '<image x="170" y="84" width="260" height="260" preserveAspectRatio="xMidYMid slice" href="' + esc(u) + '"/>';
+    var s = safe(function(){ return W.HELENA_BODY.svg(c, { viewBox:"3 0 18 18", tap:false, states:{} }); });
+    if(!s) return line((c.name || "?").charAt(0).toUpperCase(), 270, 150, 260, { b:1 });
+    return s.replace(/^<svg /, '<svg x="170" y="84" width="260" height="260" ');
+  }
+  function svg(id){
+    var c = charOf(id); if(!c) return "";
+    var sk = best(c), ft = feats(c), y = 492, h = "";
+    h += '<svg xmlns="' + NS + '" viewBox="0 0 ' + WD + " " + HT + '" width="' + WD + '" height="' + HT + '" font-family="Georgia, \'Times New Roman\', serif">' +
+      '<rect width="600" height="840" fill="#2b2118"/><rect x="14" y="14" width="572" height="812" fill="#efe3c6"/><rect x="24" y="24" width="552" height="792" fill="none" stroke="#9c7a3c" stroke-width="3"/>' +
+      '<g fill="#9c7a3c"><rect x="24" y="24" width="18" height="18"/><rect x="558" y="24" width="18" height="18"/><rect x="24" y="798" width="18" height="18"/><rect x="558" y="798" width="18" height="18"/></g>' +
+      line("HELENA", 64, 22, 400, { c:"#7a5a22", b:1 }) + '<rect x="164" y="78" width="272" height="272" fill="#2b2118"/><rect x="170" y="84" width="260" height="260" fill="#8b957c"/>' + portrait(c) +
+      line(c.name || "Unnamed", 402, 46, 520, { b:1 }) + line([c.origin, "Level " + (Math.round(+c.level) || 1)].filter(Boolean).join(" · "), 438, 24, 500, { c:"#5a4a34" }) +
+      '<rect x="60" y="458" width="480" height="2" fill="#9c7a3c"/>';
+    if(sk.length){ h += line("BEST SKILLS", y, 18, 400, { c:"#7a5a22", b:1 });
+      sk.forEach(function(s, i){ var yy = y + 36 + i * 38; h += line((s.t ? "★ " : "") + s.n, yy, 26, 340, { x:80, a:"start" }) + line(s.r, yy, 28, 60, { x:520, a:"end", b:1 }); }); y += 36 + sk.length * 38 + 14; }
+    if(ft.length){ h += '<rect x="60" y="' + (y - 18) + '" width="480" height="2" fill="#9c7a3c"/>' + line("FEATS", y + 14, 18, 400, { c:"#7a5a22", b:1 });
+      ft.forEach(function(f, i){ h += line(f, y + 48 + i * 34, 23, 490, {}); }); }
+    return h + "</svg>";
+  }
+  function canvasOk(){ try{ var c = D.createElement("canvas"); c.width = c.height = 4; var g = c.getContext("2d"); g.fillStyle = "#123456"; g.fillRect(0, 0, 4, 4); var d = g.getImageData(0, 0, 4, 4).data; for(var i = 0; i < d.length; i += 4) if(d[i] !== 18 || d[i + 1] !== 52 || d[i + 2] !== 86) return false; return true; }catch(e){ return false; } }
+  function give(blob, name){ var u = URL.createObjectURL(blob), a = D.createElement("a"); a.href = u; a.download = name; D.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 4000); }
+  function save(text, c, say){
+    var base = (String(c.name || "character").replace(/[^\w-]+/g, "-").replace(/^-+|-+$/g, "") || "character") + "-card", asSvg = function(){ give(new Blob([text], { type:"image/svg+xml" }), base + ".svg"); say("Saved " + base + ".svg"); };
+    if(!canvasOk()){ asSvg(); return; }
+    var im = new Image();
+    im.onload = function(){ try{ var cv = D.createElement("canvas"); cv.width = WD * 2; cv.height = HT * 2; cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
+      cv.toBlob(function(b){ if(b){ give(b, base + ".png"); say("Saved " + base + ".png"); } else asSvg(); }, "image/png"); }catch(e){ safe(asSvg); } };
+    im.onerror = function(){ safe(asSvg); };
+    im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(text);
+  }
+  var back = null;
+  function close(){ var o = D.getElementById("e18-over"); if(o) o.remove(); if(back && back.isConnected) safe(function(){ back.focus(); }); back = null; }
+  function open(id){
+    var c = charOf(id), t = c ? svg(id) : ""; if(!t) return false;
+    close(); back = D.activeElement;
+    var o = D.createElement("div"); o.id = "e18-over"; o.className = "e18-over"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", (c.name || "Character") + "’s card");
+    o.innerHTML = '<div class="e18-box"><img class="e18-img" alt="' + esc((c.name || "Character") + "’s card") + '"><div class="e18-bar"><button type="button" data-e18="save">Save picture</button><button type="button" data-e18="close">Close</button><span class="e18-said" role="status"></span></div></div>';
+    o.querySelector("img").src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(t);
+    o.addEventListener("click", function(e){ var b = e.target && e.target.closest ? e.target.closest("[data-e18]") : null;
+      if(e.target === o || (b && b.getAttribute("data-e18") === "close")) close(); else if(b) safe(function(){ save(t, c, function(x){ var s = o.querySelector(".e18-said"); if(s) s.textContent = x; }); }); });
+    o.addEventListener("keydown", function(e){ if(e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); close(); } });
+    D.body.appendChild(o); o.querySelector("button").focus(); return true;
+  }
+  function button(){
+    var m = D.querySelector("#cs-menu .cs-menu-b"); if(!m || D.getElementById("e18-btn")) return;
+    var b = D.createElement("button"); b.type = "button"; b.className = "cs-mini"; b.id = "e18-btn"; b.textContent = "Character card"; b.title = "A picture of this character to save and share";
+    b.addEventListener("click", function(){ safe(function(){ var d = D.getElementById("cs-menu"); if(d) d.open = false; open(W.HELENA_CHAR.current()); }); });
+    m.insertBefore(b, m.firstChild);
+  }
+  setInterval(function(){ safe(button); }, 1500); safe(button);
+  W.HELENA_CARD = { svg:function(id){ return safe(function(){ return svg(id); }) || ""; }, open:function(id){ return !!safe(function(){ return open(id); }); } };
 })();
 </script>
 <script data-suite="cinder-ze19-compare">/* E-19 · COMPARE (THE HELENA BIBLE, Book E, W3; taken from the shelf 2026-12-05, night shift).  SHOW.
@@ -104230,13 +104399,13 @@ W.HELENA_JOIN = { linkFor:linkFor, list:listVeil, remembered:function(){ return 
     var host = D.getElementById("st-box"), el = D.getElementById("k01-town"), ts = towns();
     if(!host || !ts.length){ if(el) el.remove(); sig = ""; return; }
     var rows = ts.map(function(t){ return { t:t, s:services(t) }; }).filter(function(r){ return r.s.length; });
-    var s = JSON.stringify([rows.map(function(r){ return [r.t.id, r.t.name, r.s]; }), plain()]); if(el && el.isConnected && s === sig) return; sig = s;
+    var s = JSON.stringify([rows.map(function(r){ return [r.t.id, r.t.name, r.t.rank, r.s]; }), plain()]); if(el && el.isConnected && s === sig) return; sig = s;
     if(!rows.length){ if(el) el.remove(); return; }
     if(!el){ el = D.createElement("div"); el.id = "k01-town"; el.className = "k01-town";
       el.addEventListener("click", function(e){ var g = e.target && e.target.closest ? e.target.closest("[data-k10]") : null; if(g) safe(function(){ go(g.getAttribute("data-k10"), el); }); }); }
     if(el.parentNode !== host) host.insertBefore(el, host.firstChild);
     el.innerHTML = rows.map(function(r){
-      return '<div class="k01-row"><div class="k01-h">' + esc(r.t.name || "The settlement") + " <small>its street (Guide p.cclxxv)</small></div>" +
+      return '<div class="k01-row"><div class="k01-h">' + (W.HELENA_STANDING ? W.HELENA_STANDING.sign(r.t) : "") + esc(r.t.name || "The settlement") + " <small>its street (Guide p.cclxxv)</small></div>" +
         (plain() ? '<div class="k01-words">' + r.s.map(function(x){ return '<button type="button" data-k10="' + x.k + '">' + esc(NAME[x.k]) + "</button>"; }).join(" ") + "</div>"
           : '<svg class="k01-street" viewBox="0 0 ' + (r.s.length * 36 + 2) + ' 44" role="group" aria-label="The town’s services" shape-rendering="crispEdges"><rect y="32" width="' + (r.s.length * 36 + 2) + '" height="12" fill="#4a3e2c"/>' +
             r.s.map(building).join("") + "</svg>" + '<div class="k01-names">' + r.s.map(function(x){ return '<button type="button" data-k10="' + x.k + '">' + esc(NAME[x.k]) + (x.built ? "" : " (building)") + (x.dmg ? " (damaged)" : "") + "</button>"; }).join("") + "</div>") + "</div>";
@@ -104460,7 +104629,7 @@ W.HELENA_JOIN = { linkFor:linkFor, list:listVeil, remembered:function(){ return 
     var cs = chars(); if(!byId(pat) && cs.length) pat = cs[0].id;
     var c = byId(pat), ps = c ? problems(c.id) : [], n = price(), mine = c ? may(c.id) : false, caps = c ? (+c.caps || 0) : 0;
     var di = 0, ai = 0;
-    el.innerHTML = '<div class="k07-h">' + (plain() ? "" : CROSS) + "<b>The clinic</b><button type=\"button\" data-k07=\"x\" aria-label=\"Close\">×</button></div>" +
+    el.innerHTML = '<div class="k07-h">' + (plain() ? "" : CROSS) + "<b>The clinic</b><button type=\"button\" data-k07=\"x\" aria-label=\"Close\">×</button></div>" + (W.HELENA_STANDING ? W.HELENA_STANDING.line() : "") +
       '<label>Patient <select data-k07="pat">' + cs.map(function(x){ return '<option value="' + esc(x.id) + '"' + (String(x.id) === String(pat) ? " selected" : "") + ">" + esc(x.name || "unnamed") + " · " + (+x.caps || 0) + " caps</option>"; }).join("") + "</select></label>" +
       (!ps.length ? '<p class="k07-none">' + esc((c && c.name) || "This patient") + " has nothing for the Doctor: no open injury, disease or addiction.</p>" :
         '<ul class="k07-list">' + ps.map(function(p){
@@ -104549,7 +104718,7 @@ W.HELENA_JOIN = { linkFor:linkFor, list:listVeil, remembered:function(){ return 
     var el = $("k09-bar"); if(!el || el.hidden) return;
     var ds = drinks(), off = shut();
     if(pick && !ds.some(function(d){ return d.key === pick; })) pick = "";
-    el.innerHTML = '<div class="k09-h">' + (plain() ? "" : GLASS) + '<b>The bar</b><button type="button" data-k09="x" aria-label="Close">×</button></div>' +
+    el.innerHTML = '<div class="k09-h">' + (plain() ? "" : GLASS) + '<b>The bar</b><button type="button" data-k09="x" aria-label="Close">×</button></div>' + (W.HELENA_STANDING ? W.HELENA_STANDING.line() : "") +
       '<div class="k09-sec">Drinks <small>the town’s own rows, at the counter’s rate</small></div>' +
       (ds.length ? '<div class="k09-menu">' + ds.map(function(d){ return '<button type="button" class="k09-card' + (d.key === pick ? " k09-on" : "") + '" data-k09="d:' + esc(d.key) + '" aria-pressed="' + (d.key === pick) + '">' +
         '<span class="k09-nm">' + esc(d.name) + '</span><span class="k09-pr">' + (d.caps != null ? d.caps + " caps" : "") + "</span></button>"; }).join("") + "</div>" : '<p class="k09-none">No drinks are on the town’s list.</p>') +
@@ -104598,6 +104767,45 @@ W.HELENA_JOIN = { linkFor:linkFor, list:listVeil, remembered:function(){ return 
   }
   setInterval(function(){ safe(door); }, 1000);
   W.HELENA_BAR = { open:function(){ safe(open); }, drinks:function(){ return safe(drinks) || []; } };
+})();
+</script>
+<script data-suite="cinder-zk14-standing">/* K-14 · REPUTATION IN TOWN (THE HELENA BIBLE, Book K, W7; taken early 2026-12-10, night shift, R.390).  SHOW.
+   "The party's standing with a settlement shows as a sign on the gate and a line in every shop: prices and greetings follow what the
+   Guide gives reputation."
+   - The sign: a gate with a board at the head of each settlement's street (K-01's, the Camp's Settlements card), with the standing's
+     word, its number and its colour.
+   - The line: at the Trader, in the clinic and in the bar, while the party is in a town that has a settlement record: the town, the
+     standing, and what the Guide's rank gives (HELENA_SETTLE.RANKS, word for word as the settlement's own card prints it, with its page).
+   - Prices: the table's rates (80% and 45%) are the merchant's own and are not touched here (R.449).
+   - It reads tools.settlements and the party's place; it writes nothing.  Wrapped.
+   window.HELENA_STANDING = { here() -> { name, rank, word, says, cite } | null, line() -> html, sign(t) -> html } */
+(function(){
+  "use strict";
+  var W = window, D = document, TINT = ["#b5332b", "#c0702a", "#8a8170", "#5e8f3a", "#2f7f8a", "#c9a227"];
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function key(s){ return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
+  function of(t){ var S = W.HELENA_SETTLE, r = Math.max(0, Math.min(5, Math.round(+t.rank) || 0)), R = S && S.RANKS ? S.RANKS[r] : null; return R ? { name:String(t.name || "The settlement"), rank:r, word:R.name, says:R.says, cite:S.CITE && S.CITE.rank || "" } : null; }
+  function here(){
+    var p = W.HELENA_TRAVEL ? W.HELENA_TRAVEL.place() : null; if(!p || p.where === "road" || !p.town) return null;
+    var k = key(p.town), hit = (W.HELENA_SETTLE.list() || []).filter(function(t){ return t && key(t.name) === k; })[0]; return hit ? of(hit) : null;
+  }
+  function line(){ var h = here(); if(!h) return ""; return '<div class="k14-line" style="--k14:' + TINT[h.rank] + '"><b>' + esc(h.name) + ": " + esc(h.word) + " (" + h.rank + ")</b> " + esc(h.says) + (h.cite ? " <small>(" + esc(h.cite) + ")</small>" : "") + "</div>"; }
+  function sign(t){
+    var s = of(t); if(!s) return "";
+    return '<span class="k14-gate" style="--k14:' + TINT[s.rank] + '" title="' + esc(s.says + (s.cite ? " (" + s.cite + ")" : "")) + '"><svg viewBox="0 0 24 20" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="3" width="3" height="17" fill="#6a5a3e"/><rect x="20" y="3" width="3" height="17" fill="#6a5a3e"/><rect x="0" y="1" width="24" height="3" fill="#7a6a4a"/><rect x="5" y="6" width="14" height="7" fill="' + TINT[s.rank] + '"/><rect x="7" y="4" width="1" height="2" fill="#c9b98a"/><rect x="16" y="4" width="1" height="2" fill="#c9b98a"/></svg>' + esc(s.word) + " (" + s.rank + ")</span>";
+  }
+  /* the Trader: one line over the counter's room, changed only when its words change */
+  function trader(){
+    var room = D.getElementById("tr-room"), el = D.getElementById("k14-trader"), h = room ? safe(line) || "" : "";
+    if(!h){ if(el) el.remove(); return; }
+    if(!el){ el = D.createElement("div"); el.id = "k14-trader"; }
+    var at = D.getElementById("k02-counter"); if(!at || at.parentNode !== room.parentNode) at = room;
+    if(el.nextSibling !== at) at.parentNode.insertBefore(el, at);
+    if(el.k14 !== h){ el.k14 = h; el.innerHTML = h; }
+  }
+  setInterval(function(){ safe(trader); }, 900);
+  W.HELENA_STANDING = { here:function(){ return safe(here); }, line:function(){ return safe(line) || ""; }, sign:function(t){ return safe(function(){ return sign(t); }) || ""; } };
 })();
 </script>
 <script data-suite="cinder-zk17-needs">/* K-17 SETTLEMENT NEEDS (THE HELENA BIBLE, W2, Book K; taken from the shelf 2026-12-01, night shift).  SHOW.
@@ -107782,6 +107990,208 @@ W.HELENA_JOIN = { linkFor:linkFor, list:listVeil, remembered:function(){ return 
   setInterval(function(){ paint(false); }, 1500);
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ paint(true); }); else paint(true);
   window.CINDER_QUICK = { paint:paint };
+})();
+</script>
+<script data-suite="cinder-zo05-track">/* O-05 · TRACKED QUEST (THE HELENA BIBLE, Book O, W7; taken early 2026-12-10, night shift, R.390).  SHOW, with one small saved field.
+   "One quest can be tracked: its next step shows in a corner of every device."
+   - Each open quest's card in the Journal has Track (the Overseer's in a room, anyone's alone).  One at a time; Track again stops it.
+   - Every device shows a small tab in the bottom right: the quest's name and its next milestone not yet reached.  A tap opens the Journal.
+     Its × puts it away on this device until the step changes.  It is not shown on Cinder's Fight tab, over an open window, or
+     where a panel of the page already stands in that corner.
+   - SAVED: tools.track = { q:"<quest id>" }, optional, absent on every old save (nothing tracked).  GM_OWNED.  A quest that is done, dropped
+     or gone shows nothing (R.450).
+   - Words only, so #plain keeps it.  Wrapped.   window.HELENA_TRACK = { id(), set(questId), now() -> { id, name, step, left } | null } */
+(function(){
+  "use strict";
+  var W = window, D = document, SLICE = "track", away = "", sig = "";
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function T(){ return W.SUITE_TOOLS || null; }
+  function id(){ var t = safe(function(){ return T().get(SLICE); }); return t && typeof t.q === "string" ? t.q : ""; }
+  function quest(q){ var s = safe(function(){ return T().get("quests"); }), l = s && Array.isArray(s.list) ? s.list : []; return l.filter(function(x){ return x && x.id === q; })[0] || null; }
+  function may(){ return !!safe(function(){ return T().canWrite(SLICE); }); }
+  function now(){
+    var i = id(), q = i ? quest(i) : null; if(!q || q.status === "done" || q.status === "dropped") return null;
+    var ms = Array.isArray(q.milestones) ? q.milestones.filter(function(m){ return m && !m.done; }) : [];
+    return { id:i, name:String(q.name || "A quest").slice(0, 120), step:ms.length ? String(ms[0].text || "").slice(0, 200) : "", left:ms.length };
+  }
+  function set(q){
+    q = String(q || ""); if(!may()) return false;
+    var r = safe(function(){ return T().change(SLICE, function(old){ var o = old && typeof old === "object" ? JSON.parse(JSON.stringify(old)) : {}; o.q = o.q === q ? "" : q; return o; }); });
+    away = ""; paint(); return !(r && r.ok === false);
+  }
+  function fightTab(){ var l = D.getElementById("cinder-ov-bottom"), m = D.getElementById("fold-map"); return D.body.classList.contains("view-cinder") && [l, m].some(function(e){ return e && e.getClientRects().length && getComputedStyle(e).position === "fixed"; }); }
+  function covered(){ return [].some.call(D.querySelectorAll('[aria-modal="true"], dialog[open], #helena-title'), function(e){ return e.getClientRects().length > 0; }); }
+  /* a panel of the page's own already fixed in that corner (a phone's weapon panel on the Character tab): the tab leaves it the room */
+  function taken(){
+    var x = W.innerWidth - 40, y = W.innerHeight - (W.innerWidth <= 600 && D.body.classList.contains("view-cinder") ? 88 : 32);
+    return (D.elementsFromPoint ? D.elementsFromPoint(x, y) : []).some(function(e){
+      if(e.closest("#o05-track")) return false; var p = getComputedStyle(e).position, r; if(p !== "fixed" && p !== "sticky" || getComputedStyle(e).pointerEvents === "none") return false;
+      r = e.getBoundingClientRect(); return r.height < W.innerHeight * .8 && r.top > W.innerHeight * .3; });
+  }
+  function buttons(){
+    var i = id(), m = may();
+    [].forEach.call(D.querySelectorAll("[data-o05]"), function(b){ var on = b.getAttribute("data-o05") === i, t = on ? "Tracked" : "Track"; if(b.textContent !== t) b.textContent = t; if(b.getAttribute("aria-pressed") !== String(on)) b.setAttribute("aria-pressed", String(on)); if(b.hidden !== !m) b.hidden = !m; });
+  }
+  function paint(){
+    buttons();
+    var n = now(), el = D.getElementById("o05-track"), k = n ? n.id + "|" + n.step : "";
+    if(!n || k === away || fightTab() || covered() || taken()){ if(el) el.remove(); sig = ""; return; }
+    var s = JSON.stringify(n); if(el && s === sig) return; sig = s;
+    if(!el){ el = D.createElement("div"); el.id = "o05-track"; el.className = "o05"; el.setAttribute("role", "complementary"); el.setAttribute("aria-label", "Tracked quest");
+      el.addEventListener("click", function(e){ safe(function(){
+        if(e.target.closest("[data-o05x]")){ var c = now(); away = c ? c.id + "|" + c.step : ""; paint(); return; }
+        if(D.body.classList.contains("view-cinder")) W.CINDER.tab("journal"); else W.SUITE_SHELL.show("quests"); }); });
+      D.body.appendChild(el); }
+    el.innerHTML = '<button type="button" class="o05-go" title="Open the Journal"><b>' + esc(n.name) + "</b>" + (n.step ? "<span>" + esc(n.step) + "</span>" : "") + '</button><button type="button" class="o05-x" data-o05x aria-label="Put the tracked quest away on this device">×</button>';
+  }
+  D.addEventListener("click", function(e){ var b = e.target && e.target.closest ? e.target.closest("[data-o05]") : null; if(b) safe(function(){ set(b.getAttribute("data-o05")); }); });
+  safe(function(){ T().subscribe(SLICE, function(){ safe(paint); }); }); safe(function(){ T().subscribe("quests", function(){ setTimeout(function(){ safe(paint); }, 0); }); });
+  setInterval(function(){ safe(paint); }, 700);
+  W.HELENA_TRACK = { id:function(){ return safe(id) || ""; }, set:function(q){ return !!safe(function(){ return set(q); }); }, now:function(){ return safe(now); } };
+})();
+</script>
+<script data-suite="cinder-zo06-questdone">/* O-06 · QUEST COMPLETE (THE HELENA BIBLE, Book O, W7; taken early 2026-12-10, night shift, R.390).  SHOW.
+   "A banner, a stamp, the rewards handed out, a line in the Journal."
+   - When the Overseer's Complete is kept, the quest pane says its own line ("Quest done: ...", topic "quest", event "done"): every device
+     that hears it shows a banner with the quest's name, a COMPLETE stamp and what was handed out, in that line's own words.
+   - The rewards themselves (XP, caps, reputation, Luck), their one Undo and the Journal's line are the quest pane's, as they were; R-03's
+     fanfare is the sound.  Nothing here pays, writes or makes a sound.
+   - 5 seconds, or a tap; it never takes the keyboard.  A line older than 15 seconds (a rejoin, a replay) shows nothing.  Reduce motion:
+     no stamp movement.  #plain: no banner (the log's line says it).  Wrapped.
+   window.HELENA_QUESTDONE = { show(text) } */
+(function(){
+  "use strict";
+  var W = window, D = document, timer = null, seen = {};
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function plain(){ var f = W.HELENA_FEEL; return !!(f && f.plain) || D.documentElement.classList.contains("feel-plain"); }
+  function parse(t){
+    var m = /Quest done: ([\s\S]+)$/.exec(String(t || "")); if(!m) return null;
+    var p = m[1].split(" — "), name = p[0], rest = p.slice(1);
+    /* a quest whose own name has a dash: the rewards begin at the first part that reads as a payment */
+    while(rest.length > 1 && !/(\bXP\b|\bcaps\b)/.test(rest[0])) name += " — " + rest.shift();
+    var got = []; rest.forEach(function(x){ x.split("; ").forEach(function(y){ if(y && !/^no XP$/.test(y)) got.push(y); }); });
+    return { name:name, got:got };
+  }
+  function close(){ if(timer) clearTimeout(timer); timer = null; var e = D.getElementById("o06-done"); if(e) e.remove(); }
+  function show(text){
+    var q = parse(text); if(!q || plain()) return false;
+    close();
+    var el = D.createElement("div"); el.id = "o06-done"; el.className = "o06"; el.setAttribute("role", "status");
+    el.innerHTML = '<div class="o06-card"><div class="o06-h">Quest</div><div class="o06-n">' + esc(q.name) + '</div><div class="o06-stamp">Complete</div>' +
+      (q.got.length ? '<ul class="o06-got">' + q.got.map(function(g){ return "<li>" + esc(g) + "</li>"; }).join("") + "</ul>" : "") + "</div>";
+    el.addEventListener("click", close); D.body.appendChild(el); timer = setTimeout(close, 5000); return true;
+  }
+  function heard(ev){
+    var d = ev && ev.data; if(!d || ev.topic !== "quest" || (d.event !== "done" && d.event !== "done-owed")) return;
+    var at = ev.at || ev.ts || d.at, t = at ? new Date(at).getTime() : NaN; if(isFinite(t) && Math.abs(Date.now() - t) > 15000) return;
+    var k = String(d.quest) + "|" + d.text; if(seen[k] && Date.now() - seen[k] < 15000) return; seen[k] = Date.now();
+    show(d.text);
+  }
+  (function wait(n){ if(!safe(function(){ if(!W.HELENA_FEEL || typeof W.HELENA_FEEL.on !== "function") return false; W.HELENA_FEEL.on("*", function(ev){ safe(function(){ heard(ev); }); }); return true; }) && n < 40) setTimeout(function(){ wait(n + 1); }, 250); })(0);
+  W.HELENA_QUESTDONE = { show:function(t){ return !!safe(function(){ return show(t); }); } };
+})();
+</script>
+<script data-suite="cinder-zo07-repmeter">/* O-07 · REPUTATION, DRAWN (THE HELENA BIBLE, Book O, W7; taken early 2026-12-10, night shift, R.390).  SHOW.
+   "Each faction and settlement's standing as a labelled meter with what each level gives, in the Guide's words (p.v)."
+   - A meter of six steps, 0 to 5, with the Guide's word for each.  In the Journal's Reputation fold: one for each faction, every character
+     standing at their own rank by initial, and one for each settlement with the party on it.  On Cinder's sheet (Reputation): the
+     open character's own.
+   - What a level gives: for a faction, the change to a test's Difficulty (HELENA_CHAR.repDiff, Guide p.v); for a settlement, the Guide's
+     own line for that rank (HELENA_SETTLE.RANKS, p.cclxxix).  Tap a step to read what it gives; the standing held is shown first.
+   - It reads; the ranks are set where they were.  Words and boxes, so #plain keeps it.  Redrawn only when its words change (Z083).  Wrapped.
+   window.HELENA_REPMETER = { bar(rank, o) -> html, sheet(c) -> html, factions(c), towns() } */
+(function(){
+  "use strict";
+  var W = window, D = document, TINT = ["#b5332b", "#c0702a", "#8a8170", "#5e8f3a", "#2f7f8a", "#c9a227"];
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function C(){ return W.HELENA_CHAR; }
+  function chars(){ return (safe(function(){ return W.SUITE_STATE.get().chars; }) || []).filter(function(c){ return c && c.name; }); }
+  function raw(){ return safe(function(){ return W.SUITE_TOOLS.get("reputation"); }); }
+  function factions(c){ return safe(function(){ return C().repFor(c || {}, raw()); }) || []; }
+  function towns(){ return (safe(function(){ return W.HELENA_SETTLE.list(); }) || []).filter(function(t){ return t && t.id; }); }
+  function fWords(){ return C().REP_STANDING; }
+  function fGives(r){ var n = C().repDiff({ rank:r, name:"" }).n; return (n < 0 ? "−" + (-n) : "+" + n) + " Difficulty on a test against them (Guide p.v)"; }
+  function tWords(){ return W.HELENA_SETTLE.RANKS.map(function(r){ return r.name; }); }
+  function tGives(r){ return W.HELENA_SETTLE.RANKS[r].says + " (" + W.HELENA_SETTLE.CITE.rank + ")"; }
+  /* o = { kind:"f"|"t", who:{ rank:[initials] }, from } */
+  function bar(rank, o){
+    o = o || {}; var words = o.kind === "t" ? tWords() : fWords(), who = o.who || {};
+    return '<div class="o07-bar" data-o07k="' + (o.kind === "t" ? "t" : "f") + '">' + words.map(function(w, r){
+      var on = rank != null && r === rank, names = who[r] || [];
+      return '<button type="button" class="o07-s' + (on || names.length ? " on" : "") + '" data-o07r="' + r + '" style="--o07:' + TINT[r] + '" aria-label="' + esc(r + " " + w + (names.length ? ": " + names.map(function(n){ return n.name; }).join(", ") : on ? ", held now" : "")) + '"><i>' + (names.length ? names.map(function(n){ return esc(n.i); }).join(" ") : on ? "●" : r) + "</i><span>" + esc(w) + "</span></button>"; }).join("") + "</div>";
+  }
+  function give(kind, r){ return safe(function(){ return kind === "t" ? tWords()[r] + ": " + tGives(r) : fWords()[r] + ": " + fGives(r); }) || ""; }
+  function row(name, rank, o, r0){ return '<div class="o07-row"><b>' + esc(name || "unnamed") + "</b>" + bar(rank, o) + '<div class="o07-gives" aria-live="polite">' + esc(give(o.kind, r0)) + "</div></div>"; }
+  function initials(list){ var n = {}; return list.map(function(c){ var p = String(c.name).trim().split(/\s+/), i = p[0].charAt(0).toUpperCase(); n[i] = (n[i] || 0) + 1; return { name:c.name, i:n[i] > 1 ? String(c.name).trim().slice(0, 2) : i, c:c }; }); }
+  function sheet(c){ return factions(c).map(function(f){ return row(f.name, f.rank, { kind:"f" }, f.rank); }).join(""); }
+  function all(){
+    var who = initials(chars()), list = factions(null), h = "";
+    list.forEach(function(f){ var at = {}, count = {}, top = f.rank;
+      who.forEach(function(w){ var r = null; factions(w.c).forEach(function(x){ if(x.id === f.id) r = x.rank; }); if(r == null) return; (at[r] = at[r] || []).push(w); count[r] = (count[r] || 0) + 1; });
+      Object.keys(count).forEach(function(r){ if(!count[top] || count[r] > count[top]) top = +r; });
+      h += row(f.name, who.length ? null : f.rank, { kind:"f", who:at }, top); });
+    towns().forEach(function(t){ var r = Math.max(0, Math.min(5, Math.round(+t.rank) || 0)); h += row(t.name, r, { kind:"t" }, r); });
+    return h;
+  }
+  function journal(){
+    var list = D.getElementById("qs-rep-list"), el = D.getElementById("o07-all"); if(!list) return;
+    var h = all(); if(!h){ if(el) el.remove(); return; }
+    if(!el){ el = D.createElement("div"); el.id = "o07-all"; el.className = "o07-all"; }
+    if(el.nextSibling !== list) list.parentNode.insertBefore(el, list);
+    if(el.o07 !== h){ el.o07 = h; el.innerHTML = h; }
+  }
+  D.addEventListener("click", function(e){ var b = e.target && e.target.closest ? e.target.closest("[data-o07r]") : null; if(!b) return;
+    safe(function(){ var g = b.closest(".o07-row").querySelector(".o07-gives"); g.textContent = give(b.parentNode.getAttribute("data-o07k"), +b.getAttribute("data-o07r")); }); });
+  setInterval(function(){ safe(journal); }, 900);
+  W.HELENA_REPMETER = { bar:function(r, o){ return safe(function(){ return bar(r, o); }) || ""; }, sheet:function(c){ return safe(function(){ return sheet(c); }) || ""; }, factions:function(c){ return factions(c); }, towns:towns, tint:TINT };
+})();
+</script>
+<script data-suite="cinder-zo08-repmoves">/* O-08 · REPUTATION MOVES (THE HELENA BIBLE, Book O, W7; taken early 2026-12-10, night shift, R.390).  SHOW.
+   "When standing changes, every device sees 'The town will remember that' with the meter moving."
+   - Each device watches the standings it already holds (each character's rank with each faction, each settlement's rank) and, when one
+     moves, shows a card: "<name> will remember that.", who moved, and O-07's meter stepping from the old rank to the new.  Several
+     characters moved at once by one quest are one card per faction; cards wait their turn, and wait for O-06's banner.
+   - Never on a load, a join, a switch of saves, a new character or a new faction: those only set what "before" is.  More than 12 moves at
+     once is a restored table, not a deed, and shows nothing (R.451).
+   - 4 seconds, or a tap.  No sound.  Reduce motion: the meter shows the new rank at once.  #plain: no card.  Nothing saved, nothing sent.
+     Wrapped.   window.HELENA_REPMOVES = { show(card) } */
+(function(){
+  "use strict";
+  var W = window, D = document, was = null, calm = Date.now() + 3000, queue = [], up = null;
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function plain(){ var f = W.HELENA_FEEL; return !!(f && f.plain) || D.documentElement.classList.contains("feel-plain"); }
+  function still(){ return D.documentElement.classList.contains("feel-still") || !!safe(function(){ return W.matchMedia("(prefers-reduced-motion: reduce)").matches; }); }
+  function read(){
+    var M = W.HELENA_REPMETER, o = {}; if(!M) return null;
+    (safe(function(){ return W.SUITE_STATE.get().chars; }) || []).forEach(function(c){ if(c && c.id && c.name) M.factions(c).forEach(function(f){ o["f|" + f.id + "|" + c.id] = { k:"f", g:f.id, name:f.name, who:c.name, r:f.rank }; }); });
+    M.towns().forEach(function(t){ o["t|" + t.id] = { k:"t", g:t.id, name:t.name, who:"", r:Math.max(0, Math.min(5, Math.round(+t.rank) || 0)) }; });
+    return o;
+  }
+  function watch(){
+    var now = read(); if(!now) return;
+    if(!was || Date.now() < calm){ was = now; return; }
+    var moved = Object.keys(now).filter(function(k){ return was[k] && was[k].r !== now[k].r; }), cards = {};
+    if(moved.length && moved.length <= 12) moved.forEach(function(k){ var a = was[k], b = now[k], g = b.k + "|" + b.g + "|" + a.r + "|" + b.r, c = cards[g] || (cards[g] = { k:b.k, name:b.name, from:a.r, to:b.r, who:[] }); if(b.who) c.who.push(b.who); });
+    was = now; Object.keys(cards).forEach(function(g){ if(queue.length < 6) queue.push(cards[g]); });
+  }
+  function close(){ if(up){ clearTimeout(up.t); clearTimeout(up.m); up.el.remove(); up = null; } }
+  function show(c){
+    if(plain()) return false; close();
+    var M = W.HELENA_REPMETER, words = c.k === "t" ? W.HELENA_SETTLE.RANKS.map(function(r){ return r.name; }) : W.HELENA_CHAR.REP_STANDING, el = D.createElement("div"), s = still();
+    el.id = "o08-move"; el.className = "o08"; el.setAttribute("role", "status");
+    el.innerHTML = '<div class="o08-card ' + (c.to > c.from ? "o08-up" : "o08-down") + '"><b>' + esc(c.name || "They") + " will remember that.</b><div>" + (c.who.length ? esc(c.who.join(", ")) + ": " : "") + esc(words[c.from]) + " → " + esc(words[c.to]) + '</div><div class="o08-m" aria-hidden="true">' + M.bar(s ? c.to : c.from, { kind:c.k }) + "</div></div>";
+    el.addEventListener("click", close); D.body.appendChild(el);
+    up = { el:el, t:setTimeout(close, 4000), m:s ? 0 : setTimeout(function(){ safe(function(){ el.querySelector(".o08-m").innerHTML = M.bar(c.to, { kind:c.k }); el.querySelector(".o08-m .on").classList.add("o08-land"); }); }, 900) };
+    return true;
+  }
+  function tick(){ watch(); if(queue.length && !up && !D.getElementById("o06-done")) show(queue.shift()); }
+  safe(function(){ W.SUITE_STATE.onScope(function(){ was = null; queue = []; calm = Date.now() + 3000; }); });
+  setInterval(function(){ safe(tick); }, 600);
+  W.HELENA_REPMOVES = { show:function(c){ return !!safe(function(){ return show(c); }); } };
 })();
 </script>
 <script data-suite="cinder-zo18-chronicle">/* O-18 · EXPORT THE CHRONICLE (THE HELENA BIBLE, Book O, Shelf; built 2026-12-06, night shift).  SHOW.
@@ -113053,6 +113463,7 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
   /* Z079 C7 (12-09): the first ship after 11-29 carries the whole backlog, the things a player sees first at the top.  A new id,
      so every device shows it once per session as before. */
   var RELEASE = { id:"ship-2026-12-10", name:"New since the last game", lines:[
+    "Fixed: your standing with a faction changes a test's Difficulty again. Standings are meters in the Journal, in town and in the shops, and everyone sees one move. The Overseer can track a quest, and a finished quest gets its stamp. Sheet menu › Character card saves a picture of your character.",
     "Perk cards have a picture, their rule and their page, and one glows while it applies.",
     "The repeating blip in a room is gone (it was the turn card and the log replaying their sounds). A power-armour token no longer turns to stripes on a browser that guards its canvas.",
     "The band at the top of the Character tab is gone: the Simple view, the Simple / Standard / Full switch, the status line and the stat dials.",
