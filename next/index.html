@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helena Suite — Fallout 2d20 table tools</title>
-<script data-suite="build">window.SUITE_BUILD={id:"aa6606c8",at:"2026-12-10 10:06 UTC"};</script>
+<script data-suite="build">window.SUITE_BUILD={id:"8dc6f99e",at:"2026-12-11 09:04 UTC"};</script>
 <!-- Built by build-suite.js. Do not hand-edit: change the file under src/ (or the
      zone map generator in its own folder) and re-run `node build-suite.js`. -->
 <style>
@@ -10154,7 +10154,7 @@ html.s055-nopull, html.s055-nopull body{ overscroll-behavior-y:contain; }
 <header class="suite-bar" role="tablist" aria-label="Modes">
   <div class="suite-brand"><b>Helena Suite</b><span>Alt+1&hellip;9, Alt+0 to switch</span></div>
   <!-- Z037 H: the room (a button to the rail's Table box), Rejoin while Solo, and this page's build -->
-  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-10 10:06 UTC">aa6606c8</small></div>
+  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-11 09:04 UTC">8dc6f99e</small></div>
     <button class="suite-mode" role="tab" id="mode-suite-fight" data-mode="fight" aria-controls="suite-stage" aria-selected="true">Fight<small>Turn order</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-map" data-mode="map" aria-controls="suite-stage" aria-selected="false">Maps<small>The zone map</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-enc" data-mode="enc" aria-controls="suite-stage" aria-selected="false">Encounter<small>Encounter builder, stat blocks</small></button>
@@ -95649,7 +95649,7 @@ last = get(); follow();
         el.removeAttribute("data-sig"); paint(); });
       el.addEventListener("click", function(e){ if(e.target && e.target.id === "b13-go") run(); }); }
     if(el.parentNode !== host.parentNode) host.parentNode.insertBefore(el, host.id === "tt-note" ? host : host.nextSibling);
-    if(el.getAttribute("data-sig") === sig || el.contains(D.activeElement)) return; el.setAttribute("data-sig", sig);
+    var ae = D.activeElement; if(el.getAttribute("data-sig") === sig || (ae && el.contains(ae) && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))) return; el.setAttribute("data-sig", sig);   /* only typing holds the strip (test night 12-11) */
     var canNow = row.reach && !b.flee, M = W.HELENA_BEHAVE ? W.HELENA_BEHAVE.MODES : null;
     var fights = M ? ' <label class="b13-m">Fights: <select id="b13-m" aria-label="How it fights">' + Object.keys(M).map(function(k){ return '<option value="' + k + '"' + ((b.mode || "") === k ? " selected" : "") + ">" + esc(M[k]) + "</option>"; }).join("") + "</select></label>" : "";
     if(b.flee){ el.innerHTML = '<b class="b13-h">' + esc(b.name) + ":</b> " + fights + ' <small class="b13-why">' + esc(b.how) + "</small>"; return; }
@@ -97004,7 +97004,7 @@ last = get(); follow();
     if(el.getAttribute("data-s") === String(v)) return; el.setAttribute("data-s", String(v));
     el.innerHTML = '<div class="zs-row"><div class="zs-lab"><b>Gore</b><span class="zs-hint">A small splash on a hit.</span></div><div class="zs-ctl"><button type="button" class="zs-switch" data-c14="1" role="switch" aria-checked="' + v + '" aria-label="Gore"><span class="zs-knob"></span><span class="zs-sw-word">' + (v ? "On" : "Off") + "</span></button></div></div>";
   }
-  (function hook(n){ var f = F(); if(!f || !f.painters || typeof f.on !== "function"){ if(n < 60) setTimeout(function(){ hook(n + 1); }, 250); return; } f.painters.c14_splash = splash; f.on("roll", function(ev){ safe(function(){ onRoll(ev); }); }); f.on("turn", function(ev){ safe(function(){ onTurn(ev); }); }); })(0);
+  (function hook(n){ safe(function(){ var f = F(); if(!f || !f.painters || typeof f.on !== "function"){ if(n < 60) setTimeout(function(){ hook(n + 1); }, 250); return; } f.painters.c14_splash = splash; f.on("roll", function(ev){ safe(function(){ onRoll(ev); }); }); f.on("turn", function(ev){ safe(function(){ onTurn(ev); }); }); }); })(0);
   setInterval(function(){ safe(look); safe(row); }, 600);
   W.HELENA_SHOTS = { fired:function(x){ return safe(function(){ return fired(x); }) || { slow:false }; }, marks:function(){ return { brass:brass.length, scorch:scorch.length }; }, clear:clear };
 })();
@@ -107496,7 +107496,7 @@ W.HELENA_JOIN = { linkFor:linkFor, list:listVeil, remembered:function(){ return 
     var after = D.getElementById("m09-ask") || D.getElementById("m01-desk");
     if(after && after.parentNode === host)W.HELENA_SLOT.after(el, after); else if(el.parentNode !== host) host.insertBefore(el, host.firstChild);
     var cs = chars(), s = JSON.stringify([cs.map(function(c){ return [c.id, c.name, c.xp]; }), !!last, said]);
-    if(s === sig || el.contains(D.activeElement)) return; sig = s;
+    var ae = D.activeElement; if(s === sig || (ae && el.contains(ae) && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))) return; sig = s;   /* only typing holds the block; a clicked button keeps focus in Chrome (test night 12-11) */
     var n = D.getElementById("m13-n"), w = D.getElementById("m13-why"), nv = n ? n.value : "", wv = w ? w.value : "";
     el.innerHTML = '<h3 class="m13-h">XP and milestones</h3><div class="m13-who">' + cs.map(function(c){ return '<label><input type="checkbox" data-m13ch="' + esc(c.id) + '"' + (pick[c.id] ? " checked" : "") + "> " + esc(c.name) + ' <small>' + (+c.xp || 0) + (nextOf(c) ? " / " + nextOf(c) : "") + " XP</small></label>"; }).join("") + "</div>" +
       '<div class="m13-form"><label>XP <input id="m13-n" type="number" min="1" max="9999" inputmode="numeric" value="' + esc(nv) + '"></label><label class="m13-why">Reason <input id="m13-why" maxlength="80" placeholder="Cleared the foundry" value="' + esc(wv) + '"></label>' +
@@ -107590,7 +107590,17 @@ W.HELENA_JOIN = { linkFor:linkFor, list:listVeil, remembered:function(){ return 
         else if(k === "clear"){ clear(false); } else if(k === "clearall"){ clear(true); } else tool = k;
         sig = ""; safe(paint); });
       D.body.appendChild(bar); }
-    bar.style.left = Math.round(r.left + 6) + "px"; bar.style.top = Math.round(Math.min(r.bottom, innerHeight - 60) - 50) + "px";   /* clear of a phone's bottom bar */
+    /* clear of a phone's bottom bar, by the bar's own height (it wraps to two or three rows on a phone) and above S-06's tabs and
+       turn row where they show (test night 12-11: in Classic at 390 Done fell under the tabs and off the screen) */
+    var fl = innerHeight - 60; ["s06-row", "s06-bar"].forEach(function(id){ var x = D.getElementById(id); if(x && x.getClientRects().length){ var t = x.getBoundingClientRect().top - 6; if(t > 0 && t < fl) fl = t; } });
+    /* one row (a desktop): inside the map's foot, as built.  Two or three rows (a phone): under the map if there is room, else over
+       it, so the bar never covers a small map; inside its foot only when neither fits. */
+    var bh = bar.offsetHeight || 50, top;
+    if(bh <= 60) top = Math.min(r.bottom, fl) - bh;
+    else if(r.bottom + 4 + bh <= fl) top = r.bottom + 4;
+    else if(r.top - 4 - bh >= 90) top = r.top - 4 - bh;
+    else top = Math.min(r.bottom, fl) - bh;
+    bar.style.left = Math.round(r.left + 6) + "px"; bar.style.top = Math.round(Math.max(4, top)) + "px";
     var s = [tool, pin, marks.some(function(m){ return m.mine; }), isGM()].join("|");
     if(bar.getAttribute("data-s") === s) return; bar.setAttribute("data-s", s);
     if(!tool){ bar.innerHTML = '<button type="button" data-m14="open" title="Draw on the map for everyone (M-14)">✎ Draw</button>'; return; }
@@ -108899,8 +108909,11 @@ W.HELENA_JOIN = { linkFor:linkFor, list:listVeil, remembered:function(){ return 
   function fightTab(){ var l = D.getElementById("cinder-ov-bottom"), m = D.getElementById("fold-map"); return D.body.classList.contains("view-cinder") && [l, m].some(function(e){ return e && e.getClientRects().length && getComputedStyle(e).position === "fixed"; }); }
   function covered(){ return [].some.call(D.querySelectorAll('[aria-modal="true"], dialog[open], #helena-title'), function(e){ return e.getClientRects().length > 0; }); }
   /* a panel of the page's own already fixed in that corner (a phone's weapon panel on the Character tab): the tab leaves it the room */
+  /* S-06's bottom bars on a phone (the tabs in Classic, the turn's row in both views): the tab stands above them (test night 12-11:
+     it hid behind them on every phone) */
+  function lift(){ var b = 0; ["s06-bar", "s06-row"].forEach(function(i){ var e = D.getElementById(i); if(e && e.getClientRects().length){ var t = e.getBoundingClientRect().top; if(t > W.innerHeight * .5) b = Math.max(b, Math.round(W.innerHeight - t)); } }); return b; }
   function taken(){
-    var x = W.innerWidth - 40, y = W.innerHeight - (W.innerWidth <= 600 && D.body.classList.contains("view-cinder") ? 88 : 32);
+    var L = lift(), x = W.innerWidth - 40, y = L ? W.innerHeight - L - 24 : W.innerHeight - (W.innerWidth <= 600 && D.body.classList.contains("view-cinder") ? 88 : 32);
     return (D.elementsFromPoint ? D.elementsFromPoint(x, y) : []).some(function(e){
       if(e.closest("#o05-track")) return false; var p = getComputedStyle(e).position, r; if(p !== "fixed" && p !== "sticky" || getComputedStyle(e).pointerEvents === "none") return false;
       r = e.getBoundingClientRect(); return r.height < W.innerHeight * .8 && r.top > W.innerHeight * .3; });
@@ -108913,12 +108926,13 @@ W.HELENA_JOIN = { linkFor:linkFor, list:listVeil, remembered:function(){ return 
     buttons();
     var n = now(), el = D.getElementById("o05-track"), k = n ? n.id + "|" + n.step : "";
     if(!n || k === away || fightTab() || covered() || taken()){ if(el) el.remove(); sig = ""; return; }
+    var L = lift(), bot = L ? (L + 8) + "px" : ""; if(el && el.style.bottom !== bot) el.style.bottom = bot;
     var s = JSON.stringify(n); if(el && s === sig) return; sig = s;
     if(!el){ el = D.createElement("div"); el.id = "o05-track"; el.className = "o05"; el.setAttribute("role", "complementary"); el.setAttribute("aria-label", "Tracked quest");
       el.addEventListener("click", function(e){ safe(function(){
         if(e.target.closest("[data-o05x]")){ var c = now(); away = c ? c.id + "|" + c.step : ""; paint(); return; }
         if(D.body.classList.contains("view-cinder")) W.CINDER.tab("journal"); else W.SUITE_SHELL.show("quests"); }); });
-      D.body.appendChild(el); }
+      D.body.appendChild(el); el.style.bottom = bot; }
     el.innerHTML = '<button type="button" class="o05-go" title="Open the Journal"><b>' + esc(n.name) + "</b>" + (n.step ? "<span>" + esc(n.step) + "</span>" : "") + '</button><button type="button" class="o05-x" data-o05x aria-label="Put the tracked quest away on this device">×</button>';
   }
   D.addEventListener("click", function(e){ var b = e.target && e.target.closest ? e.target.closest("[data-o05]") : null; if(b) safe(function(){ set(b.getAttribute("data-o05")); }); });
@@ -112740,7 +112754,7 @@ show("display"); veil.hidden = true;
     el.innerHTML = '<div class="zs-row"><div class="zs-lab"><b>Frame style</b></div><div class="zs-ctl s01-pick" role="group" aria-label="Frame style">' + ST.map(function(x){ return '<button type="button" data-s01="' + x[0] + '" aria-pressed="' + (x[0] === s) + '"><i class="s01-i s01-i-' + x[0] + '"></i>' + x[1] + "</button>"; }).join("") + "</div></div>" +
       '<div class="zs-row"><div class="zs-lab"><b>Screen glass</b><span class="zs-hint">An old screen\'s curve and lines, over everything.</span></div><div class="zs-ctl"><button type="button" class="zs-switch" data-s02="1" role="switch" aria-checked="' + g + '" aria-label="Screen glass"><span class="zs-knob"></span><span class="zs-sw-word">' + (g ? "On" : "Off") + "</span></button></div></div>";
   }
-  (function hook(n){ var f = F(); if(!f || !f.onPrefs){ if(n < 60) setTimeout(function(){ hook(n + 1); }, 250); return; } f.onPrefs(function(){ safe(apply); }); safe(apply); })(0);
+  (function hook(n){ safe(function(){ var f = F(); if(!f || !f.onPrefs){ if(n < 60) setTimeout(function(){ hook(n + 1); }, 250); return; } f.onPrefs(function(){ safe(apply); }); safe(apply); }); })(0);
   setInterval(function(){ safe(rows); }, 900);
   W.HELENA_FRAMESTYLE = { style:style, glass:glass };
 })();
@@ -114551,7 +114565,9 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
   function safe(fn){ try{ return fn(); }catch(e){ return null; } }
   function rollLine(){
     var s = D.getElementById("gp-s6"); if(!s) return "";
-    var t = String(s.innerText || "").replace(/\s+/g, " ").trim();
+    var t = String(s.innerText || ""), help = s.querySelector(".t12-help");   /* T-12's new-player note is not the roll (test night 12-11) */
+    if(help && help.innerText) t = t.replace(help.innerText, " ");
+    t = t.replace(/\s+/g, " ").trim();
     t = t.replace(/^\d+\s*RESOLUTION\s*/i, "").replace(/\s*Ask the Overseer about this roll\s*/i, " ").replace(/\s*ANOTHER TEST.*$/i, "");
     return t.slice(0, 300);
   }
@@ -115151,7 +115167,8 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
   /* ================================================================ U-12: what's new */
   /* Z079 C7 (12-09): the first ship after 11-29 carries the whole backlog, the things a player sees first at the top.  A new id,
      so every device shows it once per session as before. */
-  var RELEASE = { id:"ship-2026-12-10", name:"New since the last game", lines:[
+  var RELEASE = { id:"ship-2026-12-11", name:"New since the last game", lines:[
+    "Fixed: when the Overseer gives XP, its line and Undo the last show at once; on a phone the map's drawing tools and the tracked quest stand clear of the bottom bars; asking the Overseer about a roll quotes the roll itself.",
     "The gambling tables have a cloth: your own dice lie on it as they fell, and everyone at the table sees who bet what.",
     "You can play from the keyboard: Tab shows a yellow ring, the arrows walk the map zone by zone, and Enter moves your token.",
     "On a tablet or a wide screen your sheet, in short, stands beside the map in a fight: health, conditions, and every skill ready to roll.",
@@ -115162,7 +115179,7 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
     "The Suite opens faster, above all on phones, and a phone left alone rests its battery. A won fight ends on CLEAR with the party's portraits. Settings › Feel › Captions for sounds says the important sounds in words.",
     "Fixed: on a phone the fight's map and turn order are in full sight. The dice tumble, shots leave brass and scorches, the last kill runs slow, and an injured limb shows on the token. The Overseer can bring rain, snow, dust or night to the map. Journal › Before the game lists what your character still needs.",
     "The Journal has a timeline, the story so far on one page, and a Search over quests, people, places and items. Save the map or a scene as a picture. The roll window names your perks that fit the roll, a legendary find is revealed line by line, and your XP box fills toward the next level.",
-    "Fixed: your standing with a faction changes a test's Difficulty again. Standings are meters in the Journal, in town and in the shops, and everyone sees one move. The Overseer can track a quest, and a finished quest gets its stamp. Sheet menu › Character card saves a picture of your character.",
+    "Fixed: your standing with a faction changes a test's Difficulty again. Standings are meters in the Journal, in town and in the shops, and everyone sees one move. The Overseer can mark one quest as tracked, and a finished quest gets its stamp. Sheet menu › Character card saves a picture of your character.",
     "Perk cards have a picture, their rule and their page, and one glows while it applies." ] };
   function whatsNew(force){
     if(plain()) return false;
