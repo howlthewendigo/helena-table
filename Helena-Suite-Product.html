@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helena Suite — Fallout 2d20 table tools</title>
-<script data-suite="build">window.SUITE_BUILD={id:"c4807086",at:"2026-12-21 07:59 UTC"};</script>
+<script data-suite="build">window.SUITE_BUILD={id:"f8f2e167",at:"2026-12-21 08:20 UTC"};</script>
 <!-- Built by build-suite.js. Do not hand-edit: change the file under src/ (or the
      zone map generator in its own folder) and re-run `node build-suite.js`. -->
 <style>
@@ -6285,6 +6285,57 @@ html.feel-plain .d0-win{ display:none !important; }
 .d18-turn{ display:block; width:100%; min-height:64px; margin-top:8px; font:inherit; font-size:var(--fs-xl); font-weight:700; border-radius:8px; border:2px solid #b8913f; background:#2a241d; color:#efe6d0; cursor:pointer; }
 @media (prefers-reduced-motion: reduce){ .d18-shake{ transform:none !important; } }
 </style>
+<style data-suite="cinder-zd19-password">/* D-19 · Hacking: the password (cinder-zd19-password.js) - a terminal of our own: eight words, the tries left, each try's likeness. */
+.d19-term{ margin:8px 0; padding:12px; border:2px solid #3f6a3a; border-radius:6px; background:#0d140c; color:#9fe08a; font-family:ui-monospace, "Courier New", monospace; }
+.d19-head{ margin:0 0 6px; font-size:var(--fs-sm); letter-spacing:.06em; opacity:.85; }
+.d19-left{ margin:0 0 10px; font-size:var(--fs-sm); }
+.d19-words{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
+.d19-word{ min-height:48px; font:inherit; font-size:var(--fs-lg); letter-spacing:.12em; border:2px solid #3f6a3a; border-radius:4px; background:#142313; color:#b9f0a4; cursor:pointer; }
+.d19-word:hover, .d19-word:focus-visible{ background:#24401f; outline:2px solid #9fe08a; outline-offset:1px; }
+.d19-word.tried{ opacity:.45; text-decoration:line-through; cursor:default; }
+.d19-log{ list-style:none; margin:10px 0 0; padding:0; font-size:var(--fs-sm); min-height:1.2em; }
+.d19-log li{ margin:2px 0; }
+</style>
+<style data-suite="cinder-zd20-bolts">/* D-20 · Repair: the bolts (cinder-zd20-bolts.js) - a plate of five bolts that light in an order, then take taps in that order. */
+.d20-plate{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:10px 0; padding:12px; border:2px solid #5a5f62; border-radius:6px; background:#2b2e30; }
+.d20-bolt{ position:relative; display:flex; align-items:center; justify-content:center; width:64px; height:64px; padding:0; border:3px solid transparent; border-radius:50%; background:#1d1f21; cursor:pointer; }
+.d20-bolt svg{ image-rendering:pixelated; display:block; }
+.d20-bolt[disabled]{ cursor:default; }
+.d20-bolt.lit{ border-color:#f2c14e; background:#5a4a1a; box-shadow:0 0 0 3px rgba(242,193,78,.35); }
+.d20-bolt.done{ border-color:#6fae5c; background:#1f3320; }
+.d20-bolt.done::after{ content:attr(data-n); position:absolute; right:-4px; bottom:-4px; min-width:22px; height:22px; border-radius:11px; background:#6fae5c; color:#10160e; font-size:var(--fs-sm); font-weight:700; line-height:22px; text-align:center; }
+.d20-bolt:focus-visible{ outline:2px solid #efe6d0; outline-offset:2px; }
+</style>
+<style data-suite="cinder-zd21-frame">/* D-21 · Power armor: the frame (cinder-zd21-frame.js) - the frame, three outlines, three plates to drag on, the pressure gauge. */
+.d21-stage{ position:relative; width:100%; max-width:340px; height:260px; margin:8px auto; border:2px solid #4a5054; border-radius:6px; background:#1a1c1e; touch-action:none; user-select:none; -webkit-user-select:none; }
+.d21-skel{ position:absolute; left:50%; top:4px; width:200px; height:200px; transform:translateX(-50%); image-rendering:pixelated; pointer-events:none; }
+.d21-out, .d21-plate{ position:absolute; width:56px; height:44px; margin:-22px 0 0 -28px; padding:0; border-radius:4px; }
+.d21-out{ border:2px dashed #c9a54a; background:rgba(201,165,74,.08); cursor:pointer; }
+.d21-out.seated{ border-style:solid; border-color:#6fae5c; }
+.d21-plate{ display:flex; align-items:center; justify-content:center; border:2px solid #b38a4a; background:#2a241d; cursor:grab; touch-action:none; z-index:2; }
+.d21-plate svg{ width:44px; height:32px; image-rendering:pixelated; pointer-events:none; }
+.d21-plate.sel{ outline:3px solid #f2c14e; outline-offset:2px; }
+.d21-plate.dragging{ cursor:grabbing; z-index:3; box-shadow:0 4px 12px rgba(0,0,0,.5); }
+.d21-plate.seated{ border-color:#6fae5c; background:#1f3320; cursor:default; }
+.d21-plate:focus-visible, .d21-out:focus-visible{ outline:2px solid #efe6d0; outline-offset:2px; }
+.d21-gauge{ display:flex; align-items:center; gap:8px; font-size:var(--fs-sm); }
+.d21-gauge i{ flex:1; height:12px; border:2px solid #7a5a34; border-radius:4px; background:#17140f; overflow:hidden; }
+.d21-gauge b{ display:block; height:100%; width:100%; background:#5aa0c8; }
+</style>
+<style data-suite="cinder-zd22-wires">/* D-22 · Robot repair: the wires (cinder-zd22-wires.js) - four wires, four shuffled sockets, the lines drawn between them. */
+.d22-board{ position:relative; display:flex; justify-content:space-between; gap:40px; margin:10px 0; padding:12px 16px; border:2px solid #4a5054; border-radius:6px; background:#1a1c1e; }
+.d22-lines{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.d22-col{ position:relative; display:flex; flex-direction:column; gap:10px; z-index:1; }
+.d22-wire, .d22-sock{ display:flex; align-items:center; gap:6px; min-width:64px; min-height:48px; padding:4px 10px; border:2px solid #5a5f62; border-radius:6px; background:#2b2e30; cursor:pointer; }
+.d22-wire svg, .d22-sock svg{ image-rendering:pixelated; }
+.d22-wire i{ display:block; width:18px; height:4px; background:#9aa3a8; }
+.d22-wire.sel{ outline:3px solid #f2c14e; outline-offset:2px; }
+.d22-wire.linked, .d22-sock.linked{ border-color:#6fae5c; cursor:default; }
+.d22-wire:focus-visible, .d22-sock:focus-visible{ outline:2px solid #efe6d0; outline-offset:2px; }
+</style>
+<style data-suite="cinder-zd23-stitch">/* D-23 · First aid: the stitch (cinder-zd23-stitch.js) - a patch of skin, the wound's line and its band, the needle's trace. */
+.d23-skin{ display:block; width:100%; max-width:420px; height:auto; margin:8px auto; border:2px solid #7a5a34; border-radius:6px; touch-action:none; user-select:none; -webkit-user-select:none; cursor:crosshair; }
+</style>
 <style data-suite="cinder-zd29-coreswap">/* D-29 · Fusion core swap (src/cinder-zd29-coreswap.js): the four steps and the core, in the Hands-on window's look */
 .d29-steps{ display:flex; gap:6px; justify-content:center; margin:6px 0; }
 .d29-s{ padding:2px 8px; border:1px solid #5a4a36; border-radius:6px; font-size:var(--fs-sm); color:#bfae8a; }
@@ -10328,7 +10379,7 @@ html.s055-nopull, html.s055-nopull body{ overscroll-behavior-y:contain; }
 <header class="suite-bar" role="tablist" aria-label="Modes">
   <div class="suite-brand"><b>Helena Suite</b><span>Alt+1&hellip;9, Alt+0 to switch</span></div>
   <!-- Z037 H: the room (a button to the rail's Table box), Rejoin while Solo, and this page's build -->
-  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-21 07:59 UTC">c4807086</small></div>
+  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-21 08:20 UTC">f8f2e167</small></div>
     <button class="suite-mode" role="tab" id="mode-suite-fight" data-mode="fight" aria-controls="suite-stage" aria-selected="true">Fight<small>Turn order</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-map" data-mode="map" aria-controls="suite-stage" aria-selected="false">Maps<small>The zone map</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-enc" data-mode="enc" aria-controls="suite-stage" aria-selected="false">Encounter<small>Encounter builder, stat blocks</small></button>
@@ -97084,6 +97135,762 @@ last = get(); follow();
   W.HELENA_TUMBLERS = { open:function(o){ return !!safe(function(){ return open(o); }); }, busy:function(){ return !!run; }, applyDiff:applyDiff };
 })();
 </script>
+<script data-suite="cinder-zd19-password">/* D-19 · HACKING: THE PASSWORD (THE HELENA BIBLE, Book D, W3; built 2026-12-21, night shift, after W4's list: R.477).  RULE, NR-309.
+   "Eight words, four tries; each try says how many letters sit in the right place. Same stakes as D-18."
+   - When: a test (not an attack) on the Science skill (hacking a terminal is a Science test), at the press of the roll's own Roll
+     (#gp-roll), once the difficulty is declared: the press is held and the password is offered ("Not a hack" lets the roll through,
+     changing nothing).  "Back to the roll" hands the drawer back; its later steps are the player's to press, as always.  Once per
+     test (a minute).  The same hold as D-18's tumblers (src/cinder-zd18-tumblers.js), for its own skill.
+   - The game: a terminal of our own; eight five-letter words, one of them the password.  Each try names a word; a wrong one says how
+     many of its letters sit in the right place.  Found in 1 to 3 tries: Perfect; on the 4th: Fair; not found: Fail (R.488).
+   - The stakes (D-18's), before the roll: Perfect presses the difficulty one lower (never under 0), Fail one higher (never over 5),
+     on the roll's own difficulty buttons (#gp-diffs).  Where this device may not press them, the result names the number to ask the
+     Overseer for.  The result goes to the room as one line (D-32 counts it).
+   - Its switch: Settings › House rules "Hands-on: the password (hacking)", NR-309, on by default (D1); and this device's Hands-on and
+     Always skip.  Under #plain no game.  Guide draft: zoe/outbox/GUIDE_DRAFTS/NR-309_PASSWORD.md.
+   Wrapped: its errors cannot stop a roll, a save or a join (any error lets the Roll through).
+   window.HELENA_PASSWORD = { open(o), busy(), applyDiff(n), likeness(a, b) } */
+(function(){
+  "use strict";
+  var W = window, D = document, TRIES = 4, played = null;
+  var POOL = ["CRATE","GRATE","STEEL","STALL","SPARK","SPORE","STORM","STONE","SHORE","SHARD","GUARD","GLARE","FLARE","FLASK","BLAST",
+    "BLADE","GRADE","TRADE","TRACE","TRACK","CRACK","CRANE","BRINE","BRAKE","SNAKE","SHAKE","SHALE","SCALE","SCARE","SCORE","SPORT",
+    "SHORT","SHIRT","SHIFT","DRIFT","DRAFT","CRAFT","GRAFT","GRANT","GIANT","PLANT","PLANE","PLATE","SLATE","STATE","SKATE","SKULL",
+    "SMELL","SHELL","SPELL"];
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function F(){ return W.HELENA_FEEL || null; }
+  function plain(){ var f = F(); return !!(f && f.plain) || D.documentElement.classList.contains("feel-plain"); }
+  function on(){ var H = W.HELENA_HOUSERULES; return !plain() && get("helena-hands") !== "off" && get("helena-hands-skip") !== "1" && !!(H && safe(function(){ return H.on("d19"); })); }
+  function nick(){ return String(safe(function(){ return W.SUITE_SYNC.status().nick; }) || "").trim() || "Someone"; }
+  function skill(){ var s = D.getElementById("gp-skill"), x = D.getElementById("gp-skillx"); var v = s && s.value ? s.value : ""; if((!v || /other|type/i.test(v)) && x && !x.classList.contains("hidden")) v = x.value; return String(v || ""); }
+  function science(){ var n = safe(function(){ return W.HELENA_ROLL_NOW(); }) || {}; return !n.attack && /^\s*science\s*$|hack/i.test(skill()); }
+  function declared(){ var b = D.querySelector('#gp-diffs [data-d][aria-pressed="true"]'); return b ? +b.getAttribute("data-d") : null; }
+  function applyDiff(n){
+    var b = D.querySelector('#gp-diffs [data-d="' + n + '"]'), sec = b && b.closest ? b.closest(".locked") : null;
+    if(!b || b.disabled || sec) return false;
+    b.click();
+    return declared() === n;
+  }
+  function likeness(a, b){ var n = 0; for(var i = 0; i < Math.min(a.length, b.length); i++) if(a.charAt(i) === b.charAt(i)) n++; return n; }
+  function shuffle(a){ for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  /* eight words: the password, then the closest words first so the likeness has something to say */
+  function deal(){
+    var pw = POOL[Math.floor(Math.random() * POOL.length)];
+    var rest = shuffle(POOL.filter(function(w){ return w !== pw; })).sort(function(x, y){ return likeness(y, pw) - likeness(x, pw); });
+    var near = rest.slice(0, 5), far = shuffle(rest.slice(5)).slice(0, 2);
+    return { pw:pw, words:shuffle([pw].concat(near, far)) };
+  }
+
+  /* a terminal's key and its answer, made in code */
+  function blip(a, out, t0){
+    var o = a.createOscillator(), g = a.createGain(); o.type = "square"; o.frequency.setValueAtTime(880, t0); o.frequency.setValueAtTime(660, t0 + .05);
+    g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(.12, t0 + .005); g.gain.exponentialRampToValueAtTime(.0001, t0 + .12);
+    o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + .14);
+  }
+  (function reg(){ var f = F(); if(f && f.recipes) f.recipes.d19_key = blip; else setTimeout(reg, 300); })();
+
+  var win = null, run = null;
+  function shut(){ run = null; if(win && win.parentNode) win.parentNode.removeChild(win); win = null; }
+  function finish(res){
+    var r = run; if(!r || r.done) return; r.done = true;
+    var d0 = declared(), want = d0 == null ? null : res === "Perfect" ? Math.max(0, d0 - 1) : res === "Fail" ? Math.min(5, d0 + 1) : d0, moved = false, words;
+    if(want != null && want !== d0) moved = !!safe(function(){ return applyDiff(want); });
+    if(d0 == null) words = "no difficulty to move";
+    else if(res === "Fair") words = "the difficulty stays " + d0;
+    else if(want === d0) words = "the difficulty stays " + d0 + (res === "Perfect" ? " (never under 0)" : " (never over 5)");
+    else words = moved ? "difficulty " + d0 + " → " + want : "difficulty " + d0 + " → " + want + ": ask the Overseer to set " + want + " before the roll";
+    safe(function(){ W.SUITE_SYNC.emit("roll", { text:nick() + ": " + res + " — the password, " + words + " (Hands-on)", hands:{ result:res, stake:"password", game:"password" } }); });
+    var b = win && win.querySelector(".d19-body");
+    if(b) b.innerHTML = '<div class="d0-res ' + res.toLowerCase() + '" role="status"><b>' + res + "</b><span>" + esc(words.charAt(0).toUpperCase() + words.slice(1)) + ".</span><small>" +
+      (res === "Fail" ? "The password was " + esc(r.pw) + "." : "In " + r.tries.length + (r.tries.length === 1 ? " try." : " tries.")) + "</small></div>" +
+      '<div class="d0-acts"><button type="button" class="d0-stake" data-d19="roll"><b>Back to the roll</b><span>the test, at difficulty ' + esc(String(moved || res === "Fair" || want === d0 ? want : d0)) + "</span></button></div>";
+  }
+  function draw(){
+    var r = run, b = win && win.querySelector(".d19-body"); if(!r || !b) return;
+    var left = TRIES - r.tries.length, tried = {};
+    r.tries.forEach(function(t){ tried[t.w] = t.n; });
+    b.innerHTML = '<div class="d19-term"><p class="d19-head">TERMINAL · PASSWORD REQUIRED</p>' +
+      '<p class="d19-left" aria-live="polite">' + left + (left === 1 ? " try" : " tries") + ' left <span aria-hidden="true">' + new Array(left + 1).join("▮ ") + "</span></p>" +
+      '<div class="d19-words">' + r.words.map(function(w){ var t = Object.prototype.hasOwnProperty.call(tried, w);
+        return '<button type="button" class="d19-word' + (t ? " tried" : "") + '" data-d19="w" data-w="' + w + '"' + (t ? " disabled" : "") + ">" + w + "</button>"; }).join("") + "</div>" +
+      '<ol class="d19-log">' + r.tries.map(function(t){ return "<li>&gt; " + t.w + ": " + t.n + "/5 in place</li>"; }).join("") + "</ol></div>";
+    var first = b.querySelector(".d19-word:not([disabled])"); if(first && r.focus) safe(function(){ first.focus(); });
+  }
+  function guess(w){
+    var r = run; if(!r || r.done || !w) return;
+    r.focus = true;
+    safe(function(){ F().sound("d19_key", { bus:"fx" }); });
+    if(w === r.pw){ r.tries.push({ w:w, n:5 }); finish(r.tries.length <= 3 ? "Perfect" : "Fair"); return; }
+    r.tries.push({ w:w, n:likeness(w, r.pw) });
+    if(r.tries.length >= TRIES){ finish("Fail"); return; }
+    draw();
+  }
+  function open(o){
+    if(run || plain()) return false;
+    shut(); run = { o:o || {}, tries:[] };
+    win = D.createElement("div"); win.id = "d19-win"; win.className = "d0-win"; win.setAttribute("role", "dialog"); win.setAttribute("aria-modal", "true"); win.setAttribute("aria-labelledby", "d19-h");
+    var d0 = declared();
+    win.innerHTML = '<div class="d0-card"><div class="d0-top"><b id="d19-h">Hands-on: the password</b><span>D-19 · hacking · before the roll</span></div><div class="d19-body">' +
+      '<p class="d0-say">A Science test' + (d0 != null ? " (difficulty " + d0 + ")" : "") + ". Is it a hack? Eight words, four tries: Perfect lowers the difficulty by 1, never under 0; Fail raises it by 1.</p>" +
+      '<div class="d0-acts"><button type="button" class="d0-stake" data-d19="go"><b>Hack it</b><span>eight words, four tries</span></button><button type="button" class="d0-skip" data-d19="skip">Not a hack</button></div></div></div>';
+    win.addEventListener("click", function(e){ safe(function(){
+      var t = e.target && e.target.closest ? e.target.closest("[data-d19]") : null; if(!t) return;
+      var a = t.getAttribute("data-d19");
+      if(a === "go" && run && !run.words){ var d = deal(); run.pw = d.pw; run.words = d.words; run.focus = true; draw(); return; }
+      if(a === "w" && run && !run.done){ guess(t.getAttribute("data-w")); return; }
+      if(a === "skip"){ safe(function(){ W.SUITE_SYNC.emit("d32", { game:"password", skipped:true }); }); shut(); return; }
+      if(a === "roll"){ shut(); safe(function(){ var g = D.getElementById("gp-roll"); if(g && g.scrollIntoView) g.scrollIntoView({ block:"center" }); }); return; }
+    }); });
+    D.body.appendChild(win);
+    return true;
+  }
+  /* the roll's own Roll, held once per test for a Science test */
+  D.addEventListener("click", function(e){
+    var go = e.target && e.target.closest ? e.target.closest("#gp-roll") : null; if(!go) return;
+    var hold = false;
+    safe(function(){
+      var key = (safe(function(){ return W.HELENA_ROLL_NOW().charId; }) || "") + "|" + skill();
+      if(played && played.key === key && Date.now() - played.at < 60000){ played = null; return; }
+      if(run || !on() || !science() || declared() == null) return;
+      if(W.HELENA_TUMBLERS && safe(function(){ return W.HELENA_TUMBLERS.busy(); })) return;
+      /* a robot bench's own INT + Science roll (Z042) is a repair or a fitting, never a hack: D-22's wires come after it instead */
+      if(D.querySelector('.rb-bench[data-rb-stage="wait"]')) return;
+      played = { key:key, at:Date.now() }; hold = open({});
+    });
+    if(hold){ e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+  (function wrap(){ var R = W.HELENA_ROLL; if(!R || typeof R.open !== "function") return setTimeout(wrap, 400); if(R.open.__d19) return;
+    var o = R.open, f = function(){ played = null; return o.apply(this, arguments); }; f.__d19 = 1; R.open = f; })();
+  function reg(){
+    var R = W.HELENA_HOUSERULES; if(!R){ return setTimeout(reg, 300); }
+    R.add({ key:"d19", nr:"NR-309", name:"Hands-on: the password (hacking)", date:"2026-12-21", def:true, page:"",
+      line:"Before a Science roll to hack, pick the password from eight words in four tries (each try says how many letters sit in the right place): found in 1 to 3 tries is Perfect, lowering the difficulty by 1 (never under 0); not found is Fail, raising it by 1. Off: no game." });
+  }
+  try{ reg(); }catch(e){}
+  W.HELENA_PASSWORD = { open:function(o){ return !!safe(function(){ return open(o); }); }, busy:function(){ return !!run; }, applyDiff:applyDiff, likeness:likeness };
+})();
+</script>
+<script data-suite="cinder-zd20-bolts">/* D-20 · REPAIR: THE BOLTS (THE HELENA BIBLE, Book D, W3; built 2026-12-21, night shift, after W4's list: R.477).  RULE, NR-310.
+   "Five bolts light in an order for 1 s; tighten them in that order. Perfect returns one Common material."
+   - When: a repair that worked: the sheet's own "Mend one" on a weapon (its own INT + Repair test at Difficulty 1, its own parts;
+     Guide p.xv) took a Degradation off, on the device that pressed it.  The mend is done and kept before the game is offered (or
+     Skipped): the game never undoes it.
+   - The game: five bolts of our own on a plate; they light one after another, 0.2 s each (the order shown in 1 s); then tighten
+     them in that order (tap, or keys 1 to 5), 8 s.  All five in place: Perfect; three or four: Fair; fewer, or time gone: Fail.
+   - The stake: Perfect puts one Common material back on the party ledger's materials (one write, the haul's line and Undo).  Fair
+     and Fail change nothing (the Bible names no cost for Fail).  The result goes to the room as one line (D-32 counts it).
+   - Its switch: Settings › House rules "Hands-on: the bolts (repair)", NR-310, on by default (D1); and this device's Hands-on and
+     Always skip.  Under #plain no game.  Guide draft: zoe/outbox/GUIDE_DRAFTS/NR-310_BOLTS.md.
+   Wrapped: its errors cannot stop a roll, a save or a join.
+   window.HELENA_BOLTS = { open(o), busy(), common(delta, text) } */
+(function(){
+  "use strict";
+  var W = window, D = document, N = 5, LIT = 200, LIMIT = 8000;
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function F(){ return W.HELENA_FEEL || null; }
+  function plain(){ var f = F(); return !!(f && f.plain) || D.documentElement.classList.contains("feel-plain"); }
+  function on(){ var H = W.HELENA_HOUSERULES; return !plain() && get("helena-hands") !== "off" && get("helena-hands-skip") !== "1" && !!(H && safe(function(){ return H.on("d20"); })); }
+  function nick(){ return String(safe(function(){ return W.SUITE_SYNC.status().nick; }) || "").trim() || "Someone"; }
+  function CH(){ return W.HELENA_CHAR; }
+  function charById(id){ return (safe(function(){ return W.SUITE_STATE.get().chars; }) || []).filter(function(c){ return c && String(c.id) === String(id); })[0] || null; }
+  function degr(w){ return w ? (safe(function(){ return CH().degrOf(w); }) || 0) : 0; }
+
+  /* one write on the ledger's materials; the haul's line and Undo (D-16's) */
+  function common(delta, text){
+    var LG = W.HELENA_LEDGER, S = W.SUITE_STATE; if(!LG || !S) return null;
+    var H = W.HELENA_HAUL, before = safe(function(){ return H && H.begin ? H.begin() : null; }), did = 0;
+    S.update(function(m){
+      did = 0;
+      var L = LG.normalise(m.tools && m.tools.ledger), mats = L.materials ? JSON.parse(JSON.stringify(L.materials)) : { common:0, uncommon:0, rare:0, junk:0, unrolled:[] };
+      var have = Math.max(0, Math.round(+mats.common || 0)), next = Math.max(0, have + delta);
+      if(next === have) return;
+      mats.common = next; L.materials = mats; did = next - have;
+      if(!m.tools || typeof m.tools !== "object") m.tools = {}; m.tools.ledger = L;
+    });
+    if(!did) return 0;
+    var k = safe(function(){ return before && H.keep ? H.keep(before, text, { chars:[] }) : null; });
+    if(!k) safe(function(){ W.SUITE_SYNC.emit("roll", { text:text }); });
+    return did;
+  }
+
+  /* a wrench's turn, made in code */
+  function ratchet(a, out, t0){
+    for(var i = 0; i < 3; i++){ var o = a.createOscillator(), g = a.createGain(), t = t0 + i * .045; o.type = "square"; o.frequency.setValueAtTime(1400 - i * 200, t);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.1, t + .003); g.gain.exponentialRampToValueAtTime(.0001, t + .03);
+      o.connect(g); g.connect(out); o.start(t); o.stop(t + .04); }
+  }
+  (function reg(){ var f = F(); if(f && f.recipes) f.recipes.d20_ratchet = ratchet; else setTimeout(reg, 300); })();
+
+  /* a bolt head, 8 x 8: a = steel, b = dark edge, s = slot */
+  var BOLT = ["..bbbb..", ".baaaab.", "baaaaaab", "baassaab", "baassaab", "baaaaaab", ".baaaab.", "..bbbb.."], COL = { a:"#9aa3a8", b:"#4a5054", s:"#23272a" };
+  function boltSvg(){ var s = '<svg viewBox="0 0 8 8" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true">';
+    BOLT.forEach(function(row, y){ for(var x = 0; x < 8; x++){ var ch = row.charAt(x); if(ch !== ".") s += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + COL[ch] + '"/>'; } });
+    return s + "</svg>"; }
+
+  var win = null, run = null;
+  function shut(){ if(run){ (run.timers || []).forEach(clearTimeout); } run = null; if(win && win.parentNode) win.parentNode.removeChild(win); win = null; D.removeEventListener("keydown", kd, true); }
+  function kd(e){ if(!run || !run.playing) return; var n = +e.key; if(n >= 1 && n <= N){ e.preventDefault(); tap(n - 1); } }
+  function finish(timeUp){
+    var r = run; if(!r || r.done) return; r.done = true; r.playing = false; (r.timers || []).forEach(clearTimeout);
+    var right = 0; for(var i = 0; i < N; i++) if(r.taps[i] === r.order[i]) right++;
+    var res = right === N ? "Perfect" : right >= 3 ? "Fair" : "Fail", words;
+    if(res === "Perfect"){ var g = safe(function(){ return common(1, "The bolts: one Common material back on the party ledger"); }); words = g ? "one Common material back on the party ledger" : "one Common material back (the ledger was not on this page: add it in Craft)"; }
+    else words = "the repair as it was made";
+    safe(function(){ W.SUITE_SYNC.emit("roll", { text:nick() + ": " + res + " — the bolts" + (r.o.what ? " on " + r.o.what : "") + ", " + words + " (Hands-on)", hands:{ result:res, stake:"bolts", game:"bolts" } }); });
+    var b = win && win.querySelector(".d20-body");
+    if(b) b.innerHTML = '<div class="d0-res ' + res.toLowerCase() + '" role="status"><b>' + res + "</b><span>" + esc(words.charAt(0).toUpperCase() + words.slice(1)) + ".</span><small>" +
+      (timeUp && r.taps.length < N ? "Time ran out: " : "") + right + " of " + N + " bolts in order.</small></div>" +
+      '<div class="d0-acts"><button type="button" class="d0-skip" data-d20="x">Close</button></div>';
+  }
+  function tap(i){
+    var r = run; if(!r || !r.playing || r.done) return;
+    if(r.taps.indexOf(i) >= 0) return;
+    r.taps.push(i);
+    safe(function(){ F().sound("d20_ratchet", { bus:"fx" }); });
+    var el = win.querySelector('.d20-bolt[data-i="' + i + '"]');
+    if(el){ el.classList.add("done"); el.setAttribute("data-n", String(r.taps.length)); el.disabled = true; }
+    if(r.taps.length >= N) finish(false);
+  }
+  function play(){
+    var b = win.querySelector(".d20-body"), r = run;
+    r.order = [0, 1, 2, 3, 4]; for(var k = N - 1; k > 0; k--){ var j = Math.floor(Math.random() * (k + 1)), t = r.order[k]; r.order[k] = r.order[j]; r.order[j] = t; }
+    r.taps = []; r.timers = [];
+    b.innerHTML = '<p class="d0-say" aria-live="polite" id="d20-say">Watch the order…</p><div class="d20-plate">' +
+      [0, 1, 2, 3, 4].map(function(i){ return '<button type="button" class="d20-bolt" data-d20="b" data-i="' + i + '" aria-label="Bolt ' + (i + 1) + '" disabled>' + boltSvg() + "</button>"; }).join("") +
+      '</div><div class="d0-bar"><i id="d20-time"></i></div>';
+    r.order.forEach(function(i, n){
+      r.timers.push(setTimeout(function(){ safe(function(){ var el = win && win.querySelector('.d20-bolt[data-i="' + i + '"]'); if(el) el.classList.add("lit"); }); }, n * LIT));
+      r.timers.push(setTimeout(function(){ safe(function(){ var el = win && win.querySelector('.d20-bolt[data-i="' + i + '"]'); if(el) el.classList.remove("lit"); }); }, n * LIT + LIT - 30));
+    });
+    r.timers.push(setTimeout(function(){ safe(function(){
+      if(!run || run.done) return;
+      run.playing = true; run.t0 = Date.now();
+      var say = D.getElementById("d20-say"); if(say) say.textContent = "Tighten them in that order.";
+      [].forEach.call(win.querySelectorAll(".d20-bolt"), function(el){ el.disabled = false; });
+      var tm = D.getElementById("d20-time"); if(tm){ tm.style.transition = "none"; tm.style.width = "100%"; void tm.offsetWidth; tm.style.transition = "width " + LIMIT + "ms linear"; tm.style.width = "0%"; }
+      run.timers.push(setTimeout(function(){ safe(function(){ finish(true); }); }, LIMIT));
+    }); }, N * LIT + 250));
+    D.addEventListener("keydown", kd, true);
+  }
+  function open(o){
+    if(run || plain()) return false;
+    shut(); run = { o:o || {} };
+    win = D.createElement("div"); win.id = "d20-win"; win.className = "d0-win"; win.setAttribute("role", "dialog"); win.setAttribute("aria-modal", "true"); win.setAttribute("aria-labelledby", "d20-h");
+    win.innerHTML = '<div class="d0-card"><div class="d0-top"><b id="d20-h">Hands-on: the bolts</b><span>D-20 · repair · after the mend</span></div><div class="d20-body">' +
+      '<p class="d0-say">' + (run.o.what ? esc(run.o.what) + " is mended. " : "The repair is done. ") + "Five bolts light in an order; tighten them in that order. Perfect puts one Common material back on the party ledger.</p>" +
+      '<div class="d0-acts"><button type="button" class="d0-stake" data-d20="go"><b>Tighten them</b><span>five bolts, shown in 1 second</span></button><button type="button" class="d0-skip" data-d20="skip">Skip</button></div></div></div>';
+    win.addEventListener("click", function(e){ safe(function(){
+      var t = e.target && e.target.closest ? e.target.closest("[data-d20]") : null; if(!t) return;
+      var a = t.getAttribute("data-d20");
+      if(a === "go" && run && !run.order){ play(); return; }
+      if(a === "b"){ tap(+t.getAttribute("data-i")); return; }
+      if(a === "skip"){ safe(function(){ W.SUITE_SYNC.emit("d32", { game:"bolts", skipped:true }); }); shut(); return; }
+      if(a === "x") shut();
+    }); });
+    D.body.appendChild(win);
+    return true;
+  }
+  /* the sheet's own Mend one: read the weapon before, and offer the bolts only if a Degradation came off */
+  D.addEventListener("click", function(e){
+    safe(function(){
+      var b = e.target && e.target.closest ? e.target.closest('[data-act="wpn-mend"], [data-act="wpn-mend-at"]') : null; if(!b || !on() || run) return;
+      var row = b.closest(".cs-wpn"), i = b.getAttribute("data-act") === "wpn-mend-at" ? +b.getAttribute("data-w") : row ? +row.getAttribute("data-w") : NaN;
+      var id = safe(function(){ return CH().current(); }); if(id == null || isNaN(i)) return;
+      var c = charById(id), w = c && c.weapons && c.weapons[i]; if(!w) return;
+      var was = degr(w), name = w.name || "the weapon";
+      setTimeout(function(){ safe(function(){
+        var c2 = charById(id), w2 = c2 && c2.weapons && c2.weapons[i];
+        if(w2 && degr(w2) < was && on()) open({ what:name });
+      }); }, 150);
+    });
+  }, true);
+  function reg(){
+    var R = W.HELENA_HOUSERULES; if(!R){ return setTimeout(reg, 300); }
+    R.add({ key:"d20", nr:"NR-310", name:"Hands-on: the bolts (repair)", date:"2026-12-21", def:true, page:"",
+      line:"After a weapon's Degradation is mended, five bolts light in an order; tighten them in that order. All five: Perfect, one Common material back on the party ledger. Off: no game." });
+  }
+  try{ reg(); }catch(e){}
+  W.HELENA_BOLTS = { open:function(o){ return !!safe(function(){ return open(o); }); }, busy:function(){ return !!run; }, common:function(d, t){ return safe(function(){ return common(d, t); }); } };
+})();
+</script>
+<script data-suite="cinder-zd21-frame">/* D-21 · POWER ARMOR: THE FRAME (THE HELENA BIBLE, Book D, W3; built 2026-12-21, night shift, after W4's list: R.477).  RULE, NR-311.
+   "Seat three plates by dragging each onto its outline before a pressure gauge runs down. Same stakes as D-20."
+   - When: the sheet's own armour Repair (#cs-rep-do: a bench session or materials; Wear & Repair, pp.lv–lvi) raised the worn
+     armour's HP, and that armour is power armour (HELENA_CHAR.isPowerArmour), on the device that pressed it.  The repair is kept
+     before the game is offered (or Skipped); the game never undoes it.
+   - The game: the frame of our own and three plates (helmet, chest, leg), each with its outline on the frame.  Drag each plate onto
+     its outline (or tap a plate, then its outline), before the pressure gauge runs down (10 s).  All three seated: Perfect; two:
+     Fair; fewer: Fail.
+   - The stake (D-20's): Perfect puts one Common material back on the party ledger's materials (one write, the haul's line and
+     Undo); Fair and Fail change nothing.  One result line to the room (D-32 counts it).
+   - Its switch: Settings › House rules "Hands-on: the frame (power armor)", NR-311, on by default (D1); and this device's Hands-on
+     and Always skip.  Reduce motion: the gauge still runs down (it is the clock), nothing else moves.  Under #plain no game.
+     Guide draft: zoe/outbox/GUIDE_DRAFTS/NR-311_FRAME.md.
+   Wrapped: its errors cannot stop a roll, a save or a join.
+   window.HELENA_FRAME = { open(o), busy() } */
+(function(){
+  "use strict";
+  var W = window, D = document, LIMIT = 10000, SNAP = 34;
+  var PLATES = [ { k:"helm", name:"Helmet", at:[50, 16], from:[14, 84] }, { k:"chest", name:"Chest plate", at:[50, 44], from:[50, 84] }, { k:"leg", name:"Leg plate", at:[40, 74], from:[86, 84] } ];
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function F(){ return W.HELENA_FEEL || null; }
+  function plain(){ var f = F(); return !!(f && f.plain) || D.documentElement.classList.contains("feel-plain"); }
+  function on(){ var H = W.HELENA_HOUSERULES; return !plain() && get("helena-hands") !== "off" && get("helena-hands-skip") !== "1" && !!(H && safe(function(){ return H.on("d21"); })); }
+  function nick(){ return String(safe(function(){ return W.SUITE_SYNC.status().nick; }) || "").trim() || "Someone"; }
+  function CH(){ return W.HELENA_CHAR; }
+  function charById(id){ return (safe(function(){ return W.SUITE_STATE.get().chars; }) || []).filter(function(c){ return c && String(c.id) === String(id); })[0] || null; }
+
+  /* one write on the ledger's materials; the haul's line and Undo (D-16's, D-20's) */
+  function common(delta, text){
+    var LG = W.HELENA_LEDGER, S = W.SUITE_STATE; if(!LG || !S) return null;
+    var H = W.HELENA_HAUL, before = safe(function(){ return H && H.begin ? H.begin() : null; }), did = 0;
+    S.update(function(m){
+      did = 0;
+      var L = LG.normalise(m.tools && m.tools.ledger), mats = L.materials ? JSON.parse(JSON.stringify(L.materials)) : { common:0, uncommon:0, rare:0, junk:0, unrolled:[] };
+      var have = Math.max(0, Math.round(+mats.common || 0)), next = Math.max(0, have + delta);
+      if(next === have) return;
+      mats.common = next; L.materials = mats; did = next - have;
+      if(!m.tools || typeof m.tools !== "object") m.tools = {}; m.tools.ledger = L;
+    });
+    if(!did) return 0;
+    var k = safe(function(){ return before && H.keep ? H.keep(before, text, { chars:[] }) : null; });
+    if(!k) safe(function(){ W.SUITE_SYNC.emit("roll", { text:text }); });
+    return did;
+  }
+
+  /* a plate seating: a low thunk and a hiss, made in code */
+  function seat(a, out, t0){
+    var o = a.createOscillator(), g = a.createGain(); o.type = "triangle"; o.frequency.setValueAtTime(140, t0); o.frequency.exponentialRampToValueAtTime(60, t0 + .15);
+    g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(.3, t0 + .006); g.gain.exponentialRampToValueAtTime(.0001, t0 + .2);
+    o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + .22);
+    var n = a.createBufferSource(), buf = a.createBuffer(1, Math.floor(a.sampleRate * .25), a.sampleRate), d = buf.getChannelData(0);
+    for(var i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+    var hp = a.createBiquadFilter(), g2 = a.createGain(); hp.type = "highpass"; hp.frequency.value = 3000; n.buffer = buf; g2.gain.value = .05;
+    n.connect(hp); hp.connect(g2); g2.connect(out); n.start(t0 + .05);
+  }
+  (function reg(){ var f = F(); if(f && f.recipes) f.recipes.d21_seat = seat; else setTimeout(reg, 300); })();
+
+  /* the frame (a bare skeleton) and the three plates, on the 32 grid, our own shapes */
+  function frameSvg(){
+    return '<svg class="d21-skel" viewBox="0 0 32 32" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">' +
+      '<g fill="#5a5f62"><rect x="14" y="2" width="4" height="1"/><rect x="13" y="3" width="1" height="5"/><rect x="18" y="3" width="1" height="5"/><rect x="14" y="8" width="4" height="1"/>' +
+      '<rect x="15" y="9" width="2" height="2"/><rect x="9" y="11" width="14" height="1"/><rect x="15" y="12" width="2" height="9"/><rect x="9" y="12" width="1" height="8"/><rect x="22" y="12" width="1" height="8"/>' +
+      '<rect x="11" y="13" width="10" height="1"/><rect x="11" y="16" width="10" height="1"/><rect x="12" y="21" width="8" height="1"/><rect x="12" y="22" width="1" height="9"/><rect x="19" y="22" width="1" height="9"/></g></svg>';
+  }
+  var PLATE_PX = { helm:[".aaaa.", "aabbaa", "abccba", "aaaaaa"], chest:["aaaaaa", "abbbba", "abccba", "aabbaa"], leg:["aaaa", "abba", "abba", "aaaa"] };
+  function plateSvg(k){ var rows = PLATE_PX[k], w = rows[0].length, h = rows.length, col = { a:"#8a6a3a", b:"#b38a4a", c:"#3a4a5a" };
+    var s = '<svg viewBox="0 0 ' + w + " " + h + '" shape-rendering="crispEdges" aria-hidden="true">';
+    rows.forEach(function(r, y){ for(var x = 0; x < w; x++){ var ch = r.charAt(x); if(ch !== ".") s += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + col[ch] + '"/>'; } });
+    return s + "</svg>"; }
+
+  var win = null, run = null;
+  function shut(){ if(run){ if(run.timer) clearTimeout(run.timer); if(run.raf) cancelAnimationFrame(run.raf); } run = null; if(win && win.parentNode) win.parentNode.removeChild(win); win = null; }
+  function finish(){
+    var r = run; if(!r || r.done) return; r.done = true; if(r.timer) clearTimeout(r.timer); if(r.raf) cancelAnimationFrame(r.raf);
+    var n = Object.keys(r.seated).length, res = n === 3 ? "Perfect" : n === 2 ? "Fair" : "Fail", words;
+    if(res === "Perfect"){ var g = safe(function(){ return common(1, "The frame: one Common material back on the party ledger"); }); words = g ? "one Common material back on the party ledger" : "one Common material back (the ledger was not on this page: add it in Craft)"; }
+    else words = "the repair as it was made";
+    safe(function(){ W.SUITE_SYNC.emit("roll", { text:nick() + ": " + res + " — the frame" + (r.o.what ? " on " + r.o.what : "") + ", " + words + " (Hands-on)", hands:{ result:res, stake:"frame", game:"frame" } }); });
+    var b = win && win.querySelector(".d21-body");
+    if(b) b.innerHTML = '<div class="d0-res ' + res.toLowerCase() + '" role="status"><b>' + res + "</b><span>" + esc(words.charAt(0).toUpperCase() + words.slice(1)) + ".</span><small>" + n + " of 3 plates seated" + (n < 3 ? " before the pressure ran out" : "") + ".</small></div>" +
+      '<div class="d0-acts"><button type="button" class="d0-skip" data-d21="x">Close</button></div>';
+  }
+  function place(el, x, y){ el.style.left = x + "%"; el.style.top = y + "%"; }
+  function seatIt(k){
+    var r = run; if(!r || r.done || r.seated[k]) return;
+    var p = PLATES.filter(function(q){ return q.k === k; })[0], el = win.querySelector('.d21-plate[data-k="' + k + '"]'), ol = win.querySelector('.d21-out[data-k="' + k + '"]');
+    r.seated[k] = 1; r.sel = null;
+    if(el){ place(el, p.at[0], p.at[1]); el.classList.add("seated"); el.classList.remove("sel"); el.setAttribute("aria-pressed", "false"); el.disabled = true; }
+    if(ol) ol.classList.add("seated");
+    safe(function(){ F().sound("d21_seat", { bus:"fx" }); });
+    if(Object.keys(r.seated).length === 3) finish();
+  }
+  function play(){
+    var b = win.querySelector(".d21-body"), r = run;
+    r.seated = {}; r.sel = null; r.t0 = Date.now();
+    b.innerHTML = '<p class="d0-say">Drag each plate onto its outline (or tap a plate, then its outline) before the pressure runs down.</p>' +
+      '<div class="d21-stage">' + frameSvg() +
+      PLATES.map(function(p){ return '<button type="button" class="d21-out" data-d21="out" data-k="' + p.k + '" style="left:' + p.at[0] + "%;top:" + p.at[1] + '%" aria-label="' + p.name + '\'s outline"></button>'; }).join("") +
+      PLATES.map(function(p){ return '<button type="button" class="d21-plate" data-d21="plate" data-k="' + p.k + '" aria-pressed="false" style="left:' + p.from[0] + "%;top:" + p.from[1] + '%" aria-label="' + p.name + '">' + plateSvg(p.k) + "</button>"; }).join("") +
+      '</div><div class="d21-gauge" aria-hidden="true"><span>Pressure</span><i><b id="d21-psi"></b></i></div>';
+    var stage = b.querySelector(".d21-stage"), psi = D.getElementById("d21-psi");
+    function tick(){ var rr = run; if(!rr || rr.done) return; var left = Math.max(0, 1 - (Date.now() - rr.t0) / LIMIT); if(psi) psi.style.width = Math.round(left * 100) + "%"; rr.raf = requestAnimationFrame(tick); }
+    r.raf = requestAnimationFrame(tick);
+    r.timer = setTimeout(function(){ safe(finish); }, LIMIT);
+    /* dragging: the plate follows the pointer inside the stage; let go within reach of its outline and it seats */
+    stage.addEventListener("pointerdown", function(e){ safe(function(){
+      var el = e.target.closest ? e.target.closest(".d21-plate") : null; if(!el || el.disabled || !run || run.done) return;
+      var rect = stage.getBoundingClientRect(); run.drag = { el:el, k:el.getAttribute("data-k"), x0:e.clientX, y0:e.clientY, moved:false, rect:rect };
+      safe(function(){ el.setPointerCapture(e.pointerId); });
+    }); });
+    stage.addEventListener("pointermove", function(e){ safe(function(){
+      var d = run && run.drag; if(!d) return;
+      if(Math.abs(e.clientX - d.x0) + Math.abs(e.clientY - d.y0) > 6) d.moved = true;
+      if(!d.moved) return; e.preventDefault();
+      place(d.el, Math.max(0, Math.min(100, (e.clientX - d.rect.left) / d.rect.width * 100)), Math.max(0, Math.min(100, (e.clientY - d.rect.top) / d.rect.height * 100)));
+      d.el.classList.add("dragging");
+    }); });
+    function up(e){ safe(function(){
+      var d = run && run.drag; if(!d) return; run.drag = null; d.el.classList.remove("dragging");
+      if(!d.moved) return;
+      run.dragged = Date.now();
+      var p = PLATES.filter(function(q){ return q.k === d.k; })[0], x = (e.clientX - d.rect.left), y = (e.clientY - d.rect.top), tx = p.at[0] / 100 * d.rect.width, ty = p.at[1] / 100 * d.rect.height;
+      if(Math.sqrt((x - tx) * (x - tx) + (y - ty) * (y - ty)) <= SNAP) seatIt(d.k); else place(d.el, p.from[0], p.from[1]);
+    }); }
+    stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
+  }
+  function open(o){
+    if(run || plain()) return false;
+    shut(); run = { o:o || {} };
+    win = D.createElement("div"); win.id = "d21-win"; win.className = "d0-win"; win.setAttribute("role", "dialog"); win.setAttribute("aria-modal", "true"); win.setAttribute("aria-labelledby", "d21-h");
+    win.innerHTML = '<div class="d0-card"><div class="d0-top"><b id="d21-h">Hands-on: the frame</b><span>D-21 · power armor · after the repair</span></div><div class="d21-body">' +
+      '<p class="d0-say">' + (run.o.what ? esc(run.o.what) + " is repaired. " : "The repair is done. ") + "Seat three plates on the frame before the pressure runs down. Perfect puts one Common material back on the party ledger.</p>" +
+      '<div class="d0-acts"><button type="button" class="d0-stake" data-d21="go"><b>Seat the plates</b><span>three plates, 10 seconds</span></button><button type="button" class="d0-skip" data-d21="skip">Skip</button></div></div></div>';
+    win.addEventListener("click", function(e){ safe(function(){
+      var t = e.target && e.target.closest ? e.target.closest("[data-d21]") : null; if(!t) return;
+      var a = t.getAttribute("data-d21");
+      if(a === "go" && run && !run.seated){ play(); return; }
+      if(a === "plate" && run && !run.done){ if(run.dragged && Date.now() - run.dragged < 300) return; var k = t.getAttribute("data-k");
+        [].forEach.call(win.querySelectorAll(".d21-plate"), function(x){ x.classList.remove("sel"); x.setAttribute("aria-pressed", "false"); });
+        run.sel = run.sel === k ? null : k; if(run.sel){ t.classList.add("sel"); t.setAttribute("aria-pressed", "true"); } return; }
+      if(a === "out" && run && !run.done){ if(run.sel && run.sel === t.getAttribute("data-k")) seatIt(run.sel); return; }
+      if(a === "skip"){ safe(function(){ W.SUITE_SYNC.emit("d32", { game:"frame", skipped:true }); }); shut(); return; }
+      if(a === "x") shut();
+    }); });
+    D.body.appendChild(win);
+    return true;
+  }
+  /* the sheet's own armour Repair: offer the frame only if power armour's HP went up */
+  D.addEventListener("click", function(e){
+    safe(function(){
+      var b = e.target && e.target.closest ? e.target.closest("#cs-rep-do") : null; if(!b || !on() || run) return;
+      var id = safe(function(){ return CH().current(); }); if(id == null) return;
+      var c = charById(id), a = c && c.armour; if(!a || !safe(function(){ return CH().isPowerArmour(a); })) return;
+      var was = +a.hp || 0, name = a.name || "the suit";
+      setTimeout(function(){ safe(function(){
+        var c2 = charById(id), a2 = c2 && c2.armour;
+        if(a2 && (+a2.hp || 0) > was && on()) open({ what:name });
+      }); }, 150);
+    });
+  }, true);
+  function reg(){
+    var R = W.HELENA_HOUSERULES; if(!R){ return setTimeout(reg, 300); }
+    R.add({ key:"d21", nr:"NR-311", name:"Hands-on: the frame (power armor)", date:"2026-12-21", def:true, page:"",
+      line:"After power armor is repaired, seat three plates on the frame by dragging each onto its outline before the pressure runs down. All three: Perfect, one Common material back on the party ledger. Off: no game." });
+  }
+  try{ reg(); }catch(e){}
+  W.HELENA_FRAME = { open:function(o){ return !!safe(function(){ return open(o); }); }, busy:function(){ return !!run; } };
+})();
+</script>
+<script data-suite="cinder-zd22-wires">/* D-22 · ROBOT REPAIR: THE WIRES (THE HELENA BIBLE, Book D, W3; built 2026-12-21, night shift, after W4's list: R.477).  RULE, NR-312.
+   "Four wires, four sockets, matching marks, 6 s. Same stakes as D-20."
+   - When: the sheet's own robot bench (Z042) finished a Repair that passed: its stage turned "done" with "Repaired." (Q-07 lights
+     the part meanwhile), on the device whose bench it is.  The repair is kept before the game is offered (or Skipped); the game
+     never undoes it.  A failed repair offers nothing.
+   - The game: four wires of our own on the left, four sockets on the right, each with a mark (a shape in a colour); the sockets are
+     shuffled.  Tap a wire, then the socket with its mark; 6 s.  Four right: Perfect; two or three: Fair; fewer, or time gone: Fail.
+   - The stake (D-20's): Perfect puts one Common material back on the party ledger's materials (one write, the haul's line and
+     Undo); Fair and Fail change nothing.  One result line to the room (D-32 counts it).
+   - Its switch: Settings › House rules "Hands-on: the wires (robot repair)", NR-312, on by default (D1); and this device's Hands-on
+     and Always skip.  Under #plain no game.  Guide draft: zoe/outbox/GUIDE_DRAFTS/NR-312_WIRES.md.
+   Wrapped: its errors cannot stop a roll, a save or a join.
+   window.HELENA_WIRES = { open(o), busy() } */
+(function(){
+  "use strict";
+  var W = window, D = document, LIMIT = 6000;
+  var MARKS = [ { k:"sq", name:"square", col:"#e0745a" }, { k:"ci", name:"circle", col:"#5aa0c8" }, { k:"tr", name:"triangle", col:"#f2c14e" }, { k:"di", name:"diamond", col:"#7ec46a" } ];
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function F(){ return W.HELENA_FEEL || null; }
+  function plain(){ var f = F(); return !!(f && f.plain) || D.documentElement.classList.contains("feel-plain"); }
+  function on(){ var H = W.HELENA_HOUSERULES; return !plain() && get("helena-hands") !== "off" && get("helena-hands-skip") !== "1" && !!(H && safe(function(){ return H.on("d22"); })); }
+  function nick(){ return String(safe(function(){ return W.SUITE_SYNC.status().nick; }) || "").trim() || "Someone"; }
+
+  /* one write on the ledger's materials; the haul's line and Undo (D-16's, D-20's) */
+  function common(delta, text){
+    var LG = W.HELENA_LEDGER, S = W.SUITE_STATE; if(!LG || !S) return null;
+    var H = W.HELENA_HAUL, before = safe(function(){ return H && H.begin ? H.begin() : null; }), did = 0;
+    S.update(function(m){
+      did = 0;
+      var L = LG.normalise(m.tools && m.tools.ledger), mats = L.materials ? JSON.parse(JSON.stringify(L.materials)) : { common:0, uncommon:0, rare:0, junk:0, unrolled:[] };
+      var have = Math.max(0, Math.round(+mats.common || 0)), next = Math.max(0, have + delta);
+      if(next === have) return;
+      mats.common = next; L.materials = mats; did = next - have;
+      if(!m.tools || typeof m.tools !== "object") m.tools = {}; m.tools.ledger = L;
+    });
+    if(!did) return 0;
+    var k = safe(function(){ return before && H.keep ? H.keep(before, text, { chars:[] }) : null; });
+    if(!k) safe(function(){ W.SUITE_SYNC.emit("roll", { text:text }); });
+    return did;
+  }
+
+  /* a wire meeting its socket: a short electric buzz, made in code */
+  function zap(a, out, t0){
+    var o = a.createOscillator(), g = a.createGain(); o.type = "sawtooth"; o.frequency.setValueAtTime(120, t0);
+    g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(.12, t0 + .005); g.gain.exponentialRampToValueAtTime(.0001, t0 + .09);
+    o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + .1);
+  }
+  (function reg(){ var f = F(); if(f && f.recipes) f.recipes.d22_zap = zap; else setTimeout(reg, 300); })();
+
+  function markSvg(m){
+    var s = '<svg viewBox="0 0 8 8" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true">';
+    if(m.k === "sq") s += '<rect x="1" y="1" width="6" height="6" fill="' + m.col + '"/>';
+    else if(m.k === "ci") s += '<rect x="2" y="1" width="4" height="6" fill="' + m.col + '"/><rect x="1" y="2" width="6" height="4" fill="' + m.col + '"/>';
+    else if(m.k === "tr") s += '<rect x="3" y="1" width="2" height="2" fill="' + m.col + '"/><rect x="2" y="3" width="4" height="2" fill="' + m.col + '"/><rect x="1" y="5" width="6" height="2" fill="' + m.col + '"/>';
+    else s += '<rect x="3" y="0" width="2" height="8" fill="' + m.col + '"/><rect x="2" y="1" width="4" height="6" fill="' + m.col + '"/><rect x="1" y="2" width="6" height="4" fill="' + m.col + '"/><rect x="0" y="3" width="8" height="2" fill="' + m.col + '"/>';
+    return s + "</svg>";
+  }
+  function shuffle(a){ for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  var win = null, run = null;
+  function shut(){ if(run){ if(run.timer) clearTimeout(run.timer); } run = null; if(win && win.parentNode) win.parentNode.removeChild(win); win = null; }
+  function finish(timeUp){
+    var r = run; if(!r || r.done) return; r.done = true; if(r.timer) clearTimeout(r.timer);
+    var right = 0; Object.keys(r.links).forEach(function(w){ if(r.links[w] === w) right++; });
+    var res = right === 4 ? "Perfect" : right >= 2 ? "Fair" : "Fail", words;
+    if(res === "Perfect"){ var g = safe(function(){ return common(1, "The wires: one Common material back on the party ledger"); }); words = g ? "one Common material back on the party ledger" : "one Common material back (the ledger was not on this page: add it in Craft)"; }
+    else words = "the repair as it was made";
+    safe(function(){ W.SUITE_SYNC.emit("roll", { text:nick() + ": " + res + " — the wires" + (r.o.what ? " on " + r.o.what : "") + ", " + words + " (Hands-on)", hands:{ result:res, stake:"wires", game:"wires" } }); });
+    var b = win && win.querySelector(".d22-body");
+    if(b) b.innerHTML = '<div class="d0-res ' + res.toLowerCase() + '" role="status"><b>' + res + "</b><span>" + esc(words.charAt(0).toUpperCase() + words.slice(1)) + ".</span><small>" +
+      (timeUp && Object.keys(r.links).length < 4 ? "Time ran out: " : "") + right + " of 4 wires on their marks.</small></div>" +
+      '<div class="d0-acts"><button type="button" class="d0-skip" data-d22="x">Close</button></div>';
+  }
+  function drawLinks(){
+    var r = run, svg = win && win.querySelector(".d22-lines"), box = win && win.querySelector(".d22-board"); if(!r || !svg || !box) return;
+    var bb = box.getBoundingClientRect(), s = "";
+    Object.keys(r.links).forEach(function(w){
+      var a = win.querySelector('.d22-wire[data-k="' + w + '"]'), z = win.querySelector('.d22-sock[data-k="' + r.links[w] + '"]'); if(!a || !z) return;
+      var ra = a.getBoundingClientRect(), rz = z.getBoundingClientRect(), m = MARKS.filter(function(x){ return x.k === w; })[0];
+      s += '<line x1="' + (ra.right - bb.left) + '" y1="' + (ra.top + ra.height / 2 - bb.top) + '" x2="' + (rz.left - bb.left) + '" y2="' + (rz.top + rz.height / 2 - bb.top) + '" stroke="' + m.col + '" stroke-width="5" stroke-linecap="square"/>';
+    });
+    svg.setAttribute("viewBox", "0 0 " + Math.round(bb.width) + " " + Math.round(bb.height)); svg.innerHTML = s;
+  }
+  function play(){
+    var b = win.querySelector(".d22-body"), r = run;
+    r.links = {}; r.sel = null; r.socks = shuffle(MARKS.slice());
+    b.innerHTML = '<p class="d0-say">Tap a wire, then the socket with its mark.</p><div class="d22-board"><svg class="d22-lines" aria-hidden="true"></svg>' +
+      '<div class="d22-col">' + MARKS.map(function(m){ return '<button type="button" class="d22-wire" data-d22="w" data-k="' + m.k + '" aria-pressed="false" aria-label="The ' + m.name + ' wire">' + markSvg(m) + "<i></i></button>"; }).join("") + "</div>" +
+      '<div class="d22-col">' + r.socks.map(function(m){ return '<button type="button" class="d22-sock" data-d22="s" data-k="' + m.k + '" aria-label="The ' + m.name + ' socket">' + markSvg(m) + "</button>"; }).join("") + "</div>" +
+      '</div><div class="d0-bar"><i id="d22-time"></i></div>';
+    var tm = D.getElementById("d22-time"); if(tm){ tm.style.transition = "none"; tm.style.width = "100%"; void tm.offsetWidth; tm.style.transition = "width " + LIMIT + "ms linear"; tm.style.width = "0%"; }
+    r.timer = setTimeout(function(){ safe(function(){ finish(true); }); }, LIMIT);
+  }
+  function pickWire(k){
+    var r = run; if(!r || r.done || r.links[k]) return;
+    [].forEach.call(win.querySelectorAll(".d22-wire"), function(x){ x.classList.remove("sel"); x.setAttribute("aria-pressed", "false"); });
+    r.sel = r.sel === k ? null : k;
+    if(r.sel){ var el = win.querySelector('.d22-wire[data-k="' + k + '"]'); el.classList.add("sel"); el.setAttribute("aria-pressed", "true"); }
+  }
+  function pickSock(k){
+    var r = run; if(!r || r.done || !r.sel) return;
+    var used = Object.keys(r.links).some(function(w){ return r.links[w] === k; }); if(used) return;
+    r.links[r.sel] = k;
+    var we = win.querySelector('.d22-wire[data-k="' + r.sel + '"]'), se = win.querySelector('.d22-sock[data-k="' + k + '"]');
+    if(we){ we.classList.remove("sel"); we.classList.add("linked"); we.disabled = true; we.setAttribute("aria-pressed", "false"); }
+    if(se){ se.classList.add("linked"); se.disabled = true; }
+    r.sel = null;
+    safe(function(){ F().sound("d22_zap", { bus:"fx" }); });
+    safe(drawLinks);
+    if(Object.keys(r.links).length >= 4) finish(false);
+  }
+  function open(o){
+    if(run || plain()) return false;
+    shut(); run = { o:o || {} };
+    win = D.createElement("div"); win.id = "d22-win"; win.className = "d0-win"; win.setAttribute("role", "dialog"); win.setAttribute("aria-modal", "true"); win.setAttribute("aria-labelledby", "d22-h");
+    win.innerHTML = '<div class="d0-card"><div class="d0-top"><b id="d22-h">Hands-on: the wires</b><span>D-22 · robot repair · after the repair</span></div><div class="d22-body">' +
+      '<p class="d0-say">' + (run.o.what ? esc(run.o.what) + " is repaired. " : "The repair is done. ") + "Four wires, four sockets: match the marks in 6 seconds. Perfect puts one Common material back on the party ledger.</p>" +
+      '<div class="d0-acts"><button type="button" class="d0-stake" data-d22="go"><b>Wire it up</b><span>four wires, 6 seconds</span></button><button type="button" class="d0-skip" data-d22="skip">Skip</button></div></div></div>';
+    win.addEventListener("click", function(e){ safe(function(){
+      var t = e.target && e.target.closest ? e.target.closest("[data-d22]") : null; if(!t) return;
+      var a = t.getAttribute("data-d22");
+      if(a === "go" && run && !run.links){ play(); return; }
+      if(a === "w"){ pickWire(t.getAttribute("data-k")); return; }
+      if(a === "s"){ pickSock(t.getAttribute("data-k")); return; }
+      if(a === "skip"){ safe(function(){ W.SUITE_SYNC.emit("d32", { game:"wires", skipped:true }); }); shut(); return; }
+      if(a === "x") shut();
+    }); });
+    D.body.appendChild(win);
+    return true;
+  }
+  /* the robot bench: a Repair whose stage turns "done" with "Repaired." (as Q-08 watches its benches) */
+  var seen = {};
+  function tick(){
+    var bs = D.querySelectorAll('.rb-bench[data-rb-op="repair"]'), now = {};
+    for(var i = 0; i < bs.length; i++){
+      var b = bs[i], k = b.getAttribute("data-rb-char") + "|" + b.getAttribute("data-rb-slot"), st = b.getAttribute("data-rb-stage");
+      now[k] = st;
+      if(st === "done" && seen[k] && seen[k] !== "done"){
+        var msg = String((b.querySelector(".rb-msg") || {}).textContent || "");
+        if(/^\s*Repaired\b/.test(msg) && on() && !run){
+          var who = safe(function(){ var id = b.getAttribute("data-rb-char"); return ((W.SUITE_STATE.get().chars || []).filter(function(c){ return String(c.id) === String(id); })[0] || {}).name; });
+          open({ what:who || "" });
+        }
+      }
+    }
+    seen = now;
+  }
+  setInterval(function(){ safe(tick); }, 250);
+  function reg(){
+    var R = W.HELENA_HOUSERULES; if(!R){ return setTimeout(reg, 300); }
+    R.add({ key:"d22", nr:"NR-312", name:"Hands-on: the wires (robot repair)", date:"2026-12-21", def:true, page:"",
+      line:"After a robot's part is repaired at the bench, match four wires to the sockets with their marks in 6 seconds. All four: Perfect, one Common material back on the party ledger. Off: no game." });
+  }
+  try{ reg(); }catch(e){}
+  W.HELENA_WIRES = { open:function(o){ return !!safe(function(){ return open(o); }); }, busy:function(){ return !!run; } };
+})();
+</script>
+<script data-suite="cinder-zd23-stitch">/* D-23 · FIRST AID: THE STITCH (THE HELENA BIBLE, Book D, W3; built 2026-12-21, night shift, after W4's list: R.477).  RULE, NR-313.
+   "Trace a line across the wound without leaving it. Perfect heals 1 more HP; Fail heals 1 fewer (never under 1)."
+   - When: the Party Medical board's own "Roll First Aid" (its INT + Medicine test, Book One pp.33–34) passed and the patient's HP
+     went up, on the device that pressed it.  The heal is kept first; the stitch is offered (or Skipped) after it.  A failed test,
+     or a success that treated an injury and healed no HP, offers nothing.
+   - The game: a wound of our own (a wavy line) across a patch of skin; press on its start and trace to its end without lifting,
+     8 s.  Never off the line (at most 3 % of the trace): Perfect; at most 20 %: Fair; more, lifted early, or time gone: Fail.
+   - The stake: Perfect heals 1 more HP (never past the patient's maximum, HELENA_CHAR.effMax); Fail heals 1 fewer, so the heal
+     is never under 1 HP; Fair changes nothing.  One write on the patient's sheet, the haul's line and Undo.  One result line to
+     the room (D-32 counts it).
+   - Its switch: Settings › House rules "Hands-on: the stitch (first aid)", NR-313, on by default (D1); and this device's Hands-on
+     and Always skip.  Under #plain no game.  Guide draft: zoe/outbox/GUIDE_DRAFTS/NR-313_STITCH.md.
+   Wrapped: its errors cannot stop a roll, a save or a join.
+   window.HELENA_STITCH = { open(o), busy() } */
+(function(){
+  "use strict";
+  var W = window, D = document, LIMIT = 8000, BAND = 12, VW = 300, VH = 120;
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function F(){ return W.HELENA_FEEL || null; }
+  function plain(){ var f = F(); return !!(f && f.plain) || D.documentElement.classList.contains("feel-plain"); }
+  function on(){ var H = W.HELENA_HOUSERULES; return !plain() && get("helena-hands") !== "off" && get("helena-hands-skip") !== "1" && !!(H && safe(function(){ return H.on("d23"); })); }
+  function nick(){ return String(safe(function(){ return W.SUITE_SYNC.status().nick; }) || "").trim() || "Someone"; }
+  function chars(){ return safe(function(){ return W.SUITE_STATE.get().chars; }) || []; }
+  function charById(id){ return chars().filter(function(c){ return c && String(c.id) === String(id); })[0] || null; }
+  function maxOf(c){ var m = safe(function(){ return +W.HELENA_CHAR.effMax(c); }); return m > 0 ? m : Math.max(+c.hp || 1, 1); }
+
+  /* the patient's HP, one write; the haul's line and Undo */
+  function setHp(id, to, text){
+    var S = W.SUITE_STATE, H = W.HELENA_HAUL; if(!S) return false;
+    var before = safe(function(){ return H && H.begin ? H.begin() : null; }), did = false;
+    S.update(function(m){ did = false; (m.chars || []).forEach(function(c){ if(c && String(c.id) === String(id) && (+c.hp || 0) !== to){ c.hp = to; did = true; } }); });
+    if(!did) return false;
+    var k = safe(function(){ return before && H.keep ? H.keep(before, text, { chars:[String(id)] }) : null; });
+    if(!k) safe(function(){ W.SUITE_SYNC.emit("roll", { text:text }); });
+    return true;
+  }
+
+  /* a needle's pull: a soft rising squeak, made in code */
+  function pull(a, out, t0){
+    var o = a.createOscillator(), g = a.createGain(); o.type = "sine"; o.frequency.setValueAtTime(500, t0); o.frequency.exponentialRampToValueAtTime(1100, t0 + .18);
+    g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(.08, t0 + .02); g.gain.exponentialRampToValueAtTime(.0001, t0 + .22);
+    o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + .24);
+  }
+  (function reg(){ var f = F(); if(f && f.recipes) f.recipes.d23_pull = pull; else setTimeout(reg, 300); })();
+
+  function woundY(x, r){ return VH / 2 + r.amp * Math.sin(x / VW * Math.PI * 2 * r.waves + r.phase); }
+  var X0 = 18, X1 = VW - 18;
+
+  var win = null, run = null;
+  function shut(){ if(run){ if(run.timer) clearTimeout(run.timer); if(run.raf) cancelAnimationFrame(run.raf); } run = null; if(win && win.parentNode) win.parentNode.removeChild(win); win = null; }
+  function finish(why){
+    var r = run; if(!r || r.done) return; r.done = true; if(r.timer) clearTimeout(r.timer); if(r.raf) cancelAnimationFrame(r.raf);
+    var share = r.total ? r.off / r.total : 1, res = why === "done" ? (share <= .03 ? "Perfect" : share <= .2 ? "Fair" : "Fail") : "Fail";
+    var o = r.o, c = charById(o.id), words = "the heal as it was rolled", hp = c ? Math.round(+c.hp || 0) : null;
+    if(c && res !== "Fair"){
+      var mx = maxOf(c), healed = hp - o.from, to = res === "Perfect" ? Math.min(mx, hp + 1) : Math.max(o.from + 1, hp - 1);
+      if(to === hp) words = res === "Perfect" ? "no more HP: " + (c.name || "the patient") + " is at full HP" : "the heal stays " + healed + " HP (never under 1)";
+      else if(safe(function(){ return setHp(o.id, to, "The stitch: " + (c.name || "the patient") + " " + (res === "Perfect" ? "heals 1 more HP" : "heals 1 fewer HP") + ", " + hp + " → " + to); }))
+        words = (c.name || "the patient") + (res === "Perfect" ? " heals 1 more HP" : " heals 1 fewer HP") + ", " + hp + " → " + to;
+      else words = "the sheet could not be written: " + (res === "Perfect" ? "add 1 HP by hand" : "take 1 HP off by hand");
+    }
+    safe(function(){ W.SUITE_SYNC.emit("roll", { text:nick() + ": " + res + " — the stitch, " + words + " (Hands-on)", hands:{ result:res, stake:"stitch", game:"stitch" } }); });
+    var b = win && win.querySelector(".d23-body");
+    if(b) b.innerHTML = '<div class="d0-res ' + res.toLowerCase() + '" role="status"><b>' + res + "</b><span>" + esc(words.charAt(0).toUpperCase() + words.slice(1)) + ".</span><small>" +
+      (why === "lift" ? "The needle came off the skin before the end." : why === "time" ? "Time ran out." : "Off the line " + Math.round(share * 100) + "% of the stitch.") + "</small></div>" +
+      '<div class="d0-acts"><button type="button" class="d0-skip" data-d23="x">Close</button></div>';
+  }
+  function play(){
+    var b = win.querySelector(".d23-body"), r = run;
+    r.amp = 18 + Math.random() * 14; r.waves = 1 + Math.random(); r.phase = Math.random() * Math.PI * 2; r.total = 0; r.off = 0; r.pts = []; r.down = false; r.t0 = Date.now();
+    var d = ""; for(var x = X0; x <= X1; x += 4) d += (x === X0 ? "M" : "L") + x + " " + woundY(x, r).toFixed(1);
+    b.innerHTML = '<p class="d0-say">Press on the start, trace the wound to its end without lifting.</p>' +
+      '<svg class="d23-skin" viewBox="0 0 ' + VW + " " + VH + '" role="img" aria-label="The wound to stitch">' +
+      '<rect x="0" y="0" width="' + VW + '" height="' + VH + '" fill="#c99a7a"/>' +
+      '<path d="' + d + '" fill="none" stroke="#e6b896" stroke-width="' + (BAND * 2) + '" stroke-linecap="round"/>' +
+      '<path d="' + d + '" fill="none" stroke="#7a1f1f" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 3"/>' +
+      '<circle cx="' + X0 + '" cy="' + woundY(X0, r).toFixed(1) + '" r="9" fill="#efe6d0" stroke="#17140f" stroke-width="2"/>' +
+      '<rect x="' + (X1 - 6) + '" y="' + (woundY(X1, r) - 12).toFixed(1) + '" width="12" height="24" fill="#3a4a5a"/>' +
+      '<polyline class="d23-trace" points="" fill="none" stroke="#1d3a8a" stroke-width="3"/></svg>' +
+      '<div class="d0-bar"><i id="d23-time"></i></div>';
+    var svg = b.querySelector(".d23-skin"), tr = b.querySelector(".d23-trace"), tm = D.getElementById("d23-time");
+    if(tm){ tm.style.transition = "none"; tm.style.width = "100%"; void tm.offsetWidth; tm.style.transition = "width " + LIMIT + "ms linear"; tm.style.width = "0%"; }
+    r.timer = setTimeout(function(){ safe(function(){ finish("time"); }); }, LIMIT);
+    function pt(e){ var rc = svg.getBoundingClientRect(); return { x:(e.clientX - rc.left) / rc.width * VW, y:(e.clientY - rc.top) / rc.height * VH }; }
+    svg.addEventListener("pointerdown", function(e){ safe(function(){
+      if(!run || run.done || run.down) return; var p = pt(e);
+      if(Math.abs(p.x - X0) > 22 || Math.abs(p.y - woundY(X0, run)) > 22) return;
+      e.preventDefault(); run.down = true; run.max = p.x; run.pts = [p]; safe(function(){ svg.setPointerCapture(e.pointerId); });
+      safe(function(){ F().sound("d23_pull", { bus:"fx" }); });
+    }); });
+    svg.addEventListener("pointermove", function(e){ safe(function(){
+      if(!run || run.done || !run.down) return; e.preventDefault();
+      var p = pt(e), off = Math.abs(p.y - woundY(Math.max(X0, Math.min(X1, p.x)), run)) > BAND;
+      run.total++; if(off) run.off++; run.pts.push(p); run.max = Math.max(run.max, p.x);
+      tr.setAttribute("points", run.pts.map(function(q){ return q.x.toFixed(1) + "," + q.y.toFixed(1); }).join(" "));
+      if(run.max >= X1 - 4) finish("done");
+    }); });
+    function up(){ safe(function(){ if(run && !run.done && run.down) finish("lift"); }); }
+    svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
+  }
+  function open(o){
+    if(run || plain() || !o || o.id == null) return false;
+    shut(); run = { o:o };
+    var c = charById(o.id), nm = c && c.name ? c.name : "The patient";
+    win = D.createElement("div"); win.id = "d23-win"; win.className = "d0-win"; win.setAttribute("role", "dialog"); win.setAttribute("aria-modal", "true"); win.setAttribute("aria-labelledby", "d23-h");
+    win.innerHTML = '<div class="d0-card"><div class="d0-top"><b id="d23-h">Hands-on: the stitch</b><span>D-23 · first aid · after the heal</span></div><div class="d23-body">' +
+      '<p class="d0-say">' + esc(nm) + " is healed " + (o.to - o.from) + " HP (" + o.from + " → " + o.to + "). Stitch the wound: Perfect heals 1 more HP; Fail heals 1 fewer, never under 1.</p>" +
+      '<div class="d0-acts"><button type="button" class="d0-stake" data-d23="go"><b>Stitch it</b><span>one line, 8 seconds</span></button><button type="button" class="d0-skip" data-d23="skip">Skip</button></div></div></div>';
+    win.addEventListener("click", function(e){ safe(function(){
+      var t = e.target && e.target.closest ? e.target.closest("[data-d23]") : null; if(!t) return;
+      var a = t.getAttribute("data-d23");
+      if(a === "go" && run && !run.t0){ play(); return; }
+      if(a === "skip"){ safe(function(){ W.SUITE_SYNC.emit("d32", { game:"stitch", skipped:true }); }); shut(); return; }
+      if(a === "x") shut();
+    }); });
+    D.body.appendChild(win);
+    return true;
+  }
+  /* the board's own Roll First Aid: every sheet's HP before; after, the one that went up on a test that passed */
+  D.addEventListener("click", function(e){
+    safe(function(){
+      var b = e.target && e.target.closest ? e.target.closest('button[data-fkey$="|fa-go"]') : null; if(!b || !on() || run) return;
+      var key = b.getAttribute("data-fkey").replace(/\|fa-go$/, ""), was = {};
+      chars().forEach(function(c){ if(c && c.id != null) was[String(c.id)] = Math.round(+c.hp || 0); });
+      setTimeout(function(){ safe(function(){
+        var go = D.querySelector('button[data-fkey="' + key.replace(/"/g, '\\"') + '|fa-go"]'), row = go && go.closest ? go.closest(".fa") : null;
+        var said = String(((row && row.querySelector(".fa-out")) || {}).textContent || "");
+        if(/ - failed/.test(said)) return;
+        var up = chars().filter(function(c){ return c && was[String(c.id)] != null && Math.round(+c.hp || 0) > was[String(c.id)]; });
+        if(up.length === 1 && on()) open({ id:String(up[0].id), from:was[String(up[0].id)], to:Math.round(+up[0].hp || 0) });
+      }); }, 150);
+    });
+  }, true);
+  function reg(){
+    var R = W.HELENA_HOUSERULES; if(!R){ return setTimeout(reg, 300); }
+    R.add({ key:"d23", nr:"NR-313", name:"Hands-on: the stitch (first aid)", date:"2026-12-21", def:true, page:"",
+      line:"After First Aid heals HP, trace a line across the wound without leaving it. Perfect heals 1 more HP; Fail heals 1 fewer (never under 1). Off: no game." });
+  }
+  try{ reg(); }catch(e){}
+  W.HELENA_STITCH = { open:function(o){ return !!safe(function(){ return open(o); }); }, busy:function(){ return !!run; } };
+})();
+</script>
 <script data-suite="cinder-zd29-coreswap">/* D-29 · FUSION CORE SWAP (THE HELENA BIBLE, Book D, W3; taken from the shelf 2026-12-05, night shift).  SHOW (for show).
    "Twist, pull, seat, twist: four gestures in order against a 4 s clock.  For show: a clean swap gets a satisfying clunk."
    - The Fusion pane's own "Load a fresh core" (#btnSwap) first asks: "Swap it by hand" or "Just swap" (always a choice; Just swap is
@@ -115118,6 +115925,7 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
   /* Z079 C7 (12-09): the first ship after 11-29 carries the whole backlog, the things a player sees first at the top.  A new id,
      so every device shows it once per session as before. */
   var RELEASE = { id:"ship-2026-12-21", name:"New since the last game", lines:[
+    "Hands-on games for hacking (the password), repair (the bolts), power armor (the frame), robot repair (the wires) and first aid (the stitch), each behind its House rule",
     "Hands-on games for cooking (the stir), chems (the heat) and lockpicking (the tumblers), each behind its House rule",
     "The Overseer can mark a zone or a road irradiated; everyone in it takes Radiation each round or road scene, and the log says how much.",
     "A party stash at camp or on a vehicle that anyone can fill or empty, and the map remembers which places were picked clean.",
