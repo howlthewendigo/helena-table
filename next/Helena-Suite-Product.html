@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helena Suite — Fallout 2d20 table tools</title>
-<script data-suite="build">window.SUITE_BUILD={id:"739573e1",at:"2026-12-21 09:34 UTC"};</script>
+<script data-suite="build">window.SUITE_BUILD={id:"a04ce1f7",at:"2026-12-21 09:52 UTC"};</script>
 <!-- Built by build-suite.js. Do not hand-edit: change the file under src/ (or the
      zone map generator in its own folder) and re-run `node build-suite.js`. -->
 <style>
@@ -8210,6 +8210,23 @@ html.feel-plain .l22{ border-width:1px; box-shadow:none; }
 .m22 .m22-l textarea{ display:block; width:100%; box-sizing:border-box; margin-top:2px; }
 .m22 .m22-row{ display:flex; gap:8px; margin-top:6px; }
 </style>
+<style data-suite="cinder-zm23-calendar">/* M-23 (Bible W6, SAVES): the calendar (cinder-zm23-calendar.js) - the campaign's date, hour, moon and weather, and the month view. */
+.m23{ margin:0 0 12px; padding:10px 14px; } .m23 > summary{ min-height:44px; display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; cursor:pointer; font-size:var(--fs-sm); text-transform:none; letter-spacing:normal; padding-right:56px; }
+.m23 > summary b{ font-size:var(--fs-md, 1rem); } .m23-when{ font-weight:700; } .m23-mo{ display:inline-flex; align-items:center; gap:6px; } .m23-moon{ width:20px; height:20px; }
+.m23-wx{ padding:2px 8px; border:1px solid rgba(239,230,208,.25); border-radius:999px; }
+.m23-gm, .m23-pin{ display:flex; flex-wrap:wrap; align-items:flex-end; gap:8px; margin:8px 0; }
+.m23-gm label, .m23-pin label{ display:flex; flex-direction:column; gap:4px; font-size:var(--fs-sm); min-width:0; } .m23-pin label{ flex:1 1 200px; }
+.m23-gm input, .m23-gm select, .m23-pin input{ min-height:44px; min-width:0; } .m23-gm .btn, .m23-pin .btn, .m23-mh .btn{ min-height:44px; min-width:44px; }
+.m23-mh{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin:8px 0 4px; }
+.m23-grid{ display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:3px; }
+.m23-w{ text-align:center; font-size:var(--fs-sm); opacity:.7; padding:2px 0; }
+.m23-d{ min-height:52px; min-width:0; padding:3px; display:flex; flex-direction:column; align-items:stretch; gap:2px; text-align:left; background:rgba(239,230,208,.04); border:1px solid rgba(239,230,208,.12); border-radius:4px; color:inherit; font:inherit; font-size:var(--fs-sm); cursor:pointer; overflow:hidden; }
+.m23-d.m23-x{ background:none; border-color:transparent; cursor:default; } .m23-d.today{ border-color:#c9a54a; box-shadow:inset 0 0 0 1px #c9a54a; } .m23-d.pick{ background:rgba(201,165,74,.18); }
+.m23-d.ev > span{ color:#c9a54a; font-weight:700; }
+.m23-e{ display:block; font-style:normal; font-size:var(--fs-xs, .75rem); line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; opacity:.9; }
+.m23-list{ list-style:none; margin:8px 0 0; padding:0; display:flex; flex-direction:column; gap:4px; font-size:var(--fs-sm); } .m23-list li{ overflow-wrap:anywhere; } .m23-list .btn{ min-height:44px; margin-left:6px; }
+.m23-said{ margin:6px 0 0; color:#c9a54a; font-size:var(--fs-sm); } .m23-note{ margin:6px 0 0; font-size:var(--fs-sm); opacity:.75; }
+</style>
 <style data-suite="cinder-zm25-keys">/* M-25 the desk's key strip (src/cinder-zm25-keys.js) */
 .m25-keys{ margin:6px 0 0; font-size:var(--fs-sm); opacity:.8; overflow-wrap:anywhere; }
 </style>
@@ -10458,7 +10475,7 @@ html.s055-nopull, html.s055-nopull body{ overscroll-behavior-y:contain; }
 <header class="suite-bar" role="tablist" aria-label="Modes">
   <div class="suite-brand"><b>Helena Suite</b><span>Alt+1&hellip;9, Alt+0 to switch</span></div>
   <!-- Z037 H: the room (a button to the rail's Table box), Rejoin while Solo, and this page's build -->
-  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-21 09:34 UTC">739573e1</small></div>
+  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-21 09:52 UTC">a04ce1f7</small></div>
     <button class="suite-mode" role="tab" id="mode-suite-fight" data-mode="fight" aria-controls="suite-stage" aria-selected="true">Fight<small>Turn order</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-map" data-mode="map" aria-controls="suite-stage" aria-selected="false">Maps<small>The zone map</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-enc" data-mode="enc" aria-controls="suite-stage" aria-selected="false">Encounter<small>Encounter builder, stat blocks</small></button>
@@ -28172,6 +28189,9 @@ function setPool(which, v){
   /* M-21 (Bible W6, SAVES, 12-21): the Overseer's notes - tools.gmnotes = { notes:[ { id, kind, ref, label, text, at } ] }, at most 200,
      optional, absent on every old save (no notes).  Never drawn on a player's device (R.397's rule).  (src/cinder-zm21-gmnotes.js) */
   GM_OWNED.gmnotes = 1; MULTI.gmnotes = 1; NOTE.gmnotes = "The Overseer's notes are the Overseer's — your change was not shared";
+  /* M-23 (Bible W6, SAVES, 12-21): the calendar - tools.calendar = { date:"YYYY-MM-DD", hour, wx, events:[ { id, date, title } ] },
+     optional, absent on every old save (no campaign date yet).  The Overseer's (src/cinder-zm23-calendar.js). */
+  GM_OWNED.calendar = 1; MULTI.calendar = 1; NOTE.calendar = "The calendar is the Overseer's — your change was not shared";
   /* ROOM CONVERGENCE (2026-09-29): a slice with ONE owner-tool but MANY writers — the fusion rack's
      draw log: anyone at the table may spend a frame, each spend unshifts a line, and set() writes the
      rack's whole slice.  Two same-instant spends: the loser's re-run (pushKey / lostPush) put its
@@ -109384,6 +109404,133 @@ W.HELENA_JOIN = { linkFor:linkFor, list:listVeil, remembered:function(){ return 
   W.HELENA_AGREE = { now:now, set:set };
 })();
 </script>
+<script data-suite="cinder-zm23-calendar">/* M-23 · CALENDAR (THE HELENA BIBLE, Book M, W6; built 2026-12-21, night shift: W6's SAVES in book order, R.493).  SAVES.
+   "The campaign's date and time on every device, with a moon and the weather; a month view with events the Overseer pins."
+   - The one new saved slice: tools.calendar = { date:"YYYY-MM-DD", hour:0..23, wx:"clear"|"rain"|"dust"|"snow"|"rad"|"fog",
+     events:[ { id, date:"YYYY-MM-DD", title } ] }, optional, absent on every old save (no campaign date yet).  The Overseer's
+     (GM_OWNED in build-suite.js).  At most 120 events, 60 letters a title.
+   - Every device: a Calendar card at the top of the Road (#tool-travel, both views): the date, the hour, the moon (its phase reckoned
+     from the date: a mean month of 29.53 days from the new moon of 6 January 2000; drawn here, our own), the weather, and the month
+     view (seven columns, Monday first) with each pinned event on its day, today marked.  Open on a tap; the line above shows always.
+   - The Overseer's card adds: set the date, +1 hour, +8 hours (a rest), Next day, the weather, and pin an event to a day (a tap on a
+     day picks it) or take one off.  Setting the weather also sets C-08's sky on the map (HELENA_SKY), when that is there.
+   - The date's year is the Overseer's to choose: no year is printed by the Guide here (R.500).  One log line for a new day and for an
+     event pinned.  Wrapped: an error here cannot stop a roll, a save or a join.
+   window.HELENA_CAL = { now(), setDate(iso), addHours(n), setWx(k), pin(iso, title), unpin(id), moon(iso) } */
+(function(){
+  "use strict";
+  var W = window, D = document, SLICE = "calendar", MAXE = 120;
+  var WX = { clear:"Clear", rain:"Rain", dust:"Dust", snow:"Snow", rad:"Rad storm", fog:"Fog" };
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var PHASES = ["New moon", "Waxing crescent", "First quarter", "Waxing gibbous", "Full moon", "Waning gibbous", "Last quarter", "Waning crescent"];
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function gm(){ return !!safe(function(){ return W.SUITE_TOOLS.canWrite(SLICE); }); }
+  function say(text){ safe(function(){ var y = W.SUITE_SYNC; if(y && y.emit) y.emit("m23", { text:text }); }); }
+  function isoOk(s){ return typeof s === "string" && /^\d{1,4}-\d{2}-\d{2}$/.test(s) && !isNaN(parse(s)); }
+  function parse(s){ var p = String(s).split("-"); var d = new Date(Date.UTC(2000, +p[1] - 1, +p[2])); d.setUTCFullYear(+p[0]); return d.getUTCMonth() === +p[1] - 1 ? d.getTime() : NaN; }
+  function iso(t){ var d = new Date(t), y = d.getUTCFullYear(); return (y < 1000 ? ("000" + y).slice(-4) : String(y)) + "-" + ("0" + (d.getUTCMonth() + 1)).slice(-2) + "-" + ("0" + d.getUTCDate()).slice(-2); }
+  function rec(v){
+    if(!v || typeof v !== "object" || !isoOk(v.date)) return null;
+    var h = Math.round(+v.hour); if(!(h >= 0 && h <= 23)) h = 8;
+    return { date:v.date, hour:h, wx:WX[v.wx] ? v.wx : "clear",
+      events:(Array.isArray(v.events) ? v.events : []).filter(function(e){ return e && e.id && isoOk(e.date) && String(e.title || "").trim(); }).slice(0, MAXE)
+        .map(function(e){ return { id:String(e.id).slice(0, 40), date:e.date, title:String(e.title).replace(/\s+/g, " ").trim().slice(0, 60) }; }) };
+  }
+  function now(){ return rec(safe(function(){ return W.SUITE_STATE.get().tools[SLICE]; })); }
+  function change(fn){
+    if(!gm()) return false;
+    var r = safe(function(){ return W.SUITE_TOOLS.change(SLICE, function(cur){ var c = rec(cur) || { date:"", hour:8, wx:"clear", events:[] }; if(fn(c) === false) return undefined; return isoOk(c.date) ? c : undefined; }); });
+    return !!r && r.ok !== false;
+  }
+  function long(s){ var d = new Date(parse(s)); return d.getUTCDate() + " " + MONTHS[d.getUTCMonth()] + " " + d.getUTCFullYear(); }
+  function hh(h){ return ("0" + h).slice(-2) + ":00"; }
+  /* the moon: days since the new moon of 2000-01-06 18:14 UTC, over a mean month of 29.530588 days */
+  function moon(s){ var t = parse(s); if(isNaN(t)) return null; var age = ((t + 43200000 - Date.UTC(2000, 0, 6, 18, 14)) / 86400000) % 29.530588; if(age < 0) age += 29.530588;
+    var i = Math.floor((age / 29.530588) * 8 + 0.5) % 8; return { age:age, i:i, name:PHASES[i] }; }
+  function moonSvg(m){
+    var f = m.age / 29.530588, k = Math.cos(f * 2 * Math.PI), r = 10, x = r * k, right = f < 0.5;   /* waxing: lit on the right */
+    var d = "M12 2 A10 10 0 0 " + (right ? 1 : 0) + " 12 22 A" + Math.abs(x).toFixed(2) + " 10 0 0 " + ((right ? k > 0 : k < 0) ? 0 : 1) + " 12 2 Z";
+    return '<svg class="m23-moon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#26221b" style="fill:#26221b" stroke="rgba(239,230,208,.35)"/>' + (f > 0.02 && f < 0.98 ? '<path d="' + d + '" fill="#f2d98f" style="fill:#f2d98f"/>' : "") + "</svg>";
+  }
+  function setDate(s){ if(!isoOk(s)) return false; var was = now(); var ok = change(function(c){ if(c.date === s) return false; c.date = s; }); if(ok) say((was ? "moves the calendar to " : "sets the campaign date: ") + long(s) + "."); return ok; }
+  function addHours(n){
+    n = Math.round(+n) || 0; var c0 = now(); if(!c0 || !n) return false;
+    var tot = c0.hour + n, days = Math.floor(tot / 24), h = ((tot % 24) + 24) % 24, nd = iso(parse(c0.date) + days * 86400000);
+    var ok = change(function(c){ c.hour = h; c.date = nd; });
+    if(ok && days) say("turns the calendar to " + long(nd) + ", " + hh(h) + ".");
+    return ok;
+  }
+  function nextDay(){ var c0 = now(); if(!c0) return false; return addHours(24 - c0.hour + 8); }   /* the next morning, 08:00 */
+  function setWx(k){ if(!WX[k]) return false; var ok = change(function(c){ if(c.wx === k) return false; c.wx = k; });
+    if(ok) safe(function(){ if(W.HELENA_SKY && k !== "fog") W.HELENA_SKY.set({ sky:k }); }); return ok; }
+  function pin(s, title){ var t = String(title || "").replace(/\s+/g, " ").trim().slice(0, 60); if(!isoOk(s) || !t) return false; var c0 = now(); if(!c0 || c0.events.length >= MAXE) return false;
+    var ok = change(function(c){ c.events.push({ id:"e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), date:s, title:t }); });
+    if(ok) say("pins “" + t + "” to " + long(s) + " on the calendar."); return ok; }
+  function unpin(id){ return change(function(c){ var i = -1; c.events.forEach(function(e, j){ if(e.id === id) i = j; }); if(i < 0) return false; c.events.splice(i, 1); }); }
+
+  /* the card */
+  var sig = "", said = "", view = "", pick = "";
+  function month(c){
+    var base = view && isoOk(view + "-01") ? view : c.date.slice(0, 7), first = parse(base + "-01"), d0 = new Date(first);
+    var y = d0.getUTCFullYear(), m = d0.getUTCMonth(), lead = (d0.getUTCDay() + 6) % 7, n = new Date(Date.UTC(2000, m + 1, 0)).getUTCDate();
+    if(m === 1){ n = (y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0)) ? 29 : 28; }
+    var by = {}; c.events.forEach(function(e){ (by[e.date] = by[e.date] || []).push(e); });
+    var cells = ""; for(var i = 0; i < lead; i++) cells += '<div class="m23-d m23-x"></div>';
+    for(var dd = 1; dd <= n; dd++){
+      var s = base + "-" + ("0" + dd).slice(-2), ev = by[s] || [], cls = "m23-d" + (s === c.date ? " today" : "") + (s === pick ? " pick" : "") + (ev.length ? " ev" : "");
+      cells += '<button type="button" class="' + cls + '" data-m23d="' + s + '" aria-label="' + esc(long(s) + (ev.length ? ": " + ev.map(function(e){ return e.title; }).join(", ") : "")) + '"><span>' + dd + "</span>" +
+        ev.slice(0, 2).map(function(e){ return '<i class="m23-e">' + esc(e.title) + "</i>"; }).join("") + (ev.length > 2 ? '<i class="m23-e">+' + (ev.length - 2) + "</i>" : "") + "</button>";
+    }
+    return '<div class="m23-mh"><button type="button" class="btn" data-m23b="prev" aria-label="The month before">‹</button><b>' + MONTHS[m] + " " + y + '</b><button type="button" class="btn" data-m23b="next" aria-label="The month after">›</button></div>' +
+      '<div class="m23-grid">' + ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map(function(w){ return '<div class="m23-w">' + w + "</div>"; }).join("") + cells + "</div>";
+  }
+  function shift(k){ var c = now(); if(!c) return; var base = view || c.date.slice(0, 7), p = base.split("-"), y = +p[0], m = +p[1] - 1 + k; y += Math.floor(m / 12); m = ((m % 12) + 12) % 12; view = (y < 1000 ? ("000" + y).slice(-4) : String(y)) + "-" + ("0" + (m + 1)).slice(-2); }
+  function paint(){
+    var host = D.getElementById("tool-travel"), box = D.getElementById("m23-cal");
+    if(!host){ if(box) box.remove(); return; }
+    var c = now(), me = gm();
+    if(!box){
+      box = D.createElement("details"); box.id = "m23-cal"; box.className = "card m23"; host.insertBefore(box, host.children[1] || null); sig = "";
+      box.addEventListener("click", function(ev){
+        var t = ev.target && ev.target.closest ? ev.target : null; if(!t) return;
+        var day = t.closest("[data-m23d]"), b = t.closest("[data-m23b]");
+        if(day){ ev.preventDefault(); pick = day.getAttribute("data-m23d"); sig = ""; safe(paint); return; }
+        if(!b) return; ev.preventDefault();
+        var a = b.getAttribute("data-m23b");
+        safe(function(){
+          if(a === "prev") shift(-1); else if(a === "next") shift(1);
+          else if(a === "set"){ var f = D.getElementById("m23-date"); said = f && setDate(f.value) ? "Set." : "Pick a date first."; view = ""; }
+          else if(a === "h1") addHours(1); else if(a === "h8") addHours(8); else if(a === "day"){ nextDay(); view = ""; }
+          else if(a === "pin"){ var ti = D.getElementById("m23-title"), cc = now(), s = pick || (cc && cc.date); if(pin(s, ti ? ti.value : "")){ said = "Pinned to " + long(s) + "."; if(ti) ti.value = ""; } else said = "Write the event first."; }
+          else if(a === "unpin"){ unpin(b.getAttribute("data-id")); said = "Taken off."; }
+        });
+        sig = ""; setTimeout(function(){ safe(paint); }, 80);
+      });
+      box.addEventListener("change", function(ev){ if(ev.target && ev.target.id === "m23-wx"){ safe(function(){ setWx(ev.target.value); }); sig = ""; setTimeout(function(){ safe(paint); }, 80); } });
+    }
+    var s = JSON.stringify([c, me, said, view, pick]); if(s === sig) return;
+    if(box.contains(D.activeElement) && D.activeElement && /^(INPUT|SELECT)$/.test(D.activeElement.tagName)) return;   /* the focus guard */
+    sig = s;
+    var open = box.open, keepT = safe(function(){ return D.getElementById("m23-title").value; }) || "";
+    var mo = c ? moon(c.date) : null;
+    var line = c ? '<span class="m23-when">' + esc(long(c.date)) + " · " + hh(c.hour) + "</span>" + (mo ? '<span class="m23-mo">' + moonSvg(mo) + esc(mo.name) + "</span>" : "") + '<span class="m23-wx">' + esc(WX[c.wx]) + "</span>" : "<span>No campaign date yet</span>";
+    var gmTools = me ? '<div class="m23-gm"><label>Date <input type="date" id="m23-date" value="' + esc(c ? c.date : "") + '"></label><button type="button" class="btn" data-m23b="set">Set the date</button>' +
+      (c ? '<button type="button" class="btn" data-m23b="h1">+1 hour</button><button type="button" class="btn" data-m23b="h8">+8 hours</button><button type="button" class="btn" data-m23b="day">Next day</button>' +
+        '<label>Weather <select id="m23-wx">' + Object.keys(WX).map(function(k){ return '<option value="' + k + '"' + (c.wx === k ? " selected" : "") + ">" + WX[k] + "</option>"; }).join("") + "</select></label>" : "") + "</div>" : "";
+    var evs = c ? c.events.filter(function(e){ return !pick || e.date === pick; }).sort(function(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }) : [];
+    box.innerHTML = '<summary><b>Calendar</b> ' + line + "</summary>" + gmTools +
+      (c ? month(c) +
+        (me ? '<div class="m23-pin"><label>Event on ' + esc(long(pick || c.date)) + ' <input id="m23-title" maxlength="60" placeholder="What happens" value="' + esc(keepT) + '"></label><button type="button" class="btn" data-m23b="pin">Pin it</button></div>' : "") +
+        (evs.length ? '<ul class="m23-list">' + evs.map(function(e){ return "<li><b>" + esc(long(e.date)) + "</b> " + esc(e.title) + (me ? ' <button type="button" class="btn" data-m23b="unpin" data-id="' + esc(e.id) + '">Take off</button>' : "") + "</li>"; }).join("") + "</ul>" : "")
+        : (me ? '<p class="m23-note">Set the campaign date to start the calendar; every device shows it.</p>' : "")) +
+      (said && me ? '<p class="m23-said" role="status">' + esc(said) + "</p>" : "");
+    box.open = open;
+  }
+  setInterval(function(){ safe(paint); }, 1500);
+  W.HELENA_CAL = { now:now, setDate:setDate, addHours:addHours, nextDay:nextDay, setWx:setWx, pin:pin, unpin:unpin, moon:moon };
+})();
+</script>
 <script data-suite="cinder-zm25-keys">/* M-25 · KEYBOARD FOR THE OVERSEER (THE HELENA BIBLE, Book M, W6; built 2026-12-09, night shift: the shelf).  SHOW.
    "One-key shortcuts for the desk's ten quick buttons, shown on a card."
    - On the Overseer's device, ten letter keys press the desk's ten buttons (M-01): b Start combat, n Next turn, e End combat,
@@ -116758,6 +116905,7 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
   /* Z079 C7 (12-09): the first ship after 11-29 carries the whole backlog, the things a player sees first at the top.  A new id,
      so every device shows it once per session as before. */
   var RELEASE = { id:"ship-2026-12-21", name:"New since the last game", lines:[
+    "A calendar on the Road: the campaign's date, hour, moon and weather on every device, and a month view with the Overseer's events",
     "The Overseer can keep maps in a library and make new ones from a kind of place and a seed, and pin private notes to characters, places, NPCs and scenes",
     "The Overseer can build places with containers, save fights to drop in, plan tonight's steps, and hide parts of the map from the players",
     "The Overseer can build places with containers ahead of time, and save fights by name to drop in with one press",
