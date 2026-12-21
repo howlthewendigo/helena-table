@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helena Suite — Fallout 2d20 table tools</title>
-<script data-suite="build">window.SUITE_BUILD={id:"a4423ab8",at:"2026-12-21 06:43 UTC"};</script>
+<script data-suite="build">window.SUITE_BUILD={id:"be0a0d7f",at:"2026-12-21 07:15 UTC"};</script>
 <!-- Built by build-suite.js. Do not hand-edit: change the file under src/ (or the
      zone map generator in its own folder) and re-run `node build-suite.js`. -->
 <style>
@@ -6465,6 +6465,30 @@ html.feel-plain .f03-veil{ display:none !important; }
 .f06-t{ display:flex; flex-direction:column; gap:1px; } .f06-t b{ font-size:var(--fs-md); } .f06-c{ font-weight:700; color:#e8c860; } .f06-w{ opacity:.85; }
 html.feel-plain .f06-belt{ display:none !important; }
 </style>
+<style data-suite="cinder-zf08-stash">/* F-08 · The party stash (src/cinder-zf08-stash.js): a box at camp or on a vehicle, under the Party Ledger's bowls */
+.f08{ margin:10px 0; padding:10px; border:1px solid rgba(156,122,60,.5); border-radius:10px; background:#211b15; color:#E8DFCC; max-width:100%; box-sizing:border-box; }
+.f08-h{ display:flex; align-items:center; gap:8px; font-size:var(--fs-sm); letter-spacing:.06em; text-transform:uppercase; margin-bottom:8px; }
+.f08-h small{ display:block; text-transform:none; letter-spacing:0; opacity:.75; }
+.f08-crate{ flex:0 0 32px; image-rendering:pixelated; }
+.f08-where{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:var(--fs-sm); margin-bottom:6px; }
+.f08-msg{ font-size:var(--fs-sm); margin:4px 0 6px; color:#D9A13B; }
+.f08-msg:empty{ display:none; }
+.f08-empty{ margin:6px 0; font-size:var(--fs-sm); font-style:italic; opacity:.75; }
+.f08-rows{ list-style:none; margin:0 0 8px; padding:0; border-top:1px solid rgba(232,223,204,.15); }
+.f08-rows li{ display:flex; align-items:center; gap:8px; padding:4px 0; border-bottom:1px solid rgba(232,223,204,.15); font-size:var(--fs-sm); }
+.f08-n{ flex:1 1 auto; min-width:0; overflow-wrap:anywhere; }
+.f08-put{ display:flex; flex-wrap:wrap; gap:8px; align-items:flex-end; }
+.f08-put label{ display:flex; flex-direction:column; gap:2px; font-size:var(--fs-sm); min-width:0; }
+.f08-put label:first-child{ flex:1 1 220px; }
+html:is(#x, *) body:is(#y, *) .f08 select, html:is(#x, *) body:is(#y, *) .f08 input{ min-height:40px; max-width:100%; padding:4px 8px; border:1px solid rgba(232,223,204,.3); border-radius:6px; background:#17130F; color:#E8DFCC; font:inherit; box-sizing:border-box; }
+html:is(#x, *) body:is(#y, *) .f08 input[type="number"]{ width:5em; }
+html:is(#x, *) body:is(#y, *) .f08 button{ min-height:44px; padding:4px 12px; border:1px solid #9C7A3C; border-radius:6px; background:#2a241d; color:#E8DFCC; font:inherit; font-size:var(--fs-sm); cursor:pointer; }
+html:is(#x, *) body:is(#y, *) .f08 button[disabled]{ opacity:.5; cursor:default; }
+.f08-log{ margin-top:8px; font-size:var(--fs-sm); }
+.f08-log summary{ cursor:pointer; min-height:32px; }
+.f08-log ol{ margin:4px 0 0; padding-left:18px; }
+html.feel-plain .f08{ background:transparent; }
+</style>
 <style data-suite="cinder-zf1-hpbar">/* Z070 P1 (day shift of 11-30): health bars on the turn order's rows, Cinder's ribbon and action bar, and the sheet
    (cinder-zf1-hpbar.js).  Hidden with Effects off; nothing here takes a tap. */
 .hp1{ position:absolute; left:6px; right:6px; bottom:2px; height:5px; pointer-events:none; }
@@ -6951,6 +6975,24 @@ html.feel-still .fa-dr{ transform:translateY(calc(var(--n) * -1em)); }
 .g05-pick select{ min-height:32px; font:inherit; }
 @media (max-width:700px){ .g05-pick select{ min-height:44px; } .g05-pick{ position:static; justify-content:flex-end; } }
 html.feel-plain .g05-place{ display:none !important; }
+</style>
+<style data-suite="cinder-zg06-searched">/* G-06 (Bible W3, SAVES): searched places (cinder-zg06-searched.js) - the desk fold, the row under the finds, the entry card. */
+.g06{ margin-top:12px; padding:10px 14px; } .g06 > summary{ min-height:44px; display:flex; align-items:center; gap:8px; font-weight:700; cursor:pointer; } .g06 > summary small{ font-weight:400; opacity:.8; }
+.g06-row{ display:flex; flex-wrap:wrap; align-items:flex-end; gap:10px; margin:8px 0; } .g06-row label{ display:flex; flex-direction:column; gap:4px; font-size:var(--fs-sm); flex:1 1 180px; min-width:0; }
+.g06-row select, .g06-loot select{ min-height:44px; max-width:100%; font:inherit; font-size:var(--fs-base); padding:4px 8px; } .g06-row .btn, .g06-loot .btn{ min-height:44px; min-width:44px; padding:0 14px; }
+.g06-said{ font-size:var(--fs-md); margin:6px 0 0; color:#cfe3a8; } .g06-note{ font-size:var(--fs-sm); opacity:.75; margin:6px 0 0; }
+.g06-list{ list-style:none; margin:6px 0 0; padding:0; font-size:var(--fs-sm); } .g06-list li{ display:flex; align-items:center; gap:8px; padding:3px 0; }
+.g06-list svg{ flex:0 0 16px; image-rendering:pixelated; }
+.g06-loot{ display:flex; flex-wrap:wrap; align-items:flex-end; gap:10px; margin:10px 0; padding:8px 10px; border:1px dashed rgba(184,145,63,.6); border-radius:6px; }
+.g06-loot label{ display:flex; flex-direction:column; gap:4px; font-size:var(--fs-sm); flex:1 1 200px; min-width:0; }
+.g06-card{ box-sizing:border-box; position:fixed; left:50%; top:200px; transform:translateX(-50%); z-index:2147482440; display:flex; align-items:center; gap:12px; max-width:92vw;
+  padding:10px 16px 10px 10px; background:#17140f; color:#efe6d0; border:2px solid #7a5a34; border-radius:6px; box-shadow:0 8px 26px rgba(0,0,0,.55); pointer-events:none; font-size:var(--fs-lg);
+  animation:g06in .3s ease-out both; transition:opacity .45s ease-in; }
+.g06-card.g06-out{ opacity:0; }
+.g06-pic svg{ display:block; image-rendering:pixelated; }
+.g06-still, html.feel-plain .g06-card{ animation:none !important; transition:none !important; }
+@keyframes g06in{ from{ opacity:0; transform:translate(-50%, -10px) scale(.96); } to{ opacity:1; transform:translate(-50%, 0); } }
+@media (prefers-reduced-motion: reduce){ .g06-card{ animation:none !important; } }
 </style>
 <style data-suite="cinder-zg09-goodfind">/* G-09 (Bible W2, shelf): the good find (cinder-zg09-goodfind.js). */
 .g09-veil{ position:fixed; inset:0; z-index:10135; display:flex; align-items:center; justify-content:center; background:rgba(6,6,4,.55); cursor:pointer; transition:opacity .3s; }
@@ -10236,7 +10278,7 @@ html.s055-nopull, html.s055-nopull body{ overscroll-behavior-y:contain; }
 <header class="suite-bar" role="tablist" aria-label="Modes">
   <div class="suite-brand"><b>Helena Suite</b><span>Alt+1&hellip;9, Alt+0 to switch</span></div>
   <!-- Z037 H: the room (a button to the rail's Table box), Rejoin while Solo, and this page's build -->
-  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-21 06:43 UTC">a4423ab8</small></div>
+  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-21 07:15 UTC">be0a0d7f</small></div>
     <button class="suite-mode" role="tab" id="mode-suite-fight" data-mode="fight" aria-controls="suite-stage" aria-selected="true">Fight<small>Turn order</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-map" data-mode="map" aria-controls="suite-stage" aria-selected="false">Maps<small>The zone map</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-enc" data-mode="enc" aria-controls="suite-stage" aria-selected="false">Encounter<small>Encounter builder, stat blocks</small></button>
@@ -14012,6 +14054,33 @@ root.BESTIARY_RULES = {
        when PRESENT (poolRec; the engine is data/pool.js) — so a slice that never ate is byte-for-byte the slice it always was (an
        old save loads with empty bowls and nothing is written) */
     if(isRec(s.pool)) out.pool = poolRec(s.pool);
+    /* F-08 (THE HELENA BIBLE, W3, SAVES; 2026-12-21): THE PARTY STASH rides the slice when PRESENT (stashRec) — so a slice that
+       never stashed is byte-for-byte the slice it always was (an old save loads with no stash and nothing is written) */
+    if(isRec(s.stash)) out.stash = stashRec(s.stash);
+    return out;
+  }
+  /* F-08: the party stash.  { boxes:{ "<place>":[row] }, log:[{ at, who, dir, box, name, qty }] }
+       boxes  a box per place: "camp", or "v:<vehicle id>" (src/vehicles.js); each a list of the shelf's own rows (row()), so a
+              thing put in and taken out comes back the thing it was (found, worn, legendary, its set's HP and mods).  Stash rows
+              take NO slot on the ledger: they are at camp or on the vehicle, not carried (slotsOf counts items and held only).
+              An empty box is dropped.
+       log    who put what in, or took it out, newest last; the last STASH_LOG kept */
+  var STASH_LOG = 40, STASH_BOXES = 24;
+  function stashRec(v){
+    var st = isRec(v) ? v : {}, b = isRec(st.boxes) ? st.boxes : {}, out = { boxes:{}, log:[] }, n = 0;
+    Object.keys(b).forEach(function(k){
+      var key = str(k).slice(0, 60);
+      if(!key || n >= STASH_BOXES) return;
+      var rows = [];
+      list(b[k]).forEach(function(r){ var x = row(r); if(x && x.qty > 0) rows.push(x); });
+      if(rows.length){ out.boxes[key] = rows; n++; }
+    });
+    list(st.log).forEach(function(e){
+      if(!isRec(e) || !str(e.name).trim()) return;
+      out.log.push({ at:str(e.at).slice(0, 40), who:str(e.who).slice(0, 60), dir:e.dir === "out" ? "out" : "in", box:str(e.box).slice(0, 60),
+                     name:str(e.name).trim().slice(0, 120), qty:int(e.qty, 0) });
+    });
+    if(out.log.length > STASH_LOG) out.log = out.log.slice(-STASH_LOG);
     return out;
   }
   /* Z051 P1: the pool's record, tolerant of anything.  { food, water, hp, tokens:[tok], active:[tok + on, onName, fid, after] }
@@ -15742,6 +15811,7 @@ root.BESTIARY_RULES = {
   API.stacks      = stacks;
   API.empty       = empty;
   API.normalise   = normalise;
+  API.stashRec    = stashRec;   /* F-08: the party stash (src/cinder-zf08-stash.js) */
   API.poolRec     = poolRec;    /* Z051 P1: the party's bowls, HP reserve and buff tokens (data/pool.js) */
   API.norm        = norm;       /* the CATALOGUE's normaliser — lookup only */
   API.nameKey     = nameKey;    /* row identity — never norm(); see ident() */
@@ -29612,6 +29682,9 @@ function setPool(which, v){
   /* B-29 (Bible W3, SAVES, 12-21): zone names - tools.znames = { "<map seed>": { "<zone id>": "the bar" } }, optional, absent on every
      old save (the map's own names).  The Overseer's (src/cinder-zb29-znames.js); SUITE_TOKENS.zoneName answers with it. */
   GM_OWNED.znames = 1; MULTI.znames = 1; NOTE.znames = "Naming zones is the Overseer's — your change was not shared";
+  /* G-06 (Bible W3, SAVES, 12-21): searched places - tools.searched = { "<map seed>": { "<zone id>": { at, night, by } } }, optional,
+     absent on every old save (no place searched).  The Overseer's (src/cinder-zg06-searched.js). */
+  GM_OWNED.searched = 1; MULTI.searched = 1; NOTE.searched = "Marking searched places is the Overseer's — your change was not shared";
   /* ROOM CONVERGENCE (2026-09-29): a slice with ONE owner-tool but MANY writers — the fusion rack's
      draw log: anyone at the table may spend a frame, each spend unshifts a line, and set() writes the
      rack's whole slice.  Two same-instant spends: the loser's re-run (pushKey / lostPush) put its
@@ -99809,6 +99882,184 @@ last = get(); follow();
   W.HELENA_BELT = { kinds:kinds, eats:eats };
 })();
 </script>
+<script data-suite="cinder-zf08-stash">/* F-08 · THE PARTY STASH (THE HELENA BIBLE, Book F, W3; built 2026-12-21, night shift).  SAVES.
+   "A shared container at camp or on the vehicle; anyone can put in or take out, with a log."
+   - The one new saved field: tools.ledger.stash = { boxes:{ "camp" | "v:<vehicle id>":[row] }, log:[{ at, who, dir, box, name, qty }] },
+     optional, absent on every old save (data/ledger.js stashRec; normalise carries it only when present).  It rides the party
+     ledger's slice, which every room member may write, so a move between the shelf and a box is ONE write: the row leaves one list
+     and joins the other together, or nothing moves.
+   - Boxes: the camp's, and one on each vehicle at the table (HELENA_VEH.list).  A vehicle taken off the table leaves its box
+     standing, named "a vehicle no longer here", so nothing in it is ever lost; it can still be emptied.
+   - Put in: a row off the party ledger's shelf (the shelf's own take(), so a stack splits and a worn set keeps its HP and mods).
+     Take out: back onto the shelf (the shelf's own addRow), refused by name when the ledger would be fuller than it holds — the
+     ledger's own capacity rule.  Stash rows take no ledger slot: they are at camp or on the vehicle, not carried.
+     A pack reaches the box through the sheet's own "→ ledger" first, and the box reaches a pack through the ledger's own send.
+   - Every press: one write, one line in the room's log with the haul's Undo (HELENA_HAUL), and a line in the stash's own log
+     (who, what, how many, which box), the last 40 kept and the last 8 shown.
+   - Where: the Party Ledger's card, under the bowls (#mc-pool) — Classic's Trader and Cinder's Trader both.  Words only under
+     #plain (no crate).  Wrapped: an error here cannot stop a roll, a save or a join.
+   window.HELENA_STASH = { boxes(), places(), put(box, rowId, qty), take(box, rowId, qty), log() } */
+(function(){
+  "use strict";
+  var W = window, D = document, pick = "camp", said = "", sig = "", root = null;
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function LG(){ return W.HELENA_LEDGER || null; }
+  function S(){ return W.SUITE_STATE || null; }
+  function plain(){ var f = W.HELENA_FEEL; return !!(f && f.plain) || D.documentElement.classList.contains("feel-plain"); }
+  function state(){ return safe(function(){ return S().get(); }) || {}; }
+  function ledger(m){ var t = m && m.tools && typeof m.tools === "object" ? m.tools.ledger : null; return safe(function(){ return LG().normalise(t); }) || { items:[] }; }
+  function stashOf(L){ return safe(function(){ return LG().stashRec(L.stash); }) || { boxes:{}, log:[] }; }
+  function who(){ return String(safe(function(){ return W.SUITE_SYNC.status().nick; }) || "").trim().slice(0, 60) || "Someone"; }
+  function now(){ return safe(function(){ var d = new Date(), p = function(n){ return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes()); }) || ""; }   /* this device's own clock */
+  function qn(v, hi){ var n = Math.round(+v); return isFinite(n) && n >= 1 ? Math.min(n, hi) : 1; }
+
+  /* the places a box can be: the camp, every vehicle at the table, and any box whose vehicle has gone */
+  function places(){
+    var out = [{ key:"camp", name:"Camp" }], seen = { camp:1 };
+    (safe(function(){ return W.HELENA_VEH.list(); }) || []).forEach(function(v){
+      if(!v || v.id == null) return; var k = "v:" + v.id; if(seen[k]) return; seen[k] = 1;
+      out.push({ key:k, name:String(v.name || "the vehicle").slice(0, 60) });
+    });
+    Object.keys(stashOf(ledger(state())).boxes).forEach(function(k){ if(!seen[k]){ seen[k] = 1; out.push({ key:k, name:"a vehicle no longer here", gone:true }); } });
+    return out;
+  }
+  function placeName(k){ var p = places().filter(function(x){ return x.key === k; })[0]; return p ? p.name : "a vehicle no longer here"; }
+  function boxWord(k){ return k === "camp" ? "the camp stash" : "the stash on " + placeName(k); }
+  function boxes(){ return JSON.parse(JSON.stringify(stashOf(ledger(state())).boxes)); }
+  function log(){ return stashOf(ledger(state())).log.slice(); }
+
+  /* ONE write: the ledger slice, the shelf and the box together.  fn(L, st) answers false to write nothing; it may run again on the
+     room's state when another device wrote first, so it reads everything from what it is handed. */
+  function write(fn){
+    var U = S(), ok = false; if(!U || typeof U.update !== "function" || !LG()) return false;
+    U.update(function(m){
+      ok = false;
+      var L = LG().normalise(m.tools && typeof m.tools === "object" ? m.tools.ledger : null), st = LG().stashRec(L.stash);
+      if(fn(L, st) === false) return;
+      L.stash = LG().stashRec(st);
+      if(!m.tools || typeof m.tools !== "object" || Array.isArray(m.tools)) m.tools = {};
+      m.tools.ledger = L; ok = true;
+    });
+    return ok;
+  }
+  function begin(){ var H = W.HELENA_HAUL; return safe(function(){ return H && typeof H.begin === "function" ? H.begin() : null; }); }
+  function line(before, text){
+    var H = W.HELENA_HAUL, key = safe(function(){ return before && H && typeof H.keep === "function" ? H.keep(before, text, { chars:[] }) : null; });
+    if(!key) safe(function(){ W.SUITE_SYNC.emit("roll", { text:text, charId:"" }); });
+    return key;
+  }
+  function entry(st, dir, box, name, qty){ st.log.push({ at:now(), who:who(), dir:dir, box:box, name:name, qty:qty }); }
+
+  function put(box, rowId, qty){
+    box = String(box || "camp");
+    var L0 = ledger(state()), r0 = L0.items.filter(function(r){ return r.id === String(rowId); })[0];
+    if(!r0) return { ok:false, note:"That row is no longer on the party ledger — nothing moved." };
+    var n = qn(qty, r0.qty), name = r0.name, before = begin(), why = "";
+    var done = write(function(L, st){
+      var t = LG().take(L, String(rowId), n);
+      if(t.error || !t.row){ why = t.error || ""; return false; }
+      var a = LG().addRow(st.boxes[box] || [], t.row);
+      if(a.error){ why = a.error; return false; }
+      L.items = t.slice.items; st.boxes[box] = a.items; entry(st, "in", box, name, n);
+    });
+    if(!done) return { ok:false, note:(why ? why.charAt(0).toUpperCase() + why.slice(1) : "Someone else changed the party ledger first") + " — nothing moved." };
+    var text = "Put " + n + " × " + name + " in " + boxWord(box);
+    line(before, text);
+    return { ok:true, note:text + "." };
+  }
+  function take(box, rowId, qty){
+    box = String(box || "camp");
+    var b0 = stashOf(ledger(state())).boxes[box] || [], r0 = b0.filter(function(r){ return r.id === String(rowId); })[0];
+    if(!r0) return { ok:false, note:"That is no longer in " + boxWord(box) + " — nothing moved." };
+    var n = qn(qty, r0.qty), name = r0.name, before = begin(), why = "";
+    var done = write(function(L, st){
+      var rows = st.boxes[box] || [], i = -1;
+      rows.forEach(function(r, j){ if(i < 0 && r.id === String(rowId)) i = j; });
+      if(i < 0 || rows[i].qty < n){ why = "that is no longer in " + boxWord(box); return false; }
+      var lift = JSON.parse(JSON.stringify(rows[i])); lift.qty = n;
+      if(n >= rows[i].qty) rows.splice(i, 1);
+      else { rows[i].qty -= n; delete rows[i].armMods; delete rows[i].armSet; lift.id = "r" + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36); }
+      var was = LG().slotsOf(L), a = LG().addRow(L.items, lift);
+      if(a.error){ why = a.error; return false; }
+      var next = { items:a.items }; Object.keys(L).forEach(function(k){ if(k !== "items") next[k] = L[k]; });
+      var used = LG().slotsOf(next), cap = LG().capacityOf(next);
+      if(used > cap && used > was){ why = "the party ledger is full (" + used + " / " + cap + " slots with it) — make room first"; return false; }
+      L.items = a.items; st.boxes[box] = rows; entry(st, "out", box, name, n);
+    });
+    if(!done) return { ok:false, note:(why ? why.charAt(0).toUpperCase() + why.slice(1) : "Someone else changed the party ledger first") + " — nothing moved." };
+    var text = "Took " + n + " × " + name + " out of " + boxWord(box) + ", onto the party ledger";
+    line(before, text);
+    return { ok:true, note:text + "." };
+  }
+
+  /* ---- the card ---- */
+  var CRATE = '<svg class="f08-crate" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="9" width="26" height="19" fill="#7a5a34" stroke="#2c1f10" stroke-width="2"/>' +
+    '<rect x="3" y="6" width="26" height="5" fill="#94703f" stroke="#2c1f10" stroke-width="2"/><path d="M3 15h26M3 22h26" stroke="#2c1f10" stroke-width="1.5"/>' +
+    '<path d="M9 9v19M23 9v19" stroke="#5c4223" stroke-width="2"/><rect x="13" y="13" width="6" height="5" fill="#c9b27a" stroke="#2c1f10" stroke-width="1"/></svg>';
+  function rowsHtml(rows){
+    if(!rows.length) return '<p class="f08-empty">Nothing in it.</p>';
+    return '<ul class="f08-rows">' + rows.map(function(r){
+      return '<li><span class="f08-n">' + esc(r.name) + ' <b>× ' + r.qty + "</b></span>" +
+        (r.qty > 1 ? '<input type="number" min="1" max="' + r.qty + '" value="1" data-f08q="' + esc(r.id) + '" aria-label="How many ' + esc(r.name) + ' to take out">' : "") +
+        '<button type="button" data-f08a="out" data-id="' + esc(r.id) + '">Take out</button></li>';
+    }).join("") + "</ul>";
+  }
+  function html(){
+    var L = ledger(state()), st = stashOf(L), ps = places();
+    if(!ps.some(function(p){ return p.key === pick; })) pick = "camp";
+    var rows = st.boxes[pick] || [], shelf = L.items.filter(function(r){ return r.qty > 0; });
+    var lg = st.log.slice(-8).reverse();
+    return '<div class="f08-h">' + (plain() ? "" : CRATE) + '<span>The party stash <small>left at camp or on a vehicle; anyone can put in or take out</small></span></div>' +
+      '<label class="f08-where">Which box <select data-f08="box">' + ps.map(function(p){
+        var c = (st.boxes[p.key] || []).length;
+        return '<option value="' + esc(p.key) + '"' + (p.key === pick ? " selected" : "") + ">" + esc(p.key === "camp" ? "Camp" : p.name) + (c ? " (" + c + ")" : "") + "</option>";
+      }).join("") + "</select></label>" +
+      '<div class="f08-msg" role="status" aria-live="polite">' + esc(said) + "</div>" +
+      rowsHtml(rows) +
+      '<div class="f08-put"><label>From the party ledger <select data-f08="row">' +
+        (shelf.length ? shelf.map(function(r){ return '<option value="' + esc(r.id) + '">' + esc(r.name) + " × " + r.qty + "</option>"; }).join("") : '<option value="">the shelf is empty</option>') +
+        '</select></label><label>How many <input type="number" min="1" value="1" data-f08="n"></label>' +
+        '<button type="button" data-f08a="in"' + (shelf.length ? "" : " disabled") + ">Put in</button></div>" +
+      (lg.length ? '<details class="f08-log"><summary>Who put in, who took out</summary><ol>' + lg.map(function(e){
+        return "<li>" + esc(e.at.slice(11) || e.at) + " · " + esc(e.who) + (e.dir === "out" ? " took " : " put ") + e.qty + " × " + esc(e.name) +
+          (e.dir === "out" ? " out of " : " in ") + esc(boxWord(e.box)) + "</li>";
+      }).join("") + "</ol></details>" : "");
+  }
+  function paint(force){
+    var anchor = D.getElementById("mc-pool"); if(!anchor || !anchor.parentNode) return;
+    var L = ledger(state());
+    var k = JSON.stringify([L.items.map(function(r){ return [r.id, r.qty]; }), L.stash || null, places(), pick, plain(), said]);
+    if(!force && root && root.isConnected && root.previousSibling === anchor && k === sig) return;
+    var act = D.activeElement; if(!force && root && act && root.contains(act) && /INPUT|SELECT/.test(act.tagName)) return;
+    sig = k;
+    var keep = {}; if(root) root.querySelectorAll("[data-f08]").forEach(function(x){ keep[x.getAttribute("data-f08")] = x.value; });
+    var wasOpen = !!(root && root.querySelector("details.f08-log") && root.querySelector("details.f08-log").open);
+    if(!root){ root = D.createElement("section"); root.id = "f08-stash"; root.className = "f08"; root.setAttribute("aria-label", "The party stash"); wire(root); }
+    if(root.parentNode !== anchor.parentNode || root.previousSibling !== anchor) anchor.parentNode.insertBefore(root, anchor.nextSibling);
+    root.innerHTML = html();
+    ["row", "n"].forEach(function(n){ var x = root.querySelector('[data-f08="' + n + '"]'); if(x && keep[n] != null && (n === "n" || x.querySelector('option[value="' + keep[n].replace(/"/g, "") + '"]'))) x.value = keep[n]; });
+    if(wasOpen){ var d = root.querySelector("details.f08-log"); if(d) d.open = true; }
+  }
+  function wire(el){
+    el.addEventListener("change", function(e){ safe(function(){
+      var t = e.target; if(t && t.getAttribute && t.getAttribute("data-f08") === "box"){ pick = t.value || "camp"; said = ""; paint(true); }
+    }); });
+    el.addEventListener("click", function(e){ safe(function(){
+      var b = e.target && e.target.closest ? e.target.closest("[data-f08a]") : null; if(!b) return;
+      var a = b.getAttribute("data-f08a"), r;
+      if(a === "in"){ var s = el.querySelector('[data-f08="row"]'), n = el.querySelector('[data-f08="n"]'); r = put(pick, s ? s.value : "", n ? n.value : 1); if(r.ok && n) n.value = "1"; }
+      else if(a === "out"){ var id = b.getAttribute("data-id"), q = el.querySelector('[data-f08q="' + id + '"]'); r = take(pick, id, q ? q.value : 1); }
+      if(r) said = r.note || "";
+      paint(true);
+    }); });
+  }
+  function start(){ setInterval(function(){ safe(function(){ paint(false); }); }, 1200); safe(function(){ paint(true); }); }
+  if(D.readyState === "loading") D.addEventListener("DOMContentLoaded", start); else start();
+  W.HELENA_STASH = { boxes:boxes, places:places, put:put, take:take, log:log };
+})();
+</script>
 <script data-suite="cinder-zf1-hpbar">/* Z070 P1 (day shift of 2026-11-30): HEALTH BARS off the map - every turn-order row, Cinder's initiative ribbon and its action bar's
    medallion, and the open sheet (with current/max in numbers, the plate above, the rads cap).  The map's own bar is drawn by the
    token layer (src/table-tokens.js, hpBar).  Display only: every number is read (the turn order's rows carry hp {now, total}; a
@@ -102670,6 +102921,128 @@ W.HELENA_GEAR = { core:core, suggestFor:suggestFor, accept:accept, sellList:sell
   }
   setInterval(function(){ safe(paint); }, 900);
   W.HELENA_PLACES = { kinds:kinds, svg:svg };
+})();
+</script>
+<script data-suite="cinder-zg06-searched">/* G-06 · SEARCHED PLACES STAY SEARCHED (THE HELENA BIBLE, Book G, W3; built 2026-12-21, night shift, after W4's list: R.477).  SAVES.
+   "A place on the map remembers that it's been picked clean, and when."
+   - The one new saved slice: tools.searched = { "<map seed>": { "<zone id>": { at, night, by } } }, optional, absent on every old save
+     (no place searched), keyed by the map's seed as B-29's names and B-30's marks are, so a new map starts unsearched.  The Overseer's
+     (GM_OWNED in build-suite.js): the Overseer runs the searches (the Scavenger's Tables).
+   - "When": the night count (SUITE_STATE night, which every Nightfall moves) and this device's date and time.
+   - The Overseer marks a zone picked clean from a fold on the desk (#tool-loot, both views), or from a row under the Scavenger's Tables'
+     finds right after a search; "Not searched" takes it off.  Each says one line in the log.
+   - The map remembers it: an open, empty crate of our own (8 x 8 cells, 32 px, made in code) on the zone with "night 3" under it; and a
+     character's token coming into a searched zone shows every device a card for 4 s: "Joel: picked clean on night 3".
+   - Under #plain the card has no motion.  Wrapped: an error here cannot stop a roll, a save or a join.
+   window.HELENA_SEARCHED = { all(), at(zone), set(zone, on) } */
+(function(){
+  "use strict";
+  var W = window, D = document, NS = "http://www.w3.org/2000/svg", SLICE = "searched";
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  var PX = ["..bbbbbb", ".b....b.", "aaaaaaaa", "adddddda", "adddddda", "accaacca", "accaacca", "aaaaaaaa"], COL = { a:"#5c4223", b:"#94703f", c:"#7a5a34", d:"#17140f" };
+  function pic(size){ var s = '<svg xmlns="' + NS + '" viewBox="0 0 8 8" width="' + (size || 32) + '" height="' + (size || 32) + '" shape-rendering="crispEdges" aria-hidden="true">';
+    PX.forEach(function(row, y){ for(var x = 0; x < 8; x++){ var ch = row.charAt(x); if(ch !== ".") s += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + COL[ch] + '"/>'; } }); return s + "</svg>"; }
+  function seed(){ return String(safe(function(){ return W.SUITE_STATE.get().tools.map.seed; }) || ""); }
+  function rec(v){ if(!v || typeof v !== "object") return null; var n = Math.round(+v.night); return { at:String(v.at || "").slice(0, 20), night:isFinite(n) && n > 0 ? n : 0, by:String(v.by || "").slice(0, 60) }; }
+  function all(){ var t = safe(function(){ return W.SUITE_STATE.get().tools[SLICE]; }), s = seed(), o = t && typeof t === "object" && t[s] && typeof t[s] === "object" ? t[s] : {}, out = {};
+    Object.keys(o).forEach(function(z){ var r = rec(o[z]); if(r) out[z] = r; }); return out; }
+  function at(z){ return all()[String(z)] || null; }
+  function gm(){ return !!safe(function(){ return W.SUITE_TOOLS.canWrite(SLICE); }); }
+  function night(){ var n = Math.round(+safe(function(){ return W.SUITE_STATE.get().night; })); return isFinite(n) && n > 0 ? n : 0; }
+  function stamp(){ var d = new Date(), p = function(n){ return (n < 10 ? "0" : "") + n; }; return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes()); }
+  function who(){ return String(safe(function(){ return W.SUITE_SYNC.status().nick; }) || "").trim().slice(0, 60) || "The Overseer"; }
+  function when(r){ return r.night ? "night " + r.night : (r.at ? r.at.slice(5, 10) : ""); }
+  function whenLong(r){ return (r.night ? "on night " + r.night : "") + (r.at ? (r.night ? " (" + r.at + ")" : "on " + r.at) : ""); }
+  function zones(){ return (safe(function(){ return W.HELENA_MAP.map().zones; }) || []).filter(function(z){ return z && z.id != null; }); }
+  function zoneOf(id){ return zones().filter(function(z){ return String(z.id) === String(id); })[0] || null; }
+  function zname(z){ var t = safe(function(){ return W.SUITE_TOKENS.zoneName(z.id); }); if(t) return String(t); return (z.code != null ? z.code + " · " : "") + (z.name || "zone " + z.id); }
+  function say(text){ safe(function(){ var y = W.SUITE_SYNC; if(y && y.emit) y.emit("g06", { text:text }); }); }
+  function set(z, on){
+    var s = seed(); if(!s || z == null || z === "" || !gm()) return false;
+    var r0 = on ? { at:stamp(), night:night(), by:who() } : null;
+    var r = safe(function(){ return W.SUITE_TOOLS.change(SLICE, function(cur){ var c = cur && typeof cur === "object" && !Array.isArray(cur) ? JSON.parse(JSON.stringify(cur)) : {};
+      var m = c[s] && typeof c[s] === "object" ? c[s] : {}; if(r0) m[String(z)] = r0; else delete m[String(z)];
+      if(Object.keys(m).length) c[s] = m; else delete c[s]; return c; }); });
+    if(r && r.ok === false) return false;
+    var zz = zoneOf(z), nm = zz ? zname(zz) : "The zone";
+    say(r0 ? nm + " is picked clean (" + whenLong(r0) + ")." : nm + " is marked not searched again.");
+    drawn = ""; return true;
+  }
+
+  /* the stage: the crate on each searched zone, beside B-30's mark when the zone has one */
+  var drawn = "";
+  function draw(){
+    var svg = D.querySelector("#stage svg"); if(!svg) return;
+    var g = svg.querySelector("#g06-g"), m = all(), zs = zones(), mk = safe(function(){ return W.HELENA_ZMARKS.all(); }) || {}, sig = seed() + JSON.stringify(m) + JSON.stringify(mk) + zs.length;
+    if(g && drawn === sig && g.parentNode === svg) return;
+    var tok = svg.querySelector(".zm-tok"); while(tok && tok.parentNode && tok.parentNode !== svg) tok = tok.parentNode;
+    if(!g){ g = D.createElementNS(NS, "g"); g.id = "g06-g"; g.setAttribute("pointer-events", "none"); }
+    if(tok && tok.parentNode === svg){ if(g.parentNode !== svg || (g.compareDocumentPosition(tok) & 2)) svg.insertBefore(g, tok); } else if(g.parentNode !== svg) svg.appendChild(g);
+    var h = ""; zs.forEach(function(z){ var r = m[String(z.id)]; if(!r || z.cx == null) return;
+      var x = +z.cx - 16 + (mk[String(z.id)] ? 40 : 0), y = +z.cy + 34, w = when(r);
+      h += '<g transform="translate(' + x + "," + y + ')" class="g06-mk"><rect x="-3" y="-3" width="38" height="' + (w ? 52 : 38) + '" rx="4" fill="#17140f" fill-opacity=".82" stroke="#efe6d0" stroke-opacity=".5"/>' +
+        pic(32).replace("<svg ", '<svg x="0" y="0" ') + (w ? '<text x="16" y="45" text-anchor="middle" font-size="10" fill="#efe6d0">' + esc(w) + "</text>" : "") +
+        "<title>Picked clean " + esc(whenLong(r)) + "</title></g>"; });
+    g.innerHTML = h; drawn = sig;
+  }
+  /* on entry: a character's token comes into a searched zone */
+  var where = null;
+  function still(){ return !!safe(function(){ return W.HELENA_FEEL.plain; }) || D.documentElement.classList.contains("feel-plain") || !!safe(function(){ return W.matchMedia("(prefers-reduced-motion: reduce)").matches; }); }
+  function card(name, r){
+    var old = D.getElementById("g06-card"); if(old) old.remove();
+    var c = D.createElement("div"); c.id = "g06-card"; c.className = "g06-card" + (still() ? " g06-still" : ""); c.setAttribute("role", "status");
+    c.innerHTML = '<span class="g06-pic">' + pic(48) + '</span><span class="g06-t"><b>' + esc(name) + "</b>: this place was picked clean " + esc(whenLong(r)) + ".</span>";
+    D.body.appendChild(c); setTimeout(function(){ c.classList.add("g06-out"); }, 3500); setTimeout(function(){ c.remove(); }, 4000);
+  }
+  function watch(){
+    var toks = safe(function(){ return W.SUITE_STATE.get().tokens; }) || [], now = {}, m = all();
+    toks.forEach(function(t){ if(t && typeof t.id === "string" && t.id.indexOf("c:") === 0 && t.zone != null) now[t.id] = { z:String(t.zone), name:t.name || "" }; });
+    if(where){ Object.keys(now).forEach(function(id){ var was = where[id], n = now[id]; if(!was || was.z === n.z) return; var r = m[n.z]; if(!r) return;
+      var nm = n.name || safe(function(){ return (W.SUITE_STATE.get().chars || []).filter(function(c){ return "c:" + c.id === id; })[0].name; }) || "A character"; card(nm, r); }); }
+    where = now;
+  }
+
+  /* the Overseer's fold on the desk, and the row under the Scavenger's Tables' finds */
+  var sig = "", said = "", lsig = "", lsaid = "";
+  function options(keep){ var m = all(); return zones().map(function(z){ var v = String(z.id), r = m[v]; return '<option value="' + esc(v) + '"' + (v === keep ? " selected" : "") + ">" + esc(zname(z)) + (r ? " (picked clean, " + esc(when(r)) + ")" : "") + "</option>"; }).join(""); }
+  function press(box, sel, b){
+    var z = box.querySelector(sel).value, on = b.getAttribute("data-g06") === "on", zz = zoneOf(z), ok = set(z, on), r = at(z);
+    return !ok ? "Not marked: the map is the Overseer's." : (zz ? zname(zz) : "The zone") + (on ? " is picked clean" + (r ? ", " + whenLong(r) : "") + "." : " is not searched.");
+  }
+  function paint(){
+    var host = D.getElementById("tool-loot"), box = D.getElementById("g06-fold");
+    if(!host || !gm()){ if(box) box.remove(); sig = ""; return; }
+    if(!box){ box = D.createElement("details"); box.id = "g06-fold"; box.className = "card g06"; host.insertBefore(box, host.children[1] || null); sig = "";
+      box.addEventListener("click", function(e){ var b = e.target && e.target.closest ? e.target.closest("[data-g06]") : null; if(!b) return; e.preventDefault();
+        safe(function(){ said = press(box, ".g06-z", b); }); sig = ""; setTimeout(function(){ safe(paint); safe(draw); }, 80); }); }
+    var zs = zones(), m = all(), s = JSON.stringify([seed(), m, zs.length, said, safe(function(){ return W.HELENA_ZNAMES.all(); })]); if(s === sig) return; sig = s;
+    var keepZ = safe(function(){ return box.querySelector(".g06-z").value; }), open = box.open, ks = Object.keys(m);
+    box.innerHTML = "<summary>Searched places <small>" + (zs.length ? (ks.length ? ks.length + (ks.length === 1 ? " zone picked clean" : " zones picked clean") : "none on this map") : "no map yet") + "</small></summary>" +
+      (zs.length ? '<div class="g06-row"><label>Zone <select class="g06-z">' + options(keepZ) + "</select></label>" +
+        '<button type="button" class="btn" data-g06="on">Picked clean</button><button type="button" class="btn" data-g06="off">Not searched</button></div>' : "") +
+      (said ? '<p class="g06-said" role="status">' + esc(said) + "</p>" : "") +
+      (ks.length ? '<ul class="g06-list">' + ks.map(function(k){ var z = zoneOf(k), r = m[k]; return "<li>" + (still() ? "" : pic(16)) + "<span><b>" + esc(z ? zname(z) : "zone " + k) + "</b> picked clean " + esc(whenLong(r)) + (r.by ? " · " + esc(r.by) : "") + "</span></li>"; }).join("") + "</ul>" : "") +
+      '<p class="g06-note">The map keeps a crate on each searched zone, and a character coming into one is told when it was picked clean. Searches belong to this map.</p>';
+    box.open = open;
+  }
+  function lootRow(){
+    var out = D.getElementById("lf-out"), row = D.getElementById("g06-loot");
+    var found = out && String(out.textContent || "").trim().length > 0;
+    if(!out || !out.parentNode || !gm() || !zones().length || !found){ if(row) row.remove(); lsig = ""; return; }
+    if(!row){ row = D.createElement("div"); row.id = "g06-loot"; row.className = "g06-loot"; lsig = "";
+      row.addEventListener("click", function(e){ var b = e.target && e.target.closest ? e.target.closest("[data-g06]") : null; if(!b) return; e.preventDefault();
+        safe(function(){ lsaid = press(row, ".g06-lz", b); }); lsig = ""; setTimeout(function(){ safe(lootRow); safe(draw); }, 80); }); }
+    var after = D.getElementById("g16-bar"); after = after && after.parentNode === out.parentNode ? after : out;
+    if(row.previousSibling !== after) out.parentNode.insertBefore(row, after.nextSibling);
+    var s = JSON.stringify([seed(), all(), zones().length, lsaid]); if(s === lsig) return; lsig = s;
+    var keep = safe(function(){ return row.querySelector(".g06-lz").value; });
+    row.innerHTML = '<label>Where was this search? <select class="g06-lz">' + options(keep) + '</select></label><button type="button" class="btn" data-g06="on">Mark it picked clean</button>' +
+      (lsaid ? '<span class="g06-said" role="status">' + esc(lsaid) + "</span>" : "");
+  }
+  setInterval(function(){ safe(draw); safe(watch); }, 600);
+  setInterval(function(){ safe(paint); safe(lootRow); }, 1500);
+  W.HELENA_SEARCHED = { all:all, at:at, set:set };
 })();
 </script>
 <script data-suite="cinder-zg09-goodfind">/* G-09 THE GOOD FIND (THE HELENA BIBLE, W2, Book G; taken from the shelf 2026-12-01, night shift).
@@ -115840,6 +116213,7 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
   /* Z079 C7 (12-09): the first ship after 11-29 carries the whole backlog, the things a player sees first at the top.  A new id,
      so every device shows it once per session as before. */
   var RELEASE = { id:"ship-2026-12-21", name:"New since the last game", lines:[
+    "A party stash at camp or on a vehicle that anyone can fill or empty, and the map remembers which places were picked clean.",
     "Traders have faces and greetings, the town has a notice board of jobs, and the Overseer can name map zones.",
     "On a vehicle's card, drag a face into a seat: the driver's seat is the wheel, a Gun spot mans a gun, and the seats stay as you set them.",
     "Fixed: when the Overseer gives XP, its line and Undo the last show at once; on a phone the map's drawing tools and the tracked quest stand clear of the bottom bars; asking the Overseer about a roll quotes the roll itself.",
