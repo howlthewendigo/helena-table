@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helena Suite — Fallout 2d20 table tools</title>
-<script data-suite="build">window.SUITE_BUILD={id:"8dc6f99e",at:"2026-12-11 09:04 UTC"};</script>
+<script data-suite="build">window.SUITE_BUILD={id:"1da047f3",at:"2026-12-21 06:20 UTC"};</script>
 <!-- Built by build-suite.js. Do not hand-edit: change the file under src/ (or the
      zone map generator in its own folder) and re-run `node build-suite.js`. -->
 <style>
@@ -7309,6 +7309,26 @@ g.zm-tok.char.i16-droop{ opacity:.85; } g.zm-tok.char.i16-hollow{ opacity:.7; }
 .zj-rx{ width:44px; height:44px; background:transparent; color:inherit; border:0; font-size:var(--fs-xl); cursor:pointer; }
 .zj-remember > span, .zj-notyou{ white-space:nowrap; }
 </style>
+<style data-suite="cinder-zj08-seats">/* J-08 · Who sits where (src/cinder-zj08-seats.js): the faces under a vehicle's seat plan, the Gun spot, the drag */
+.j8-row{ margin:8px 0 4px; padding:8px; border:1px solid rgba(156,122,60,.45); border-radius:10px; background:#211b15; color:#E8DFCC; }
+.j8-h{ font-size:var(--fs-sm); letter-spacing:.04em; opacity:.85; margin-bottom:6px; }
+.j8-faces{ display:flex; flex-wrap:wrap; gap:6px; }
+.j8-face{ min-width:52px; min-height:52px; padding:4px 6px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  border:2px solid rgba(232,223,204,.3); border-radius:10px; background:#2B241D; color:inherit; font:inherit; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; }
+.j8-face.is-on{ border-color:#D9A13B; }
+.j8-face.is-picked{ outline:3px solid #F2C14E; outline-offset:1px; background:#3F3222; }
+.j8-face img{ width:30px; height:30px; border-radius:50%; object-fit:cover; image-rendering:pixelated; pointer-events:none; }
+.j8-ini{ width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#D9A13B; color:#17130F; font-weight:700; font-size:var(--fs-base); }
+.j8-nm{ font-size:var(--fs-sm); max-width:72px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.j8-gun{ margin-top:8px; min-height:44px; padding:4px 14px; border:2px dashed #C0392B; border-radius:10px; background:#2B1F1B; color:#F08A7E; font:inherit; font-size:var(--fs-sm); text-transform:uppercase; letter-spacing:.06em; cursor:pointer; }
+#vh-box .vh-seat[data-seat]{ cursor:pointer; }
+#vh-box .vh-seat.is-in[data-cid]{ touch-action:none; cursor:grab; }
+#vh-box .vh-seat.j8-target{ border-style:solid; border-color:#F2C14E; }
+#vh-box .vh-seat.j8-over, .j8-gun.j8-over{ border-style:solid; border-color:#F2C14E; background:#4A3A22; }
+.j8-ghost{ position:fixed; z-index:10090; transform:translate(-50%, -60%); padding:6px 10px; border-radius:999px; background:#D9A13B; color:#17130F; font-weight:700;
+  font-size:var(--fs-sm); pointer-events:none; box-shadow:0 6px 16px rgba(0,0,0,.5); }
+html.j8-dragging, html.j8-dragging *{ cursor:grabbing !important; }
+</style>
 <style data-suite="cinder-zj1-trip">/* J-01/J-02/J-03 (Bible W1): the road, the icon, the trip strip (cinder-zj1-trip.js). */
 .j1-route{ position:relative; margin:8px 16px; }
 .j1-route[hidden]{ display:none; }
@@ -10154,7 +10174,7 @@ html.s055-nopull, html.s055-nopull body{ overscroll-behavior-y:contain; }
 <header class="suite-bar" role="tablist" aria-label="Modes">
   <div class="suite-brand"><b>Helena Suite</b><span>Alt+1&hellip;9, Alt+0 to switch</span></div>
   <!-- Z037 H: the room (a button to the rail's Table box), Rejoin while Solo, and this page's build -->
-  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-11 09:04 UTC">8dc6f99e</small></div>
+  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-21 06:20 UTC">1da047f3</small></div>
     <button class="suite-mode" role="tab" id="mode-suite-fight" data-mode="fight" aria-controls="suite-stage" aria-selected="true">Fight<small>Turn order</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-map" data-mode="map" aria-controls="suite-stage" aria-selected="false">Maps<small>The zone map</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-enc" data-mode="enc" aria-controls="suite-stage" aria-selected="false">Encounter<small>Encounter builder, stat blocks</small></button>
@@ -87221,23 +87241,39 @@ function momentum(v){
 /* GAME NIGHT 2026-11-24 (Howl: "a car model based on back seat spaces, what's filled, current capacity"): THE SEAT PLAN.  A drawing of
    the machine from above, read from what the card already shows (V.stats: seats, seated, riders, the pilot; the crew's gun roles;
    the cargo used and the room left).  It changes nothing and holds no rule: every press stays on the buttons under it. */
+/* J-08 (Bible W4, SAVES, 12-21): who sits in which seat.  An optional v.seatAt {charId: seat index}, absent on every old save, puts each
+   passenger in the seat they were dragged to (src/cinder-zj08-seats.js); the pilot is always seat 0.  Without it the order is the one
+   the plan always had (the pilot first, then the crew as they boarded), unchanged.  Returns one entry a seat (null = empty), then any over. */
+function seatLayout(v, n){
+  var crew = Array.isArray(v.crew) ? v.crew : [], seated = crew.filter(function(c){ return c.seat !== "cargo"; });
+  seated.sort(function(a, b){ return (b.pilot ? 1 : 0) - (a.pilot ? 1 : 0); });
+  if(!(v.seatAt && typeof v.seatAt === "object") || !(n > 0)) return seated;
+  var at = v.seatAt, out = [], rest = [], q, res = [];
+  seated.forEach(function(c){ if(c.pilot && !out[0]){ out[0] = c; return; } var i = Object.prototype.hasOwnProperty.call(at, c.id) ? (at[c.id] | 0) : -1;
+    if(i > 0 && i < n && !out[i]) out[i] = c; else rest.push(c); });
+  rest.forEach(function(c){ for(var j = 1; j < n; j++) if(!out[j]){ out[j] = c; return; } if(!out[0]){ out[0] = c; return; } out.push(c); });
+  for(q = 0; q < Math.max(n, out.length); q++) res.push(out[q] || null);
+  return res;
+}
+V.seatLayout = seatLayout;
 function seatPlan(v, st){
   var sp = st.spec, n = Math.max(0, sp.pass | 0), crew = Array.isArray(v.crew) ? v.crew : [];
-  var seated = crew.filter(function(c){ return c.seat !== "cargo"; }), back = crew.filter(function(c){ return c.seat === "cargo"; });
-  seated.sort(function(a, b){ return (b.pilot ? 1 : 0) - (a.pilot ? 1 : 0); });
+  var seated = seatLayout(v, n), back = crew.filter(function(c){ return c.seat === "cargo"; });
   var cols = n > 8 ? 3 : n > 1 ? 2 : 1, cells = "";
   function first(id){ var nm = cname(id); return nm.split(/\s+/)[0] || nm; }
   for(var i = 0; i < n; i++){
     var c = seated[i] || null, k = "vh-seat" + (c ? " is-in" : "") + (c && c.pilot ? " is-pilot" : "") + (c && c.gunner ? " is-gun" : "") + (i === 0 ? " is-wheel" : "");
-    cells += '<div class="' + k + '" title="' + esc(c ? cname(c.id) + (c.pilot ? ", at the wheel" : "") + (c.gunner ? ", on a gun" : "") : (i === 0 ? "The driver's seat: empty" : "An empty seat")) + '">' +
+    cells += '<div class="' + k + '" data-seat="' + i + '"' + (c ? ' data-cid="' + esc(c.id) + '"' : "") + ' title="' + esc(c ? cname(c.id) + (c.pilot ? ", at the wheel" : "") + (c.gunner ? ", on a gun" : "") : (i === 0 ? "The driver's seat: empty" : "An empty seat")) + '">' +
       (c ? '<span class="vh-seat-i">' + esc(first(c.id).charAt(0).toUpperCase()) + '</span><span class="vh-seat-n">' + esc(first(c.id)) + "</span>" +
            (c.pilot ? '<span class="vh-seat-r">Wheel</span>' : c.gunner ? '<span class="vh-seat-r">Gun</span>' : "")
         : '<span class="vh-seat-e">' + (i === 0 ? "Driver" : "Empty") + "</span>") + "</div>";
   }
-  if(seated.length > n) cells += '<div class="vh-seat is-in is-over">+' + (seated.length - n) + " over</div>";
+  var over = seated.slice(n).filter(Boolean).length;
+  seated = seated.filter(Boolean);
+  if(over) cells += '<div class="vh-seat is-in is-over">+' + over + " over</div>";
   var used = st.cargoUsed | 0, max = Math.max(0, st.cargoMax | 0), pct = max ? Math.min(100, Math.round(100 * used / max)) : (used ? 100 : 0);
   var riders = back.map(function(c){ return '<span class="vh-rider">' + esc(first(c.id)) + "</span>"; }).join("");
-  return '<div class="vh-plan" role="img" aria-label="' + esc(v.name + ": " + seated.length + " of " + n + " seats taken" + (back.length ? ", " + back.length + " in the back" : "") + ", cargo " + used + " of " + max + " slots") + '">' +
+  return '<div class="vh-plan" data-vid="' + esc(v.id) + '" data-seats="' + n + '" role="group" aria-label="' + esc(v.name + ": " + seated.length + " of " + n + " seats taken" + (back.length ? ", " + back.length + " in the back" : "") + ", cargo " + used + " of " + max + " slots") + '">' +
     '<div class="vh-plan-sum"><span><b>' + seated.length + "</b> of " + n + " seats</span><span>" + Math.max(0, n - seated.length) + " free</span>" +
       (back.length ? "<span>" + back.length + " in the back</span>" : "") + "<span>Cargo <b>" + used + "</b> / " + max + "</span></div>" +
     '<div class="vh-car' + (st.working ? "" : " is-down") + (v.fire ? " is-fire" : "") + '">' +
@@ -102658,6 +102694,217 @@ function remembered(st, done, tries){
 W.HELENA_JOIN = { linkFor:linkFor, list:listVeil, remembered:function(){ return rememberedId(S.status()); } };
 })(window);
 </script>
+<script data-suite="cinder-zj08-seats">/* J-08 · WHO SITS WHERE (THE HELENA BIBLE, Book J, W4; built 2026-12-21, night shift).  SAVES.
+   "Drag portraits into seats: driver, gunner, passengers."
+   - On every vehicle card's seat plan (src/vehicles.js seatPlan, both views: Classic's Travel tab and Cinder's Road tab), a row of the
+     party's faces sits under the drawing, with a "Gun" spot when the vehicle carries a mounted weapon.  Drag a face (or a person
+     already in a seat) onto a seat: the driver's seat is the wheel, a seat is a passenger's seat, the Gun spot mans a gun.  A tap on
+     a face and then a tap on a seat does the same, for a screen reader or a slow hand.
+   - The one new saved field: the vehicle's optional `seatAt` {charId: seat index}, absent on every old save (an old save draws the
+     plan exactly as before).  It is written through the vehicle engine's own press (HELENA_VEH._onV): one write, one log line, one
+     Undo that puts the seats, the wheel and the gun back together.
+   - Rules stay the engine's (Guide p.cxci): a seat must be free to climb into (V.board), one pilot (V.role), one gunner a mounted
+     weapon.  Someone not aboard climbs aboard first by the engine's own Climb aboard press (its line and Undo), then takes the seat.
+     In a fight, taking the wheel or a gun is a minor action, so it goes through the engine's own roleOn (its action, its line).
+   - Who may: a device that may edit that sheet (SUITE_SYNC.canEdit); the Overseer may move anyone.
+   - Not a Feel piece (it is how the table is kept), so #plain keeps it, with no drag shadow.  Wrapped: an error here cannot stop a
+     roll, a save or a join.
+   window.HELENA_SEATS = { place(vid, cid, target), pick(cid), picked() } */
+(function(){
+  "use strict";
+  var W = window, D = document, picked = null, drag = null;
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function V(){ return W.HELENA_VEH || null; }
+  function chars(){ return ((safe(function(){ return W.SUITE_STATE.get().chars; }) || [])).filter(function(c){ return c && c.id != null; }); }
+  function nameOf(id){ var n = ""; chars().forEach(function(c){ if(String(c.id) === String(id)) n = c.name || "unnamed"; }); return n || "someone"; }
+  function first(id){ var n = nameOf(id); return n.split(/\s+/)[0] || n; }
+  function mayMove(cid){ var Y = W.SUITE_SYNC; if(!Y || typeof Y.canEdit !== "function") return true; var r = safe(function(){ return Y.canEdit(String(cid)); }); return r !== false; }
+  function vehOf(vid){ var v = null; (safe(function(){ return V().list(); }) || []).forEach(function(x){ if(x && String(x.id) === String(vid)) v = x; }); return v; }
+  function seatsOf(v){ var sp = safe(function(){ return V().specOf(v.make); }); return Math.max(0, sp ? sp.pass | 0 : 0); }
+  function gunsOf(v){ var n = safe(function(){ return V().gunsOf(v).length - (Array.isArray(v.dead) ? v.dead.length : 0); }); return Math.max(0, n | 0); }
+  function seatWord(i){ return i === 0 ? "the driver's seat" : "seat " + (i + 1); }
+  /* the card's own answer line (src/vehicles.js data-say), written after the card's repaint */
+  function say(vid, text, bad){
+    setTimeout(function(){ safe(function(){
+      var t = D.querySelector('#vh-box [data-say="' + String(vid).replace(/["\\]/g, "") + '"]') || D.querySelector('#vh-box [data-say=""]');
+      if(t){ t.textContent = (bad ? "Not done: " : "") + text; t.className = "tv-msg vh-say" + (bad ? " bad" : " ok"); }
+    }); }, 60);
+  }
+
+  /* the complete seat map as the plan draws it now, so a move is a swap of two places, never a guess */
+  function fullAt(v, n){
+    var lay = safe(function(){ return V().seatLayout(v, n); }) || [], at = {};
+    lay.forEach(function(c, i){ if(c && i < n) at[c.id] = i; });
+    return at;
+  }
+
+  /* the move.  target: { seat:i } or { gun:true } */
+  function place(vid, cid, target){
+    var E = V(); cid = String(cid);
+    if(!E || typeof E._onV !== "function") return { ok:false, note:"The vehicle card is not here." };
+    var v0 = vehOf(vid); if(!v0) return { ok:false, note:"That vehicle is gone." };
+    if(!mayMove(cid)) return { ok:false, note:"That sheet is held by another device." };
+    var n = seatsOf(v0), fight = !!safe(function(){ return E._fightNow(); });
+    var on = (v0.crew || []).filter(function(c){ return c && String(c.id) === cid; })[0] || null;
+    var wantSeat = target && target.seat != null ? (target.seat | 0) : null, wantGun = !!(target && target.gun);
+    if(wantSeat != null && (wantSeat < 0 || wantSeat >= n)) return { ok:false, note:"No such seat." };
+    /* not aboard: the engine's own Climb aboard first (its line, its Undo) */
+    if(!on){
+      var b = E.boardOn(String(vid), cid, "seat");
+      if(!b || b.ok === false) return b || { ok:false, note:"Not aboard." };
+      v0 = vehOf(vid); on = (v0 && v0.crew || []).filter(function(c){ return c && String(c.id) === cid; })[0] || null;
+      if(!on) return b;
+      if(wantSeat != null){ var lay0 = fullAt(v0, n); if(lay0[cid] === wantSeat && wantSeat !== 0) return b; }
+      if(wantGun && fight) return E.roleOn(String(vid), cid, "gunner", true);
+    }
+    var nm = nameOf(cid), line = "";
+    var toWheel = wantSeat === 0, leaveWheel = wantSeat != null && wantSeat > 0 && on.pilot;
+    if((toWheel || wantGun) && fight){
+      /* a crew role in a fight is a minor action: the engine's own press takes it */
+      if(on.seat === "cargo" || (toWheel && on.pilot) || (wantGun && on.gunner)) return { ok:false, note:toWheel ? nm + " is at the wheel already." : wantGun ? nm + " is on a gun already." : "Move out of the back first." };
+      return E.roleOn(String(vid), cid, toWheel ? "pilot" : "gunner", true);
+    }
+    var r = E._onV(String(vid), function(v){
+      var me = (v.crew || []).filter(function(c){ return String(c.id) === cid; })[0];
+      if(!me) return { no:"not aboard" };
+      if(me.seat === "cargo"){ var lv = E.leave(v, cid); if(lv.no) return { no:lv.no }; var bd = E.board(lv.v, cid, "seat"); if(bd.no) return { no:bd.no }; v = bd.v; }
+      var at = fullAt(v, n);
+      if(wantGun){
+        if(me.gunner) return { no:nm + " is on a gun already." };
+        var g = E.role(v, cid, "gunner", true); if(g.no) return { no:g.no };
+        v = g.v; line = nm + " manned a gun on " + v.name;
+      } else if(toWheel){
+        if(me.pilot) return { no:nm + " is at the wheel already." };
+        var p = E.role(v, cid, "pilot", true); if(p.no) return { no:p.no };
+        var was = null; Object.keys(at).forEach(function(k){ if(at[k] === 0 && k !== cid) was = k; });
+        if(was != null){ if(at[cid] != null && at[cid] > 0) at[was] = at[cid]; else delete at[was]; }
+        at[cid] = 0; v = p.v; line = nm + " took the wheel of " + v.name;
+      } else {
+        var other = null; Object.keys(at).forEach(function(k){ if(at[k] === wantSeat && k !== cid) other = k; });
+        if(at[cid] === wantSeat) return { no:nm + " is in that seat already." };
+        if(other != null){ if(at[cid] != null && at[cid] > 0) at[other] = at[cid]; else return { no:"That seat is " + nameOf(other) + "'s; drag " + first(other) + " away first." }; }
+        at[cid] = wantSeat;
+        if(leaveWheel){ var u = E.role(v, cid, "pilot", false); if(!u.no) v = u.v; }
+        line = nm + " moved to " + seatWord(wantSeat) + " of " + v.name + (other != null ? " (" + nameOf(other) + " to " + seatWord(at[other]) + ")" : "") + (leaveWheel ? ", leaving the wheel" : "");
+      }
+      /* keep only people still seated; the pilot is seat 0 by the engine, so it is never stored */
+      var keepAt = {};
+      (v.crew || []).forEach(function(c){ if(c.seat !== "cargo" && !c.pilot && at[c.id] != null && at[c.id] > 0) keepAt[c.id] = at[c.id]; });
+      v.seatAt = keepAt;
+      return { v:v, line:line, chars:[cid] };
+    });
+    return r;
+  }
+
+  /* ---- the faces row under each plan ---- */
+  function face(c, vid, v){
+    var url = safe(function(){ return W.HELENA_PORTRAIT && W.HELENA_PORTRAIT.of(c.id); });
+    var on = (v.crew || []).filter(function(x){ return String(x.id) === String(c.id); })[0];
+    var where = on ? (on.pilot ? "at the wheel" : on.seat === "cargo" ? "in the back" : "aboard") : "not aboard";
+    return '<button type="button" class="j8-face' + (on ? " is-on" : "") + (picked && picked.cid === String(c.id) && picked.vid === String(vid) ? " is-picked" : "") + '" data-j8c="' + esc(c.id) + '" data-j8v="' + esc(vid) + '"' +
+      ' aria-pressed="' + (picked && picked.cid === String(c.id) && picked.vid === String(vid) ? "true" : "false") + '" title="' + esc((c.name || "unnamed") + ", " + where + ": drag into a seat, or tap then tap a seat") + '">' +
+      (url ? '<img alt="" src="' + esc(url) + '">' : '<span class="j8-ini">' + esc(first(c.id).charAt(0).toUpperCase()) + "</span>") +
+      '<span class="j8-nm">' + esc(first(c.id)) + "</span></button>";
+  }
+  function dress(plan){
+    var vid = plan.getAttribute("data-vid"), v = vehOf(vid); if(!v) return;
+    var guns = gunsOf(v), key = JSON.stringify([chars().map(function(c){ return [c.id, c.name, !!safe(function(){ return W.HELENA_PORTRAIT.of(c.id); })]; }), v.crew, guns, picked]);
+    var row = plan.nextElementSibling && plan.nextElementSibling.classList.contains("j8-row") ? plan.nextElementSibling : null;
+    if(row && row.getAttribute("data-key") === key) return;
+    if(!row){ row = D.createElement("div"); row.className = "j8-row"; plan.parentNode.insertBefore(row, plan.nextSibling); }
+    row.setAttribute("data-key", key);
+    row.innerHTML = '<div class="j8-h">Who sits where: drag a face into a seat</div><div class="j8-faces">' + chars().map(function(c){ return face(c, vid, v); }).join("") + "</div>" +
+      (guns ? '<button type="button" class="j8-gun" data-j8gun="' + esc(vid) + '" title="Drop a face here to man a gun (one gunner a mounted weapon, Guide p.cxci)">Gun · ' +
+        (v.crew || []).filter(function(c){ return c.gunner; }).length + " of " + guns + "</button>" : "");
+    plan.querySelectorAll(".vh-seat[data-seat]").forEach(function(s){
+      s.setAttribute("tabindex", "0"); s.setAttribute("role", "button");
+      s.setAttribute("aria-label", (s.getAttribute("title") || "A seat") + (s.getAttribute("data-cid") ? ". Drag to move" : ". Tap a face, then this seat"));
+      s.classList.toggle("j8-target", !!picked && picked.vid === String(vid));
+    });
+  }
+  function dressAll(){ D.querySelectorAll("#vh-box .vh-plan[data-vid]").forEach(function(p){ safe(function(){ dress(p); }); }); }
+
+  function targetAt(x, y){
+    var el = D.elementFromPoint(x, y); if(!el || !el.closest) return null;
+    var s = el.closest(".vh-seat[data-seat]"), g = el.closest(".j8-gun");
+    if(s){ var p = s.closest(".vh-plan"); return { vid:p && p.getAttribute("data-vid"), t:{ seat:+s.getAttribute("data-seat") }, el:s }; }
+    if(g) return { vid:g.getAttribute("data-j8gun"), t:{ gun:true }, el:g };
+    return null;
+  }
+  function act(vid, cid, t, from){
+    var r = safe(function(){ return place(vid, cid, t); }) || { ok:false, note:"That did not take." };
+    picked = null;
+    say(vid, String(r.note || ""), r.ok === false && !r.wait);
+    setTimeout(dressAll, 0);
+    return r;
+  }
+
+  /* tap, then tap */
+  D.addEventListener("click", function(e){ safe(function(){
+    if(drag && drag.moved) return;
+    var f = e.target && e.target.closest ? e.target.closest(".j8-face") : null;
+    if(f){ var c = f.getAttribute("data-j8c"), v = f.getAttribute("data-j8v");
+      picked = picked && picked.cid === c && picked.vid === v ? null : { cid:c, vid:v }; dressAll(); return; }
+    var s = e.target && e.target.closest ? e.target.closest("#vh-box .vh-seat[data-seat], #vh-box .j8-gun") : null;
+    if(!s) return;
+    var plan = s.closest(".vh-plan"), vid = plan ? plan.getAttribute("data-vid") : s.getAttribute("data-j8gun");
+    if(picked && picked.vid === vid){ act(vid, picked.cid, s.classList.contains("j8-gun") ? { gun:true } : { seat:+s.getAttribute("data-seat") }, plan || s); return; }
+    var cid = s.getAttribute("data-cid");
+    if(cid && plan){ picked = { cid:cid, vid:vid }; dressAll(); }
+  }); });
+  D.addEventListener("keydown", function(e){ safe(function(){
+    if(e.key !== "Enter" && e.key !== " ") return;
+    var s = e.target && e.target.closest ? e.target.closest("#vh-box .vh-seat[data-seat]") : null; if(!s) return;
+    e.preventDefault(); s.click();
+  }); });
+
+  /* drag (mouse, finger or pen) */
+  function plainNow(){ var f = W.HELENA_FEEL; return !!(f && f.plain); }
+  D.addEventListener("pointerdown", function(e){ safe(function(){
+    if(e.button > 0) return;
+    var f = e.target.closest && e.target.closest(".j8-face, #vh-box .vh-seat.is-in[data-cid]"); if(!f) return;
+    var plan = f.closest(".vh-plan"), vid = f.getAttribute("data-j8v") || (plan && plan.getAttribute("data-vid")), cid = f.getAttribute("data-j8c") || f.getAttribute("data-cid");
+    if(!vid || !cid) return;
+    drag = { vid:vid, cid:cid, x:e.clientX, y:e.clientY, moved:false, ghost:null, from:f, over:null, id:e.pointerId };
+  }); }, true);
+  D.addEventListener("pointermove", function(e){ safe(function(){
+    if(!drag || e.pointerId !== drag.id) return;
+    if(!drag.moved && Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 8) return;
+    if(!drag.moved){ drag.moved = true;
+      if(!plainNow()){ var g = D.createElement("div"); g.className = "j8-ghost"; g.setAttribute("aria-hidden", "true"); g.textContent = first(drag.cid); D.body.appendChild(g); drag.ghost = g; }
+      D.documentElement.classList.add("j8-dragging"); }
+    e.preventDefault();
+    if(drag.ghost){ drag.ghost.style.left = e.clientX + "px"; drag.ghost.style.top = e.clientY + "px"; }
+    var t = targetAt(e.clientX, e.clientY), el = t && t.vid === drag.vid ? t.el : null;
+    if(drag.over !== el){ if(drag.over) drag.over.classList.remove("j8-over"); if(el) el.classList.add("j8-over"); drag.over = el; }
+  }); }, { passive:false });
+  function end(e){ safe(function(){
+    if(!drag || (e && e.pointerId !== drag.id)) return;
+    var d = drag;
+    if(d.ghost) d.ghost.remove(); if(d.over) d.over.classList.remove("j8-over");
+    D.documentElement.classList.remove("j8-dragging");
+    if(d.moved && e && e.type === "pointerup"){
+      var t = targetAt(e.clientX, e.clientY);
+      if(t && t.vid === d.vid) act(d.vid, d.cid, t.t, t.el);
+      setTimeout(function(){ drag = null; }, 0);   /* the click that follows a drag is not a tap */
+      return;
+    }
+    drag = null;
+  }); }
+  D.addEventListener("pointerup", end, true);
+  D.addEventListener("pointercancel", end, true);
+
+  function start(){
+    var box = D.getElementById("vh-box");
+    if(box && typeof MutationObserver === "function") new MutationObserver(function(){ safe(dressAll); }).observe(box, { childList:true, subtree:false });
+    setInterval(function(){ safe(dressAll); }, 1500);
+    safe(dressAll);
+  }
+  if(D.readyState === "loading") D.addEventListener("DOMContentLoaded", start); else start();
+  W.HELENA_SEATS = { place:place, pick:function(cid, vid){ picked = cid ? { cid:String(cid), vid:String(vid) } : null; dressAll(); }, picked:function(){ return picked; } };
+})();
+</script>
 <script data-suite="cinder-zj1-trip">/* J-01 THE TRAVELLING ICON, J-02 THE ROUTE LINE, J-03 THE TRIP STRIP (THE HELENA BIBLE, W1; built 2026-11-30, day shift).
    J-01: on a trip, an icon crosses a drawn road from the town left to the town ahead: boots on foot, a cart with its draft beast on a
      paid ride, the party's vehicle when it rides one.  It moves as the table's clock moves: its place is the leg's road scene against
@@ -113453,7 +113700,8 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
   /* ================================================================ U-12: what's new */
   /* Z079 C7 (12-09): the first ship after 11-29 carries the whole backlog, the things a player sees first at the top.  A new id,
      so every device shows it once per session as before. */
-  var RELEASE = { id:"ship-2026-12-11", name:"New since the last game", lines:[
+  var RELEASE = { id:"ship-2026-12-21", name:"New since the last game", lines:[
+    "On a vehicle's card, drag a face into a seat: the driver's seat is the wheel, a Gun spot mans a gun, and the seats stay as you set them.",
     "Fixed: when the Overseer gives XP, its line and Undo the last show at once; on a phone the map's drawing tools and the tracked quest stand clear of the bottom bars; asking the Overseer about a roll quotes the roll itself.",
     "The gambling tables have a cloth: your own dice lie on it as they fell, and everyone at the table sees who bet what.",
     "You can play from the keyboard: Tab shows a yellow ring, the arrows walk the map zone by zone, and Enter moves your token.",
