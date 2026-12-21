@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helena Suite — Fallout 2d20 table tools</title>
-<script data-suite="build">window.SUITE_BUILD={id:"6e67a5dc",at:"2026-12-21 07:36 UTC"};</script>
+<script data-suite="build">window.SUITE_BUILD={id:"c4807086",at:"2026-12-21 07:59 UTC"};</script>
 <!-- Built by build-suite.js. Do not hand-edit: change the file under src/ (or the
      zone map generator in its own folder) and re-run `node build-suite.js`. -->
 <style>
@@ -6237,12 +6237,53 @@ html.feel-still .c15-w{animation:none}
 @media (max-width:520px){ .d0-stakes{ grid-template-columns:minmax(0,1fr); } .d0-stake{ min-height:60px; } }
 html.feel-plain .d0-win{ display:none !important; }
 </style>
+<style data-suite="cinder-zd15-stir">/* D-15 · Cooking: the stir (cinder-zd15-stir.js) - the pot, the beat lamp, three beat dots and the big Stir button, inside D-0's window. */
+.d15-stage{ position:relative; display:flex; align-items:center; justify-content:center; gap:18px; min-height:120px; margin:8px 0; }
+.d15-pot{ image-rendering:pixelated; }
+.d15-stage:not(.still) .d15-spoon{ animation:d15spoon 1.6s steps(4) infinite; transform-box:fill-box; transform-origin:50% 100%; }
+.d15-stage:not(.still) .d15-steam{ animation:d15steam 1.2s steps(3) infinite; }
+.d15-lamp{ width:44px; height:44px; border-radius:50%; background:#3a2e1f; border:3px solid #7a5a34; box-shadow:inset 0 0 8px rgba(0,0,0,.6); }
+.d15-lamp.lit{ background:#f0c862; border-color:#fff1c4; box-shadow:0 0 22px rgba(240,200,98,.85); }
+.d15-stage:not(.still) .d15-lamp.lit{ transform:scale(1.12); transition:transform .06s ease-out; }
+.d15-count{ min-width:4.5em; font-size:var(--fs-xl); font-weight:700; color:#efe6d0; text-align:center; }
+.d15-beats{ display:flex; justify-content:center; gap:14px; margin:4px 0 10px; }
+.d15-beats i{ width:16px; height:16px; border-radius:50%; border:2px solid #7a5a34; background:transparent; }
+.d15-beats i.good{ background:#8fd36a; border-color:#8fd36a; } .d15-beats i.ok{ background:#f0c862; border-color:#f0c862; } .d15-beats i.off{ background:#e0745a; border-color:#e0745a; }
+.d15-tap{ display:block; width:100%; min-height:64px; font:inherit; font-size:var(--fs-xl); font-weight:700; border-radius:8px; border:2px solid #b8913f; background:#2a241d; color:#efe6d0; cursor:pointer; touch-action:manipulation; }
+.d15-tap:active{ background:#3a2e1f; }
+@keyframes d15spoon{ 0%{ transform:translateX(0); } 25%{ transform:translateX(-2px); } 50%{ transform:translateX(-4px); } 75%{ transform:translateX(-2px); } 100%{ transform:translateX(0); } }
+@keyframes d15steam{ 0%{ opacity:.9; } 50%{ opacity:.35; } 100%{ opacity:.9; } }
+@media (prefers-reduced-motion: reduce){ .d15-spoon, .d15-steam{ animation:none !important; } .d15-lamp.lit{ transform:none !important; } }
+</style>
+<style data-suite="cinder-zd16-heat">/* D-16 · Chems: the heat (cinder-zd16-heat.js) - the burner, a heat gauge with its drifting band and the flame, the Hold button. */
+.d16-stage{ display:flex; align-items:center; justify-content:center; gap:18px; min-height:170px; margin:8px 0; }
+.d16-burner{ image-rendering:pixelated; }
+.d16-gauge{ position:relative; width:46px; height:160px; border:3px solid #7a5a34; border-radius:6px; background:#17140f; overflow:hidden; }
+.d16-band{ position:absolute; left:0; right:0; bottom:40%; background:rgba(143,211,106,.32); border-top:2px solid #8fd36a; border-bottom:2px solid #8fd36a; }
+.d16-flame{ position:absolute; left:6px; right:6px; bottom:15%; height:6px; margin-bottom:-3px; border-radius:3px; background:#f08a2a; box-shadow:0 0 10px rgba(240,138,42,.9); }
+.d16-flame.in{ background:#f0c862; box-shadow:0 0 12px rgba(240,200,98,.95); }
+.d16-pct{ min-width:3.2em; font-size:var(--fs-xl); font-weight:700; color:#efe6d0; text-align:center; }
+.d16-hold{ display:block; width:100%; min-height:64px; margin-top:8px; font:inherit; font-size:var(--fs-xl); font-weight:700; border-radius:8px; border:2px solid #b8913f; background:#2a241d; color:#efe6d0; cursor:pointer; touch-action:none; user-select:none; -webkit-user-select:none; }
+.d16-hold.on{ background:#5a3a1a; border-color:#f08a2a; }
+@media (prefers-reduced-motion: reduce){ .d16-flame{ transition:none !important; } }
+</style>
 <style data-suite="cinder-zd17-dig">/* D-17 · Scavenging: the dig (src/cinder-zd17-dig.js): the 4 × 4 rubble in the Hands-on window's look (D-00's classes) */
 .d17-grid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; width:min(320px, 100%); margin:10px auto; }
 .d17-t{ aspect-ratio:1; min-height:44px; border:1px solid #5a4a36; border-radius:6px; cursor:pointer; color:#f2e6c8; font:inherit; font-size:var(--fs-xs); line-height:1.1; padding:2px; overflow:hidden;
   background:repeating-linear-gradient(45deg, #4a3e30 0 6px, #3a3129 6px 12px); }
 .d17-t.open{ background:#1a1410; cursor:default; }
 .d17-t.find{ background:#2f5d3a; border-color:#6fae7a; }
+</style>
+<style data-suite="cinder-zd18-tumblers">/* D-18 · Lockpicking: the tumblers (cinder-zd18-tumblers.js) - the lock, its shake meter, the pick slider and Turn the lock. */
+.d18-stage{ display:flex; align-items:center; justify-content:center; gap:18px; min-height:120px; margin:8px 0; }
+.d18-shake{ display:inline-block; will-change:transform; } .d18-lock{ image-rendering:pixelated; display:block; }
+.d18-stage.still .d18-shake{ transform:none !important; }
+.d18-meter{ position:relative; width:110px; height:14px; border:2px solid #7a5a34; border-radius:4px; background:#17140f; overflow:hidden; }
+.d18-meter i{ position:absolute; left:0; top:0; bottom:0; width:100%; background:#e0745a; }
+.d18-pick{ display:flex; flex-direction:column; gap:6px; margin:6px 0; font-size:var(--fs-sm); }
+.d18-pick input[type="range"]{ width:100%; min-height:44px; accent-color:#c9a54a; }
+.d18-turn{ display:block; width:100%; min-height:64px; margin-top:8px; font:inherit; font-size:var(--fs-xl); font-weight:700; border-radius:8px; border:2px solid #b8913f; background:#2a241d; color:#efe6d0; cursor:pointer; }
+@media (prefers-reduced-motion: reduce){ .d18-shake{ transform:none !important; } }
 </style>
 <style data-suite="cinder-zd29-coreswap">/* D-29 · Fusion core swap (src/cinder-zd29-coreswap.js): the four steps and the core, in the Hands-on window's look */
 .d29-steps{ display:flex; gap:6px; justify-content:center; margin:6px 0; }
@@ -10287,7 +10328,7 @@ html.s055-nopull, html.s055-nopull body{ overscroll-behavior-y:contain; }
 <header class="suite-bar" role="tablist" aria-label="Modes">
   <div class="suite-brand"><b>Helena Suite</b><span>Alt+1&hellip;9, Alt+0 to switch</span></div>
   <!-- Z037 H: the room (a button to the rail's Table box), Rejoin while Solo, and this page's build -->
-  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-21 07:36 UTC">6e67a5dc</small></div>
+  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-21 07:59 UTC">c4807086</small></div>
     <button class="suite-mode" role="tab" id="mode-suite-fight" data-mode="fight" aria-controls="suite-stage" aria-selected="true">Fight<small>Turn order</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-map" data-mode="map" aria-controls="suite-stage" aria-selected="false">Maps<small>The zone map</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-enc" data-mode="enc" aria-controls="suite-stage" aria-selected="false">Encounter<small>Encounter builder, stat blocks</small></button>
@@ -96546,6 +96587,273 @@ last = get(); follow();
   try{ reg(); }catch(e){}
 })();
 </script>
+<script data-suite="cinder-zd15-stir">/* D-15 · COOKING: THE STIR (THE HELENA BIBLE, Book D, W3; built 2026-12-21, night shift, after W4's list: R.477).  RULE, NR-306.
+   "Three beats to stir on. Perfect gives one extra portion; Fail gives one fewer (never under 1)."
+   - When: a Food or Drink recipe made in Craft (HELENA_CRAFT.onMade, on the device that made it; the Stew Pot cooks through the same
+     press).  The craft is already made and kept: one portion is on the party ledger.  A window offers the stir, or Skip (always a
+     choice; skipping changes nothing).
+   - The game: a pot of our own (8 x 8 cells, made in code); a count-in, then a lamp lights on three beats, 0.8 s apart, each with a
+     knock made in code.  Tap (or Space) on each beat.  Every beat within 0.1 s: Perfect; within 0.25 s: Fair; a beat missed or
+     further off: Fail.  Reduce motion: the lamp only lights, nothing moves.
+   - The stakes: Perfect puts one more portion of the dish on the party ledger (the shelf's own addRow, one write, its own line and
+     the haul's Undo).  Fail is one fewer, never under 1: a craft makes one portion, so it stays one and nothing changes.  The result
+     goes to the room as one line (D-32 counts it).
+   - Its switch: Settings › House rules "Hands-on: the stir (cooking)", NR-306, the Overseer's, on by default as Book D's games are
+     (D1); and this device's Hands-on and Always skip (Settings › Feel).  Under #plain no stir.  Guide draft:
+     zoe/outbox/GUIDE_DRAFTS/NR-306_STIR.md.
+   Wrapped: its errors cannot stop a roll, a save or a join.  window.HELENA_STIR = { open(rec, crafter), busy() } */
+(function(){
+  "use strict";
+  var W = window, D = document, BEAT = 800, LEAD = 1600, PERFECT = 100, FAIR = 250;
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function F(){ return W.HELENA_FEEL || null; }
+  function plain(){ var f = F(); return !!(f && f.plain) || D.documentElement.classList.contains("feel-plain"); }
+  function reduce(){ var f = F(); if(f && safe(function(){ return f.prefs().reduce; })) return true; return !!safe(function(){ return W.matchMedia("(prefers-reduced-motion: reduce)").matches; }); }
+  function on(){ var H = W.HELENA_HOUSERULES; return !plain() && get("helena-hands") !== "off" && get("helena-hands-skip") !== "1" && !!(H && safe(function(){ return H.on("d15"); })); }
+  function nick(){ return String(safe(function(){ return W.SUITE_SYNC.status().nick; }) || "").trim() || "The cook"; }
+  function cooking(rec){ var c = String(rec && rec.cat || ""); return /^(food|drink)/i.test(c); }
+
+  /* the knock on each beat, made in code */
+  function knock(a, out, t0){
+    var o = a.createOscillator(), g = a.createGain(); o.type = "triangle"; o.frequency.setValueAtTime(420, t0); o.frequency.exponentialRampToValueAtTime(180, t0 + .09);
+    g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(.5, t0 + .006); g.gain.exponentialRampToValueAtTime(.0001, t0 + .16);
+    o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + .18);
+  }
+  (function reg(){ var f = F(); if(f && f.recipes) f.recipes.d15_beat = knock; else setTimeout(reg, 300); })();
+  function snd(){ safe(function(){ F().sound("d15_beat", { bus:"fx" }); }); }
+
+  /* the pot, 8 x 8 cells: a = iron, b = rim, c = stew, d = steam, s = spoon */
+  var POT = ["..d..d..", ".d..d...", "......s.", "bbbbbsbb", "accccsca", "accccca.", ".aaaaaa.", "..a..a.."], COL = { a:"#4a4540", b:"#8a8178", c:"#b5652d", d:"#d8d2c4", s:"#c9b27a" };
+  function pot(){ var s = '<svg viewBox="0 0 8 8" width="96" height="96" shape-rendering="crispEdges" aria-hidden="true" class="d15-pot">';
+    POT.forEach(function(row, y){ for(var x = 0; x < 8; x++){ var ch = row.charAt(x); if(ch !== ".") s += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + COL[ch] + '"' + (ch === "s" ? ' class="d15-spoon"' : ch === "d" ? ' class="d15-steam"' : "") + "/>"; } });
+    return s + "</svg>"; }
+
+  var win = null, run = null;
+  function shut(){ if(run){ (run.timers || []).forEach(clearTimeout); } run = null; if(win && win.parentNode) win.parentNode.removeChild(win); win = null; D.removeEventListener("keydown", key, true); }
+  function key(e){ if(run && run.playing && (e.code === "Space" || e.key === " ")){ e.preventDefault(); tap(); } }
+
+  /* one more portion of the dish on the shelf: one write, the haul's line and Undo */
+  function extra(name){
+    var LG = W.HELENA_LEDGER, S = W.SUITE_STATE; if(!LG || !S) return false;
+    var H = W.HELENA_HAUL, before = safe(function(){ return H && H.begin ? H.begin() : null; }), ok = false;
+    S.update(function(m){
+      ok = false;
+      var L = LG.normalise(m.tools && m.tools.ledger), src = null;
+      L.items.forEach(function(r){ if(r && r.name === name) src = r; });
+      var row = src ? JSON.parse(JSON.stringify(src)) : { name:name, key:null, stack:true };
+      delete row.id; row.qty = 1; row.from = "craft"; row.notes = "the stir's extra portion";
+      if(row.from === "merchant" && !row.key) return;
+      var a = LG.addRow(L.items, row); if(a.error) return;
+      L.items = a.items; if(!m.tools || typeof m.tools !== "object") m.tools = {}; m.tools.ledger = L; ok = true;
+    });
+    if(!ok) return false;
+    var text = "The stir: one more " + name + " on the party ledger";
+    var k = safe(function(){ return before && H.keep ? H.keep(before, text, { chars:[] }) : null; });
+    if(!k) safe(function(){ W.SUITE_SYNC.emit("roll", { text:text }); });
+    return true;
+  }
+  function finish(res){
+    var r = run; if(!r || r.done) return; r.done = true; r.playing = false; (r.timers || []).forEach(clearTimeout);
+    var added = res === "Perfect" ? !!safe(function(){ return extra(r.name); }) : false;
+    var words = res === "Perfect" ? (added ? "+1 " + r.name + " on the party ledger" : "+1 portion (the ledger was not on this page: add it in the Trader)") : res === "Fail" ? "one fewer, never under 1: the dish stays one" : "the dish as it was made";
+    safe(function(){ W.SUITE_SYNC.emit("roll", { text:nick() + ": " + res + " — the stir, " + words + " (Hands-on)", hands:{ result:res, stake:"stir", game:"stir" } }); });
+    var b = win && win.querySelector(".d15-body");
+    if(b) b.innerHTML = '<div class="d0-res ' + res.toLowerCase() + '" role="status"><b>' + res + "</b><span>" + esc(words.charAt(0).toUpperCase() + words.slice(1)) + ".</span><small>" + esc(r.errs.map(function(e){ return e == null ? "missed" : (e < 0 ? "−" : "+") + Math.abs(Math.round(e)) + " ms"; }).join(" · ")) + "</small></div>" +
+      '<div class="d0-acts"><button type="button" class="d0-skip" data-d15="x">Close</button></div>';
+  }
+  function tap(){
+    var r = run; if(!r || !r.playing) return;
+    var t = Date.now() - r.t0, best = -1, bd = Infinity;
+    r.beats.forEach(function(bt, i){ if(r.errs[i] != null) return; var d = Math.abs(t - bt); if(d < bd){ bd = d; best = i; } });
+    if(best < 0 || bd > 400) return;
+    r.errs[best] = t - r.beats[best];
+    var dot = win && win.querySelector('[data-d15b="' + best + '"]'); if(dot) dot.classList.add(Math.abs(r.errs[best]) <= PERFECT ? "good" : Math.abs(r.errs[best]) <= FAIR ? "ok" : "off");
+    if(r.errs.every(function(e){ return e != null; })) score();
+  }
+  function score(){
+    var r = run; if(!r || r.done) return;
+    var worst = 0, miss = false; r.errs.forEach(function(e){ if(e == null) miss = true; else worst = Math.max(worst, Math.abs(e)); });
+    finish(miss || worst > FAIR ? "Fail" : worst > PERFECT ? "Fair" : "Perfect");
+  }
+  function play(){
+    var b = win.querySelector(".d15-body"); run.playing = true; run.t0 = Date.now(); run.beats = [LEAD, LEAD + BEAT, LEAD + 2 * BEAT]; run.errs = [null, null, null]; run.timers = [];
+    b.innerHTML = '<p class="d0-say">Watch the count, then stir on each of the three beats.</p>' +
+      '<div class="d15-stage' + (reduce() ? " still" : "") + '">' + pot() + '<span class="d15-lamp" aria-hidden="true"></span><span class="d15-count" aria-live="polite">Ready</span></div>' +
+      '<div class="d15-beats">' + [0, 1, 2].map(function(i){ return '<i data-d15b="' + i + '"></i>'; }).join("") + "</div>" +
+      '<button type="button" class="d15-tap" data-d15="tap">Stir</button>';
+    var lamp = b.querySelector(".d15-lamp"), cnt = b.querySelector(".d15-count");
+    [[0, "3"], [BEAT, "2"]].forEach(function(x){ run.timers.push(setTimeout(function(){ safe(function(){ cnt.textContent = x[1]; }); }, x[0])); });
+    run.beats.forEach(function(bt, i){ run.timers.push(setTimeout(function(){ safe(function(){ snd(); cnt.textContent = "Stir " + (i + 1); lamp.classList.add("lit"); setTimeout(function(){ lamp.classList.remove("lit"); }, 180); }); }, bt)); });
+    run.timers.push(setTimeout(function(){ safe(score); }, run.beats[2] + 450));
+    D.addEventListener("keydown", key, true);
+    safe(function(){ b.querySelector(".d15-tap").focus(); });
+  }
+  function open(rec, crafter){
+    if(run || !rec || !rec.name || plain()) return false;
+    shut(); run = { name:String(rec.name), who:crafter && crafter.name ? String(crafter.name) : "" };
+    win = D.createElement("div"); win.id = "d15-win"; win.className = "d0-win"; win.setAttribute("role", "dialog"); win.setAttribute("aria-modal", "true"); win.setAttribute("aria-labelledby", "d15-h");
+    win.innerHTML = '<div class="d0-card"><div class="d0-top"><b id="d15-h">Hands-on: the stir</b><span>D-15 · cooking · three beats</span></div><div class="d15-body">' +
+      '<p class="d0-say">' + esc(run.name) + " is made: one portion is on the party ledger. Stir on three beats: Perfect makes one more portion; Fail is one fewer, never under 1, so it stays one.</p>" +
+      '<div class="d0-acts"><button type="button" class="d0-stake" data-d15="go"><b>Stir</b><span>three beats, 0.8 s apart</span></button><button type="button" class="d0-skip" data-d15="skip">Skip</button></div></div></div>';
+    win.addEventListener("click", function(e){ safe(function(){
+      var t = e.target && e.target.closest ? e.target.closest("[data-d15]") : null; if(!t) return;
+      var a = t.getAttribute("data-d15");
+      if(a === "x" || !run){ shut(); return; }
+      if(a === "go"){ play(); return; }
+      if(a === "skip"){ safe(function(){ W.SUITE_SYNC.emit("d32", { game:"stir", skipped:true }); }); shut(); return; }
+      if(a === "tap") tap();
+    }); });
+    win.addEventListener("pointerdown", function(e){ safe(function(){ var t = e.target && e.target.closest ? e.target.closest('[data-d15="tap"]') : null; if(t && run && run.playing){ e.preventDefault(); tap(); t.setAttribute("data-tapped", "1"); } }); });
+    D.body.appendChild(win);
+    return true;
+  }
+  /* the pointerdown takes the tap at once (a click comes late); the click after it is not a second tap */
+  D.addEventListener("click", function(e){ var t = e.target && e.target.closest ? e.target.closest('[data-d15="tap"][data-tapped]') : null; if(t){ t.removeAttribute("data-tapped"); e.stopPropagation(); } }, true);
+  (function hook(){ var C = W.HELENA_CRAFT; if(!C || typeof C.onMade !== "function") return setTimeout(hook, 400);
+    C.onMade(function(rec, ch){ safe(function(){ if(cooking(rec) && on()) setTimeout(function(){ safe(function(){ open(rec, ch); }); }, 120); }); }); })();
+  function reg(){
+    var R = W.HELENA_HOUSERULES; if(!R){ return setTimeout(reg, 300); }
+    R.add({ key:"d15", nr:"NR-306", name:"Hands-on: the stir (cooking)", date:"2026-12-21", def:true, page:"",
+      line:"After a Food or Drink recipe is made, stir on three beats: Perfect makes one more portion on the party ledger; Fail is one fewer, never under 1. Off: no stir." });
+  }
+  try{ reg(); }catch(e){}
+  W.HELENA_STIR = { open:function(r, c){ return !!safe(function(){ return open(r, c); }); }, busy:function(){ return !!run; } };
+})();
+</script>
+<script data-suite="cinder-zd16-heat">/* D-16 · CHEMS: THE HEAT (THE HELENA BIBLE, Book D, W3; built 2026-12-21, night shift, after W4's list: R.477).  RULE, NR-307.
+   "Keep the flame in a drifting band for 5 s. Perfect returns one Common material; Fail uses one more if you have it."
+   - When: a Chems recipe made in Craft (HELENA_CRAFT.onMade, after the table kept the craft, on the device that made it).  The chem is
+     made either way.  A window offers the heat, or Skip (always a choice; skipping changes nothing).
+   - The game: a burner of our own (made in code) and a heat gauge.  Hold (pointer, or Space) and the flame climbs; let go and it
+     falls.  A band drifts up and down the gauge for 5 s; keep the flame inside it.  85% of the time or more in the band: Perfect;
+     55% or more: Fair; less: Fail.  Reduce motion: the band stands still.
+   - The stakes: Perfect returns one Common material to the party ledger's materials; Fail uses one more Common material if the
+     ledger has one (none, and nothing is taken).  Each is one write with its own line and the haul's Undo.  The result goes to the
+     room as one line (D-32 counts it).
+   - Its switch: Settings › House rules "Hands-on: the heat (chems)", NR-307, the Overseer's, on by default as Book D's games are (D1);
+     and this device's Hands-on and Always skip.  Under #plain no heat.  Guide draft: zoe/outbox/GUIDE_DRAFTS/NR-307_HEAT.md.
+   Wrapped: its errors cannot stop a roll, a save or a join.  window.HELENA_HEAT = { open(rec, crafter), busy() } */
+(function(){
+  "use strict";
+  var W = window, D = document, LIMIT = 5000, PERFECT = .85, FAIR = .55, BAND = .26;
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function F(){ return W.HELENA_FEEL || null; }
+  function plain(){ var f = F(); return !!(f && f.plain) || D.documentElement.classList.contains("feel-plain"); }
+  function reduce(){ var f = F(); if(f && safe(function(){ return f.prefs().reduce; })) return true; return !!safe(function(){ return W.matchMedia("(prefers-reduced-motion: reduce)").matches; }); }
+  function on(){ var H = W.HELENA_HOUSERULES; return !plain() && get("helena-hands") !== "off" && get("helena-hands-skip") !== "1" && !!(H && safe(function(){ return H.on("d16"); })); }
+  function nick(){ return String(safe(function(){ return W.SUITE_SYNC.status().nick; }) || "").trim() || "The chemist"; }
+  function chems(rec){ return /^chems/i.test(String(rec && rec.cat || "")); }
+
+  /* the burner's whoosh, made in code: a short burst of filtered noise */
+  function whoosh(a, out, t0){
+    var n = Math.floor(a.sampleRate * .5), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+    for(var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    var s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = buf; f.type = "bandpass"; f.frequency.setValueAtTime(500, t0); f.frequency.exponentialRampToValueAtTime(1400, t0 + .4); f.Q.value = .8;
+    g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(.35, t0 + .05); g.gain.exponentialRampToValueAtTime(.0001, t0 + .48);
+    s.connect(f); f.connect(g); g.connect(out); s.start(t0); s.stop(t0 + .5);
+  }
+  (function reg(){ var f = F(); if(f && f.recipes) f.recipes.d16_whoosh = whoosh; else setTimeout(reg, 300); })();
+
+  /* the burner, 8 x 8 cells: a = iron, b = flask, c = liquid, f = flame */
+  var BURNER = ["...bb...", "...bb...", "..bccb..", ".bccccb.", ".bbbbbb.", "..ffff..", "...ff...", "aaaaaaaa"], COL = { a:"#4a4540", b:"#a8c8d8", c:"#7ac74f", f:"#f08a2a" };
+  function burner(){ var s = '<svg viewBox="0 0 8 8" width="80" height="80" shape-rendering="crispEdges" aria-hidden="true" class="d16-burner">';
+    BURNER.forEach(function(row, y){ for(var x = 0; x < 8; x++){ var ch = row.charAt(x); if(ch !== ".") s += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + COL[ch] + '"' + (ch === "f" ? ' class="d16-fl"' : "") + "/>"; } });
+    return s + "</svg>"; }
+
+  /* one write on the ledger's materials; the haul's line and Undo */
+  function common(delta, text){
+    var LG = W.HELENA_LEDGER, S = W.SUITE_STATE; if(!LG || !S) return null;
+    var H = W.HELENA_HAUL, before = safe(function(){ return H && H.begin ? H.begin() : null; }), did = 0;
+    S.update(function(m){
+      did = 0;
+      var L = LG.normalise(m.tools && m.tools.ledger), mats = L.materials ? JSON.parse(JSON.stringify(L.materials)) : { common:0, uncommon:0, rare:0, junk:0, unrolled:[] };
+      var have = Math.max(0, Math.round(+mats.common || 0)), next = Math.max(0, have + delta);
+      if(next === have) return;
+      mats.common = next; L.materials = mats; did = next - have;
+      if(!m.tools || typeof m.tools !== "object") m.tools = {}; m.tools.ledger = L;
+    });
+    if(!did) return 0;
+    var k = safe(function(){ return before && H.keep ? H.keep(before, text, { chars:[] }) : null; });
+    if(!k) safe(function(){ W.SUITE_SYNC.emit("roll", { text:text }); });
+    return did;
+  }
+
+  var win = null, run = null;
+  function shut(){ if(run){ run.stop = true; if(run.raf) cancelAnimationFrame(run.raf); } run = null; if(win && win.parentNode) win.parentNode.removeChild(win); win = null;
+    D.removeEventListener("keydown", kd, true); D.removeEventListener("keyup", ku, true); }
+  function kd(e){ if(run && run.playing && (e.code === "Space" || e.key === " ")){ e.preventDefault(); run.hold = true; } }
+  function ku(e){ if(run && (e.code === "Space" || e.key === " ")){ e.preventDefault(); run.hold = false; } }
+  function finish(){
+    var r = run; if(!r || r.done) return; r.done = true; r.playing = false; if(r.raf) cancelAnimationFrame(r.raf);
+    var share = r.total > 0 ? r.inside / r.total : 0, res = share >= PERFECT ? "Perfect" : share >= FAIR ? "Fair" : "Fail", words;
+    if(res === "Perfect"){ var g = safe(function(){ return common(1, "The heat: one Common material back on the party ledger"); }); words = g ? "one Common material back on the party ledger" : "one Common material back (the ledger was not on this page: add it in Craft)"; }
+    else if(res === "Fail"){ var u = safe(function(){ return common(-1, "The heat: one more Common material used"); }); words = u ? "one more Common material used" : "one more Common material, but the ledger has none: nothing taken"; }
+    else words = "the chem as it was made";
+    safe(function(){ W.SUITE_SYNC.emit("roll", { text:nick() + ": " + res + " — the heat, " + words + " (Hands-on)", hands:{ result:res, stake:"heat", game:"heat" } }); });
+    var b = win && win.querySelector(".d16-body");
+    if(b) b.innerHTML = '<div class="d0-res ' + res.toLowerCase() + '" role="status"><b>' + res + "</b><span>" + esc(words.charAt(0).toUpperCase() + words.slice(1)) + ".</span><small>In the band " + Math.round(share * 100) + "% of the 5 seconds.</small></div>" +
+      '<div class="d0-acts"><button type="button" class="d0-skip" data-d16="x">Close</button></div>';
+  }
+  function play(){
+    var b = win.querySelector(".d16-body"), still = reduce();
+    run.playing = true; run.hold = false; run.flame = .15; run.inside = 0; run.total = 0; run.t0 = performance.now(); run.last = run.t0; run.phase = Math.random() * 6.28;
+    b.innerHTML = '<p class="d0-say">Hold to raise the flame, let go to lower it. Keep it in the band for 5 seconds.</p>' +
+      '<div class="d16-stage">' + burner() + '<div class="d16-gauge" aria-hidden="true"><i class="d16-band"></i><i class="d16-flame"></i></div><span class="d16-pct" aria-live="off">0%</span></div>' +
+      '<div class="d0-bar"><i id="d16-time"></i></div><button type="button" class="d16-hold" data-d16="hold">Hold for heat</button>';
+    var band = b.querySelector(".d16-band"), fl = b.querySelector(".d16-flame"), pct = b.querySelector(".d16-pct"), tm = D.getElementById("d16-time"), btn = b.querySelector(".d16-hold");
+    band.style.height = (BAND * 100) + "%";
+    function down(e){ if(e){ e.preventDefault(); } if(run) run.hold = true; btn.classList.add("on"); }
+    function up(){ if(run) run.hold = false; btn.classList.remove("on"); }
+    btn.addEventListener("pointerdown", down); btn.addEventListener("pointerup", up); btn.addEventListener("pointercancel", up); btn.addEventListener("pointerleave", up);
+    D.addEventListener("keydown", kd, true); D.addEventListener("keyup", ku, true);
+    safe(function(){ F().sound("d16_whoosh", { bus:"fx" }); });
+    safe(function(){ btn.focus(); });
+    function step(now){
+      var r = run; if(!r || r.stop || r.done) return;
+      var dt = Math.min(.05, (now - r.last) / 1000), el = now - r.t0; r.last = now;
+      r.flame = Math.max(0, Math.min(1, r.flame + (r.hold ? .55 : -.45) * dt));
+      var mid = still ? .55 : .5 + .3 * Math.sin(el / 900 + r.phase) + .08 * Math.sin(el / 370 + r.phase * 2), lo = Math.max(0, Math.min(1 - BAND, mid - BAND / 2));
+      var inBand = r.flame >= lo && r.flame <= lo + BAND; r.total += dt; if(inBand) r.inside += dt;
+      band.style.bottom = (lo * 100) + "%"; fl.style.bottom = (r.flame * 100) + "%"; fl.classList.toggle("in", inBand);
+      pct.textContent = Math.round(100 * r.inside / Math.max(.001, r.total)) + "%";
+      if(tm) tm.style.width = Math.max(0, 100 - 100 * el / LIMIT) + "%";
+      if(el >= LIMIT){ finish(); return; }
+      r.raf = requestAnimationFrame(step);
+    }
+    run.raf = requestAnimationFrame(step);
+  }
+  function open(rec, crafter){
+    if(run || !rec || !rec.name || plain()) return false;
+    shut(); run = { name:String(rec.name) };
+    win = D.createElement("div"); win.id = "d16-win"; win.className = "d0-win"; win.setAttribute("role", "dialog"); win.setAttribute("aria-modal", "true"); win.setAttribute("aria-labelledby", "d16-h");
+    win.innerHTML = '<div class="d0-card"><div class="d0-top"><b id="d16-h">Hands-on: the heat</b><span>D-16 · chems · 5 s</span></div><div class="d16-body">' +
+      '<p class="d0-say">' + esc(run.name) + " is made. Keep the flame in the drifting band for 5 seconds: Perfect returns one Common material; Fail uses one more, if the party has one.</p>" +
+      '<div class="d0-acts"><button type="button" class="d0-stake" data-d16="go"><b>Heat it</b><span>hold and let go, 5 seconds</span></button><button type="button" class="d0-skip" data-d16="skip">Skip</button></div></div></div>';
+    win.addEventListener("click", function(e){ safe(function(){
+      var t = e.target && e.target.closest ? e.target.closest("[data-d16]") : null; if(!t) return;
+      var a = t.getAttribute("data-d16");
+      if(a === "x" || !run){ shut(); return; }
+      if(a === "go"){ play(); return; }
+      if(a === "skip"){ safe(function(){ W.SUITE_SYNC.emit("d32", { game:"heat", skipped:true }); }); shut(); return; }
+    }); });
+    D.body.appendChild(win);
+    return true;
+  }
+  (function hook(){ var C = W.HELENA_CRAFT; if(!C || typeof C.onMade !== "function") return setTimeout(hook, 400);
+    C.onMade(function(rec, ch){ safe(function(){ if(chems(rec) && on()) setTimeout(function(){ safe(function(){ open(rec, ch); }); }, 120); }); }); })();
+  function reg(){
+    var R = W.HELENA_HOUSERULES; if(!R){ return setTimeout(reg, 300); }
+    R.add({ key:"d16", nr:"NR-307", name:"Hands-on: the heat (chems)", date:"2026-12-21", def:true, page:"",
+      line:"After a Chems recipe is made, keep the flame in a drifting band for 5 seconds: Perfect returns one Common material; Fail uses one more, if the party has one. Off: no heat." });
+  }
+  try{ reg(); }catch(e){}
+  W.HELENA_HEAT = { open:function(r, c){ return !!safe(function(){ return open(r, c); }); }, busy:function(){ return !!run; } };
+})();
+</script>
 <script data-suite="cinder-zd17-dig">/* D-17 · SCAVENGING: THE DIG (THE HELENA BIBLE, Book D, W2; built 2026-12-05, night shift).  RULE (a house rule, NR-302, default on).
    "A 4 × 4 grid of rubble and 10 s.  The Guide's own roll decides what is there; tapping tiles uncovers it.  Everything rolled is
    yours either way.  Finding it all in time adds 1 Common material."
@@ -96640,6 +96948,140 @@ last = get(); follow();
   }
   try{ reg(); }catch(e){}
   W.HELENA_DIGGAME = { open:function(n){ return !!safe(function(){ return open(n); }); }, busy:function(){ return !!run; } };
+})();
+</script>
+<script data-suite="cinder-zd18-tumblers">/* D-18 · LOCKPICKING: THE TUMBLERS (THE HELENA BIBLE, Book D, W3; built 2026-12-21, night shift, after W4's list: R.477).  RULE, NR-308.
+   "Turn the pick to find the spot where the lock stops shaking, then turn the lock. Played before the roll: Perfect lowers the test's
+   difficulty by 1 (never under 0); Fail raises it by 1."
+   - When: a test (not an attack) on the Lockpick skill, at the press of the roll's own Roll (#gp-roll), once the difficulty is
+     declared: the press is held, the game is played first (or Skipped: always a choice, changing nothing), and then "Back to the roll" hands the
+     drawer back: its steps after the difficulty are the player's to press, as always.  Once per test (a minute).
+   - The game: a lock of our own (made in code) and a pick turned by a slider (drag, or the arrow keys).  The lock shakes less the
+     closer the pick sits to a hidden spot; Turn the lock when it is still.  Within 6° of the spot: Perfect; within 16°: Fair; further,
+     or 12 s gone: Fail.  Reduce motion: no shaking; a "shake" meter shows the same thing.
+   - The stakes, before the roll: Perfect presses the difficulty one lower (never under 0), Fail one higher (never over 5), on the
+     roll's own difficulty buttons (#gp-diffs), so the roll counts it as it counts any declared difficulty.  Where this device may not
+     press them (the Overseer declares it), the result says which number to ask the Overseer for.  The result goes to the room as one
+     line (D-32 counts it).
+   - Its switch: Settings › House rules "Hands-on: the tumblers (lockpicking)", NR-308, the Overseer's, on by default as Book D's games
+     are (D1); and this device's Hands-on and Always skip.  Under #plain no game.  Guide draft: zoe/outbox/GUIDE_DRAFTS/NR-308_TUMBLERS.md.
+   Wrapped: its errors cannot stop a roll, a save or a join (any error lets the Roll through).
+   window.HELENA_TUMBLERS = { open(o), busy(), applyDiff(n) } */
+(function(){
+  "use strict";
+  var W = window, D = document, LIMIT = 12000, PERFECT = 6, FAIR = 16, played = null;
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function F(){ return W.HELENA_FEEL || null; }
+  function plain(){ var f = F(); return !!(f && f.plain) || D.documentElement.classList.contains("feel-plain"); }
+  function reduce(){ var f = F(); if(f && safe(function(){ return f.prefs().reduce; })) return true; return !!safe(function(){ return W.matchMedia("(prefers-reduced-motion: reduce)").matches; }); }
+  function on(){ var H = W.HELENA_HOUSERULES; return !plain() && get("helena-hands") !== "off" && get("helena-hands-skip") !== "1" && !!(H && safe(function(){ return H.on("d18"); })); }
+  function nick(){ return String(safe(function(){ return W.SUITE_SYNC.status().nick; }) || "").trim() || "Someone"; }
+  function skill(){ var s = D.getElementById("gp-skill"), x = D.getElementById("gp-skillx"); var v = s && s.value ? s.value : ""; if((!v || /other|type/i.test(v)) && x && !x.classList.contains("hidden")) v = x.value; return String(v || ""); }
+  function lockpick(){ var n = safe(function(){ return W.HELENA_ROLL_NOW(); }) || {}; return !n.attack && /lock\s*pick/i.test(skill()); }
+  function declared(){ var b = D.querySelector('#gp-diffs [data-d][aria-pressed="true"]'); return b ? +b.getAttribute("data-d") : null; }
+  /* the roll's own difficulty button: pressed if this device may; true when the drawer now says that number */
+  function applyDiff(n){
+    var b = D.querySelector('#gp-diffs [data-d="' + n + '"]'), sec = b && b.closest ? b.closest(".locked") : null;
+    if(!b || b.disabled || sec) return false;
+    b.click();
+    return declared() === n;
+  }
+
+  /* a pick's click and the lock's turn, made in code */
+  function clunk(a, out, t0){
+    var o = a.createOscillator(), g = a.createGain(); o.type = "square"; o.frequency.setValueAtTime(220, t0); o.frequency.exponentialRampToValueAtTime(90, t0 + .12);
+    g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(.25, t0 + .005); g.gain.exponentialRampToValueAtTime(.0001, t0 + .18);
+    o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + .2);
+  }
+  (function reg(){ var f = F(); if(f && f.recipes) f.recipes.d18_turn = clunk; else setTimeout(reg, 300); })();
+
+  /* the lock, 8 x 8 cells: a = brass, b = dark, k = keyway */
+  var LOCK = ["..aaaa..", ".a....a.", ".a....a.", "bbbbbbbb", "baaaaaab", "baakkaab", "baaakaab", "bbbbbbbb"], COL = { a:"#c9a54a", b:"#5a4a2a", k:"#17140f" };
+  function lockSvg(){ var s = '<svg viewBox="0 0 8 8" width="96" height="96" shape-rendering="crispEdges" aria-hidden="true" class="d18-lock">';
+    LOCK.forEach(function(row, y){ for(var x = 0; x < 8; x++){ var ch = row.charAt(x); if(ch !== ".") s += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + COL[ch] + '"/>'; } });
+    return s + "</svg>"; }
+
+  var win = null, run = null;
+  function shut(){ if(run){ if(run.timer) clearTimeout(run.timer); if(run.raf) cancelAnimationFrame(run.raf); } run = null; if(win && win.parentNode) win.parentNode.removeChild(win); win = null; }
+  function finish(res, off){
+    var r = run; if(!r || r.done) return; r.done = true; if(r.timer) clearTimeout(r.timer); if(r.raf) cancelAnimationFrame(r.raf);
+    safe(function(){ F().sound("d18_turn", { bus:"fx" }); });
+    var d0 = declared(), want = d0 == null ? null : res === "Perfect" ? Math.max(0, d0 - 1) : res === "Fail" ? Math.min(5, d0 + 1) : d0, moved = false, words;
+    if(want != null && want !== d0) moved = !!safe(function(){ return applyDiff(want); });
+    if(res === "Fair") words = "the difficulty stays " + d0;
+    else if(want === d0) words = "the difficulty stays " + d0 + (res === "Perfect" ? " (never under 0)" : " (never over 5)");
+    else words = moved ? "difficulty " + d0 + " → " + want : "difficulty " + d0 + " → " + want + ": ask the Overseer to set " + want + " before the roll";
+    safe(function(){ W.SUITE_SYNC.emit("roll", { text:nick() + ": " + res + " — the tumblers, " + words + " (Hands-on)", hands:{ result:res, stake:"tumblers", game:"tumblers" } }); });
+    var b = win && win.querySelector(".d18-body");
+    if(b) b.innerHTML = '<div class="d0-res ' + res.toLowerCase() + '" role="status"><b>' + res + "</b><span>" + esc(words.charAt(0).toUpperCase() + words.slice(1)) + ".</span><small>" +
+      (off == null ? "Time ran out." : "The pick was " + Math.round(off) + "° from the spot.") + "</small></div>" +
+      '<div class="d0-acts"><button type="button" class="d0-stake" data-d18="roll"><b>Back to the roll</b><span>the test, at difficulty ' + esc(String(moved || res === "Fair" || want === d0 ? want : d0)) + "</span></button></div>";
+  }
+  function play(){
+    var b = win.querySelector(".d18-body"), still = reduce();
+    run.spot = 20 + Math.random() * 140; run.t0 = Date.now();
+    b.innerHTML = '<p class="d0-say">Turn the pick until the lock stops shaking, then turn the lock.</p>' +
+      '<div class="d18-stage' + (still ? " still" : "") + '"><span class="d18-shake">' + lockSvg() + '</span><span class="d18-meter" aria-hidden="true"><i></i></span></div>' +
+      '<label class="d18-pick">The pick <input type="range" min="0" max="180" step="1" value="90" data-d18="pick" aria-label="The pick\'s angle, 0 to 180 degrees"></label>' +
+      '<div class="d0-bar"><i id="d18-time"></i></div><button type="button" class="d18-turn" data-d18="turn">Turn the lock</button>';
+    var inp = b.querySelector('[data-d18="pick"]'), shake = b.querySelector(".d18-shake"), meter = b.querySelector(".d18-meter i"), tm = D.getElementById("d18-time");
+    function step(){
+      var r = run; if(!r || r.done) return;
+      var off = Math.abs(+inp.value - r.spot), amp = Math.min(1, off / 60), el = Date.now() - r.t0;
+      if(!still){ var j = amp * 4; shake.style.transform = "translate(" + ((Math.random() * 2 - 1) * j).toFixed(1) + "px," + ((Math.random() * 2 - 1) * j).toFixed(1) + "px) rotate(" + ((Math.random() * 2 - 1) * j).toFixed(1) + "deg)"; }
+      meter.style.width = Math.round(amp * 100) + "%";
+      if(tm) tm.style.width = Math.max(0, 100 - 100 * el / LIMIT) + "%";
+      r.raf = requestAnimationFrame(step);
+    }
+    run.raf = requestAnimationFrame(step);
+    run.timer = setTimeout(function(){ safe(function(){ if(run && !run.done) finish("Fail", null); }); }, LIMIT);
+    safe(function(){ inp.focus(); });
+  }
+  function open(o){
+    if(run || plain()) return false;
+    shut(); run = { o:o || {} };
+    win = D.createElement("div"); win.id = "d18-win"; win.className = "d0-win"; win.setAttribute("role", "dialog"); win.setAttribute("aria-modal", "true"); win.setAttribute("aria-labelledby", "d18-h");
+    var d0 = declared();
+    win.innerHTML = '<div class="d0-card"><div class="d0-top"><b id="d18-h">Hands-on: the tumblers</b><span>D-18 · lockpicking · before the roll</span></div><div class="d18-body">' +
+      '<p class="d0-say">Before the Lockpick roll' + (d0 != null ? " (difficulty " + d0 + ")" : "") + ": Perfect lowers the difficulty by 1, never under 0; Fail raises it by 1.</p>" +
+      '<div class="d0-acts"><button type="button" class="d0-stake" data-d18="go"><b>Pick it</b><span>a pick, a lock, 12 seconds</span></button><button type="button" class="d0-skip" data-d18="skip">Skip</button></div></div></div>';
+    win.addEventListener("click", function(e){ safe(function(){
+      var t = e.target && e.target.closest ? e.target.closest("[data-d18]") : null; if(!t) return;
+      var a = t.getAttribute("data-d18");
+      if(a === "go" && run && !run.t0){ play(); return; }
+      if(a === "turn" && run && !run.done){ var inp = win.querySelector('[data-d18="pick"]'), off = Math.abs(+inp.value - run.spot); finish(off <= PERFECT ? "Perfect" : off <= FAIR ? "Fair" : "Fail", off); return; }
+      if(a === "skip"){ safe(function(){ W.SUITE_SYNC.emit("d32", { game:"tumblers", skipped:true }); }); shut(); return; }
+      /* back to the roll: a moved difficulty re-opens the roll's later steps, which are the player's to press as always */
+      if(a === "roll"){ shut(); safe(function(){ var g = D.getElementById("gp-roll"); if(g && g.scrollIntoView) g.scrollIntoView({ block:"center" }); }); return; }
+    }); });
+    D.body.appendChild(win);
+    return true;
+  }
+  /* the roll's own Roll, held once per test for a Lockpick test */
+  D.addEventListener("click", function(e){
+    var go = e.target && e.target.closest ? e.target.closest("#gp-roll") : null; if(!go) return;
+    var hold = false;
+    safe(function(){
+      var key = (safe(function(){ return W.HELENA_ROLL_NOW().charId; }) || "") + "|" + skill();   /* the test, not its difficulty: the game moves that */
+      /* played for this test within the minute: this press is the roll itself, and the next is a new test */
+      if(played && played.key === key && Date.now() - played.at < 60000){ played = null; return; }
+      if(run || !on() || !lockpick() || declared() == null) return;
+      played = { key:key, at:Date.now() }; hold = open({});
+    });
+    if(hold){ e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+  /* a new declaration through the roller's own door plays again (and so does the press after a roll, above) */
+  (function wrap(){ var R = W.HELENA_ROLL; if(!R || typeof R.open !== "function") return setTimeout(wrap, 400); if(R.open.__d18) return;
+    var o = R.open, f = function(){ played = null; return o.apply(this, arguments); }; f.__d18 = 1; R.open = f; })();
+  function reg(){
+    var R = W.HELENA_HOUSERULES; if(!R){ return setTimeout(reg, 300); }
+    R.add({ key:"d18", nr:"NR-308", name:"Hands-on: the tumblers (lockpicking)", date:"2026-12-21", def:true, page:"",
+      line:"Before a Lockpick roll, turn the pick to where the lock stops shaking, then turn the lock: Perfect lowers the difficulty by 1 (never under 0); Fail raises it by 1. Off: no game." });
+  }
+  try{ reg(); }catch(e){}
+  W.HELENA_TUMBLERS = { open:function(o){ return !!safe(function(){ return open(o); }); }, busy:function(){ return !!run; }, applyDiff:applyDiff };
 })();
 </script>
 <script data-suite="cinder-zd29-coreswap">/* D-29 · FUSION CORE SWAP (THE HELENA BIBLE, Book D, W3; taken from the shelf 2026-12-05, night shift).  SHOW (for show).
@@ -114676,6 +115118,7 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
   /* Z079 C7 (12-09): the first ship after 11-29 carries the whole backlog, the things a player sees first at the top.  A new id,
      so every device shows it once per session as before. */
   var RELEASE = { id:"ship-2026-12-21", name:"New since the last game", lines:[
+    "Hands-on games for cooking (the stir), chems (the heat) and lockpicking (the tumblers), each behind its House rule",
     "The Overseer can mark a zone or a road irradiated; everyone in it takes Radiation each round or road scene, and the log says how much.",
     "A party stash at camp or on a vehicle that anyone can fill or empty, and the map remembers which places were picked clean.",
     "Traders have faces and greetings, the town has a notice board of jobs, and the Overseer can name map zones.",
