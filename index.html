@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helena Suite — Fallout 2d20 table tools</title>
-<script data-suite="build">window.SUITE_BUILD={id:"1da047f3",at:"2026-12-21 06:20 UTC"};</script>
+<script data-suite="build">window.SUITE_BUILD={id:"a4423ab8",at:"2026-12-21 06:43 UTC"};</script>
 <!-- Built by build-suite.js. Do not hand-edit: change the file under src/ (or the
      zone map generator in its own folder) and re-run `node build-suite.js`. -->
 <style>
@@ -6042,6 +6042,12 @@ html.feel-plain .b24-veil{ display:none !important; }
 .b26-go{ border-color:#e0a030; background:#5a3e10; font-weight:700; }
 @media (max-width:700px){ .b26-go, .b26-no{ min-height:44px; } }
 </style>
+<style data-suite="cinder-zb29-znames">/* B-29 (Bible W3, SAVES): zone names (cinder-zb29-znames.js), the Overseer's fold beside B-30's marks. */
+.b29{ margin-top:12px; padding:10px 14px; } .b29 > summary{ min-height:44px; display:flex; align-items:center; gap:8px; font-weight:700; cursor:pointer; } .b29 > summary small{ font-weight:400; opacity:.8; }
+.b29-row{ display:flex; flex-wrap:wrap; align-items:flex-end; gap:10px; margin:8px 0; } .b29-row label{ display:flex; flex-direction:column; gap:4px; font-size:var(--fs-sm); flex:1 1 150px; }
+.b29-row select, .b29-row input{ min-height:44px; font:inherit; font-size:var(--fs-base); padding:4px 8px; } .b29-row .btn{ min-height:44px; min-width:44px; padding:0 14px; }
+.b29-said{ font-size:var(--fs-md); margin:6px 0 0; color:#cfe3a8; } .b29-note{ font-size:var(--fs-sm); opacity:.75; margin:6px 0 0; }
+</style>
 <style data-suite="cinder-zb3-plan">/* B-03 (Bible W2, shelf): Plan ahead (cinder-zb3-plan.js). */
 .b3-btn{ min-height:32px; margin:0 6px; padding:0 10px; border:1px dashed #b08a3e; border-radius:4px; background:transparent; color:#f0c060; font:12px/1.1 system-ui, sans-serif; cursor:pointer; vertical-align:middle; max-width:260px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .b3-btn.armed{ border-style:solid; background:rgba(240,192,96,.12); }
@@ -7507,6 +7513,33 @@ body.view-cinder[data-cl-tab="fight"] #suite-stage > #fold-dice.cl-win{ display:
   .k02-shelf{ grid-template-columns:repeat(auto-fill, minmax(70px, 1fr)); } }
 @media (prefers-reduced-motion:reduce){ .k02-nod .k02-trader{ animation:none; } }
 </style>
+<style data-suite="cinder-zk03-traders">/* K-03 · Traders with faces (src/cinder-zk03-traders.js): the traders' row on the Trader tab, the greeting, the form */
+.k03{ margin:0 0 10px; padding:10px; border:1px solid rgba(156,122,60,.5); border-radius:10px; background:#211b15; color:#E8DFCC; }
+.k03[hidden]{ display:none; }
+.k03-h{ font-size:var(--fs-sm); letter-spacing:.06em; text-transform:uppercase; opacity:.9; margin-bottom:8px; }
+.k03-h small{ text-transform:none; letter-spacing:0; opacity:.75; margin-left:6px; }
+.k03-row{ display:flex; flex-wrap:wrap; gap:8px; }
+.k03-card{ position:relative; display:flex; }
+.k03-pick{ min-width:92px; min-height:44px; padding:6px 8px; display:flex; flex-direction:column; align-items:center; gap:2px; border:2px solid rgba(232,223,204,.25);
+  border-radius:10px; background:#2B241D; color:inherit; font:inherit; cursor:pointer; }
+.k03-card.is-here .k03-pick{ border-color:#D9A13B; background:#3F3222; }
+.k03-svg{ width:48px; height:48px; image-rendering:pixelated; }
+.k03-nm{ font-size:var(--fs-sm); font-weight:700; max-width:110px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.k03-kind{ font-size:var(--fs-xs, 11px); opacity:.75; max-width:110px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.k03-x{ position:absolute; top:-6px; right:-6px; min-width:28px; height:28px; padding:0 6px; border:1px solid #9C7A3C; border-radius:14px; background:#17130F; color:#E8DFCC; font:inherit; font-size:var(--fs-sm); cursor:pointer; }
+.k03-greet{ display:flex; gap:12px; align-items:flex-start; margin-bottom:10px; padding:8px; border-radius:8px; background:#2B241D; }
+.k03-big .k03-svg{ width:64px; height:64px; }
+.k03-greet p{ margin:4px 0 6px; font-size:var(--fs-base); }
+.k03-greet small{ opacity:.75; }
+.k03-greet button, .k03-form button{ min-height:44px; padding:4px 12px; border:1px solid #9C7A3C; border-radius:6px; background:#2a241d; color:inherit; font:inherit; cursor:pointer; }
+.k03-new{ margin-top:10px; }
+.k03-new summary{ cursor:pointer; min-height:32px; font-size:var(--fs-sm); }
+.k03-form{ display:flex; flex-wrap:wrap; gap:8px; align-items:flex-end; margin-top:6px; }
+.k03-form label{ display:flex; flex-direction:column; gap:2px; font-size:var(--fs-sm); }
+.k03-form .k03-wide{ flex:1 1 220px; }
+.k03-form input, .k03-form select{ min-height:40px; padding:4px 8px; border:1px solid rgba(232,223,204,.3); border-radius:6px; background:#17130F; color:#E8DFCC; font:inherit; }
+.k02-top .k03-on-counter{ image-rendering:pixelated; }
+</style>
 <style data-suite="cinder-zk05-chipin">/* K-05 · Buy for the party (src/cinder-zk05-chipin.js): chips over the deal's Who pays? */
 .k05{ margin:8px 0; padding:6px 8px; border:1px dashed #c9a227; border-radius:6px; }
 .k05-h{ font-weight:700; margin-bottom:4px; } .k05-h small{ font-weight:400; opacity:.8; }
@@ -7539,6 +7572,35 @@ body.view-cinder[data-cl-tab="fight"] #suite-stage > #fold-dice.cl-win{ display:
 .k07-none, .k07-said{ font-size:var(--fs-sm); color:#c8bea8; } .k07-said{ min-height:1em; margin-top:6px; }
 .k07-door{ margin:4px 0 8px; }
 @media (max-width:600px){ .k07{ top:56px; } }
+</style>
+<style data-suite="cinder-zk08-board">/* K-08 · The notice board (src/cinder-zk08-board.js): cork, pinned paper notes, the Pin a job form */
+.k08{ margin:0 0 12px; padding:10px; border:1px solid rgba(156,122,60,.5); border-radius:10px; background:#211b15; color:#E8DFCC; }
+.k08[hidden]{ display:none; }
+.k08-h{ font-size:var(--fs-sm); letter-spacing:.06em; text-transform:uppercase; margin-bottom:6px; }
+.k08-h small{ text-transform:none; letter-spacing:0; opacity:.75; margin-left:6px; }
+.k08-msg{ font-size:var(--fs-sm); min-height:0; margin-bottom:6px; color:#D9A13B; }
+.k08-msg:empty{ display:none; }
+.k08-cork{ display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:14px; padding:14px; border-radius:8px;
+  background:#7a5634; background-image:radial-gradient(rgba(0,0,0,.18) 1px, transparent 1px), radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);
+  background-size:6px 6px, 9px 9px; background-position:0 0, 3px 4px; box-shadow:inset 0 0 0 4px #4a3220; }
+html:is(#x, *) body:is(#y, *) .k08-note{ position:relative; padding:14px 10px 10px; border-radius:2px; background:#e9dfc4 !important; color:#2a2219 !important;
+  box-shadow:0 3px 6px rgba(0,0,0,.4); transform:rotate(var(--k08-tilt, 0deg)); }
+.k08-pin{ position:absolute; top:4px; left:50%; width:10px; height:10px; margin-left:-5px; border-radius:50%; background:#c0392b; box-shadow:0 2px 0 #6a1a12; }
+.k08-t{ display:block; font-size:var(--fs-base); line-height:1.25; }
+.k08-x{ margin:4px 0; font-size:var(--fs-sm); }
+.k08-meta{ font-size:var(--fs-xs, 11px); opacity:.8; margin-top:4px; }
+.k08-who{ font-size:var(--fs-xs, 11px); font-style:italic; opacity:.75; margin-top:6px; }
+.k08-acts{ display:flex; gap:6px; margin-top:8px; }
+html:is(#x, *) body:is(#y, *) .k08-acts button{ min-height:44px; padding:4px 10px; border:1px solid #6a4a2a !important; border-radius:6px; background:#2a241d !important; color:#E8DFCC !important; font:inherit; font-size:var(--fs-sm); cursor:pointer; }
+html:is(#x, *) body:is(#y, *) .k08-acts .k08-x-btn{ min-width:44px; background:transparent !important; color:#2a2219 !important; }
+.k08-new{ margin-top:10px; } .k08-new summary{ cursor:pointer; min-height:32px; font-size:var(--fs-sm); }
+.k08-form{ display:flex; flex-wrap:wrap; gap:8px; align-items:flex-end; margin-top:6px; }
+.k08-form label{ display:flex; flex-direction:column; gap:2px; font-size:var(--fs-sm); }
+.k08-form .k08-wide{ flex:1 1 240px; }
+.k08-form input{ min-height:40px; padding:4px 8px; border:1px solid rgba(232,223,204,.3); border-radius:6px; background:#17130F; color:#E8DFCC; font:inherit; }
+.k08-form button{ min-height:44px; padding:4px 12px; border:1px solid #9C7A3C; border-radius:6px; background:#2a241d; color:inherit; font:inherit; cursor:pointer; }
+html.feel-plain .k08-note{ transform:none; }
+html.feel-plain .k08-cork{ background:#2B241D; box-shadow:none; }
 </style>
 <style data-suite="cinder-zk09-bar">/* K-09 · The bar (src/cinder-zk09-bar.js): drinks as cards, a seat at the Tables */
 .k09{ position:fixed; left:50%; top:80px; transform:translateX(-50%); z-index:9000; width:min(480px, 92vw); max-height:calc(100vh - 120px); overflow:auto;
@@ -10174,7 +10236,7 @@ html.s055-nopull, html.s055-nopull body{ overscroll-behavior-y:contain; }
 <header class="suite-bar" role="tablist" aria-label="Modes">
   <div class="suite-brand"><b>Helena Suite</b><span>Alt+1&hellip;9, Alt+0 to switch</span></div>
   <!-- Z037 H: the room (a button to the rail's Table box), Rejoin while Solo, and this page's build -->
-  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-21 06:20 UTC">1da047f3</small></div>
+  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-21 06:43 UTC">a4423ab8</small></div>
     <button class="suite-mode" role="tab" id="mode-suite-fight" data-mode="fight" aria-controls="suite-stage" aria-selected="true">Fight<small>Turn order</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-map" data-mode="map" aria-controls="suite-stage" aria-selected="false">Maps<small>The zone map</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-enc" data-mode="enc" aria-controls="suite-stage" aria-selected="false">Encounter<small>Encounter builder, stat blocks</small></button>
@@ -29541,6 +29603,15 @@ function setPool(which, v){
   /* O-05 (Bible W7, 12-10): the tracked quest - tools.track = { q:"<quest id>" }, optional, absent on every old save (nothing tracked).
      The Overseer's (src/cinder-zo05-track.js); every device shows its next step. */
   GM_OWNED.track = 1; MULTI.track = 1; NOTE.track = "Tracking a quest is the Overseer's — your change was not shared";
+  /* K-03 (Bible W4, SAVES, 12-21): named traders - tools.traders = { list:[{ id, name, face, greet, kind }], at:"<trader id>" },
+     optional, absent on every old save (no trader named: the Trader is as it was).  The Overseer's (src/cinder-zk03-traders.js). */
+  GM_OWNED.traders = 1; MULTI.traders = 1; NOTE.traders = "Naming traders is the Overseer's — your change was not shared";
+  /* K-08 (Bible W4, SAVES, 12-21): the notice board - tools.board = { notes:[{ id, title, text, giver, level, caps, town }] }, optional,
+     absent on every old save (no board shown to a player).  The Overseer's (src/cinder-zk08-board.js). */
+  GM_OWNED.board = 1; MULTI.board = 1; NOTE.board = "Pinning jobs is the Overseer's — your change was not shared";
+  /* B-29 (Bible W3, SAVES, 12-21): zone names - tools.znames = { "<map seed>": { "<zone id>": "the bar" } }, optional, absent on every
+     old save (the map's own names).  The Overseer's (src/cinder-zb29-znames.js); SUITE_TOKENS.zoneName answers with it. */
+  GM_OWNED.znames = 1; MULTI.znames = 1; NOTE.znames = "Naming zones is the Overseer's — your change was not shared";
   /* ROOM CONVERGENCE (2026-09-29): a slice with ONE owner-tool but MANY writers — the fusion rack's
      draw log: anyone at the table may spend a frame, each spend unshifts a line, and set() writes the
      rack's whole slice.  Two same-instant spends: the loser's re-run (pushKey / lostPush) put its
@@ -85660,6 +85731,8 @@ function offMap(tokens, zoneIds){
 function zoneTitle(z){
   if(!z || typeof z !== "object") return null;
   var code = z.code == null ? "" : String(z.code), name = z.name == null ? "" : String(z.name);
+  /* B-29 (Bible W3, SAVES, 12-21): the Overseer's name for this zone on this map wins (src/cinder-zb29-znames.js, tools.znames) */
+  try{ var ZN = root.HELENA_ZNAMES, own = ZN && typeof ZN.get === "function" && z.id != null ? ZN.get(z.id) : ""; if(own) name = String(own); }catch(e){}
   return code && name ? code + " · " + name : (code || name || null);
 }
 function relabel(list, zones){
@@ -96390,6 +96463,86 @@ last = get(); follow();
   W.HELENA_UNDOSAY = { text:text };
 })();
 </script>
+<script data-suite="cinder-zb29-znames">/* B-29 · ZONE NAMES (THE HELENA BIBLE, Book B, W3; built 2026-12-21, night shift, after W4's list: R.477).  SAVES.
+   "Every zone on a map can be named ("the bar", "the roof"); the log uses the names."
+   - The one new saved slice: tools.znames = { "<map seed>": { "<zone id>": "the bar" } }, optional, absent on every old save (every
+     zone keeps the map's own name), keyed by the map's seed as B-30's marks are, so a new map starts with its own names.  The
+     Overseer's (GM_OWNED in build-suite.js).
+   - The Overseer names a zone from a fold on the desk (#tool-loot, both views): pick the zone, type a name, Name it; "The map's name"
+     puts the map's own back.  The zone's code stays (C · the bar), so a zone is never two things.
+   - The name is the one every line asks for: table-tokens.js zoneTitle reads it, so the token moves' lines, SUITE_TOKENS.zoneName and
+     every reader of it (the sheet's zoneNameOf, the cover lines, the attack's) use it.  So the log's new lines use it; lines already
+     written keep the name they were written with.  The map's own label on the zone shows it too (shrunk to fit when it is longer).
+   - Words only.  Wrapped: an error here leaves the map's own names, and cannot stop a roll, a save or a join.
+   window.HELENA_ZNAMES = { all(), get(id), set(id, name) } */
+(function(){
+  "use strict";
+  var W = window, D = document, SLICE = "znames", MAX = 32;
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function seed(){ return String(safe(function(){ return W.SUITE_STATE.get().tools.map.seed; }) || ""); }
+  function all(){ var t = safe(function(){ return W.SUITE_STATE.get().tools[SLICE]; }), s = seed(), o = t && typeof t === "object" && t[s] && typeof t[s] === "object" ? t[s] : {}, out = {};
+    Object.keys(o).forEach(function(z){ var v = String(o[z] == null ? "" : o[z]).trim().slice(0, MAX); if(v) out[z] = v; }); return out; }
+  function get(id){ return all()[String(id)] || ""; }
+  function gm(){ return !!safe(function(){ return W.SUITE_TOOLS.canWrite(SLICE); }); }
+  function set(id, name){
+    var s = seed(); if(!s || id == null || id === "" || !gm()) return false;
+    name = String(name == null ? "" : name).replace(/\s+/g, " ").trim().slice(0, MAX);
+    var r = safe(function(){ return W.SUITE_TOOLS.change(SLICE, function(cur){ var c = cur && typeof cur === "object" && !Array.isArray(cur) ? JSON.parse(JSON.stringify(cur)) : {};
+      var m = c[s] && typeof c[s] === "object" ? c[s] : {}; if(name) m[String(id)] = name; else delete m[String(id)];
+      if(Object.keys(m).length) c[s] = m; else delete c[s]; return c; }); });
+    return !(r && r.ok === false);
+  }
+  function zones(){ return (safe(function(){ return W.HELENA_MAP.map().zones; }) || []).filter(function(z){ return z && z.id != null; }); }
+  function zoneOf(id){ return zones().filter(function(z){ return String(z.id) === String(id); })[0] || null; }
+
+  /* the map's own label on each named zone */
+  function labels(){
+    var m = all();
+    D.querySelectorAll("#stage svg text.zl[data-lz]").forEach(function(t){
+      var id = t.getAttribute("data-lz"), n = m[id];
+      if(!t.hasAttribute("data-b29-was")){ if(!n) return; t.setAttribute("data-b29-was", t.textContent); t.setAttribute("data-b29-fs", t.style.fontSize || ""); }
+      var was = t.getAttribute("data-b29-was"), fs0 = t.getAttribute("data-b29-fs");
+      /* "C · Ruined Diner" -> "C · the bar"; "Ruined Diner" -> "the bar"; a zone too small for more than its code keeps the code */
+      var zz = zoneOf(id), code = zz && zz.code != null ? String(zz.code) : "";
+      var want = !n ? was : / · /.test(was) ? was.split(" · ")[0] + " · " + n : (code && was === code) ? was : n;
+      if(t.textContent !== want){
+        t.textContent = want;
+        var base = parseFloat(fs0) || parseFloat(getComputedStyle(t).fontSize) || 11.5;
+        t.style.fontSize = n && want.length > was.length ? Math.max(7, base * was.length / want.length).toFixed(1) + "px" : (fs0 || "");
+      }
+    });
+  }
+
+  /* the Overseer's fold, beside B-30's marks */
+  var sig = "", said = "";
+  function zname(z){ var m = all(), code = z.code != null ? String(z.code) : String(z.id); return code + " · " + (m[String(z.id)] || z.name || "zone " + z.id) + (m[String(z.id)] && z.name ? " (map: " + z.name + ")" : ""); }
+  function paint(){
+    var host = D.getElementById("tool-loot"), box = D.getElementById("b29-names");
+    if(!host || !gm()){ if(box) box.remove(); sig = ""; return; }
+    if(!box){ box = D.createElement("details"); box.id = "b29-names"; box.className = "card b29"; host.insertBefore(box, host.children[1] || null); sig = "";
+      box.addEventListener("click", function(e){ var b = e.target && e.target.closest ? e.target.closest("[data-b29]") : null; if(!b) return; e.preventDefault();
+        safe(function(){ var z = box.querySelector(".b29-z").value, inp = box.querySelector(".b29-n"), back = b.getAttribute("data-b29") === "back";
+          var zz = zoneOf(z), nm = back ? "" : inp.value;
+          if(!back && !String(nm).trim()){ said = "Type a name first."; }
+          else { var ok = set(z, nm); said = !ok ? "Not named: the map is the Overseer's." : back ? (zz && zz.code != null ? zz.code : "The zone") + " has the map's name again." : (zz && zz.code != null ? zz.code : "The zone") + " is now “" + String(nm).trim().slice(0, MAX) + "”."; if(ok) inp.value = ""; }
+        });
+        sig = ""; setTimeout(function(){ safe(paint); safe(labels); }, 80); }); }
+    var zs = zones(), m = all(), s = JSON.stringify([seed(), m, zs.length, said]); if(s === sig) return; sig = s;
+    var keepZ = safe(function(){ return box.querySelector(".b29-z").value; }), keepN = safe(function(){ return box.querySelector(".b29-n").value; }), open = box.open, n = Object.keys(m).length;
+    box.innerHTML = "<summary>Zone names <small>" + (zs.length ? (n ? n + (n === 1 ? " zone named" : " zones named") : "the map's own") : "no map yet") + "</small></summary>" +
+      (zs.length ? '<div class="b29-row"><label>Zone <select class="b29-z">' + zs.map(function(z){ var v = String(z.id); return '<option value="' + esc(v) + '"' + (v === keepZ ? " selected" : "") + ">" + esc(zname(z)) + "</option>"; }).join("") + "</select></label>" +
+        '<label class="b29-wide">Name <input class="b29-n" maxlength="' + MAX + '" placeholder="the bar" value="' + esc(keepN || "") + '"></label>' +
+        '<button type="button" class="btn" data-b29="set">Name it</button><button type="button" class="btn" data-b29="back">The map\'s name</button></div>' : "") +
+      (said ? '<p class="b29-said" role="status">' + esc(said) + "</p>" : "") +
+      '<p class="b29-note">The name stands on the map and in every new line of the log. Names belong to this map.</p>';
+    box.open = open;
+  }
+  setInterval(function(){ safe(labels); }, 700);
+  setInterval(function(){ safe(paint); }, 1500);
+  W.HELENA_ZNAMES = { all:all, get:get, set:set };
+})();
+</script>
 <script data-suite="cinder-zb3-plan">/* B-03 PLAN AHEAD (THE HELENA BIBLE, W2, Book B; taken from the shelf 2026-12-01, night shift).
    "While waiting, a player may open their attack, pick weapon and target, and leave it armed.  When their turn starts it opens ready
    at Roll."
@@ -105561,6 +105714,160 @@ W.HELENA_JOIN = { linkFor:linkFor, list:listVeil, remembered:function(){ return 
   W.HELENA_COUNTER = { stock:function(){ return safe(stock) || []; }, pack:function(){ return safe(pack) || []; }, totals:function(){ return safe(totals); } };
 })();
 </script>
+<script data-suite="cinder-zk03-traders">/* K-03 · TRADERS WITH FACES (THE HELENA BIBLE, Book K, W4; built 2026-12-21, night shift).  SAVES.
+   "Each named trader has a portrait, a line of greeting, and a kind of stock."
+   - The one new saved slice: tools.traders = { list:[{ id, name, face, greet, kind }], at:"<trader id>" }, optional, absent on every
+     old save (no trader named: the Trader is exactly as it was).  The Overseer's (GM_OWNED in build-suite.js).
+   - On the Trader tab (both views, above K-02's counter): a row of the table's named traders, each a face of our own on the 32 grid
+     (six made here in code), the name and the kind of stock.  The Overseer names a trader (name, face, greeting, kind: one of the
+     Guide's own catalogue kinds, or everything) and taps one to stand the party at that counter ("at", every device); a player's tap
+     looks at that trader on this device only.  × takes one off (press twice).
+   - At a counter: the greeting in the trader's own words with the face, the face stands behind K-02's counter in place of the plain
+     one, and the stock search is set to the trader's kind, through the Trader's own search box (what a typed search would show).
+   - Prices are not touched: every buy and sell stays the Trader's, at the table's 80% and 45%.  No trader's stock is invented: the
+     kind is a filter over the Guide's priced list (R.328 stands for a stock of its own, and for K-04 and K-06).
+   - Words only under #plain (no faces).  Wrapped: an error here cannot stop a roll, a save or a join.
+   window.HELENA_TRADERS = { list(), at(), faces, face(key), add(o), remove(id), stand(id), look(id) } */
+(function(){
+  "use strict";
+  var W = window, D = document, SLICE = "traders", looking = null, armed = null;
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function T(){ return W.SUITE_TOOLS || null; }
+  function plain(){ var f = W.HELENA_FEEL; return !!(f && f.plain) || D.documentElement.classList.contains("feel-plain"); }
+  function data(){ var t = safe(function(){ return T().get(SLICE); }); return t && typeof t === "object" ? t : {}; }
+  function list(){ var l = data().list; return Array.isArray(l) ? l.filter(function(x){ return x && typeof x.id === "string" && x.name; }) : []; }
+  function atId(){ var a = data().at; return typeof a === "string" ? a : ""; }
+  function byId(id){ return list().filter(function(x){ return x.id === id; })[0] || null; }
+  function may(){ return !!safe(function(){ return T().canWrite(SLICE); }); }
+  function kinds(){
+    var seen = {}, out = [];
+    Object.keys(W.ITEMS || {}).forEach(function(k){ var c = (W.ITEMS[k] || {}).cat; if(c && !seen[c]){ seen[c] = 1; out.push(c); } });
+    return out.sort();
+  }
+
+  /* six traders' faces, our own, on the 32 grid: [hat, hair, skin, shirt, extra] */
+  var FACES = {
+    cap:     { name:"Cap and apron", hat:"#5a4a2e", hair:"#3a2a1a", skin:"#c99a6e", shirt:"#6a7a5a", x:"apron" },
+    goggles: { name:"Goggles",       hat:"#4a4a52", hair:"#8a3a2a", skin:"#e0b48a", shirt:"#5a5a6a", x:"goggles" },
+    beard:   { name:"Grey beard",    hat:"",        hair:"#9a9a92", skin:"#b8865e", shirt:"#7a5a3a", x:"beard" },
+    scarf:   { name:"Scarf",         hat:"#7a2a2a", hair:"#1a1a1a", skin:"#8a5a3a", shirt:"#3a4a5a", x:"scarf" },
+    ghoul:   { name:"Ghoul",         hat:"#3a3a2a", hair:"",        skin:"#8a8a5a", shirt:"#4a3a2a", x:"scars" },
+    visor:   { name:"Visor",         hat:"#2a5a6a", hair:"#c9a227", skin:"#d8a880", shirt:"#2a3a3a", x:"visor" }
+  };
+  function face(key){
+    var f = FACES[key] || FACES.cap, r = function(x, y, w, h, c){ return c ? '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + c + '"/>' : ""; };
+    var s = r(0, 0, 32, 32, "#1d1813") +
+      r(9, 7, 14, 12, f.skin) + r(8, 10, 1, 5, f.skin) + r(23, 10, 1, 5, f.skin) +             /* head and ears */
+      (f.hair ? r(9, 6, 14, 3, f.hair) + r(8, 8, 2, 4, f.hair) + r(22, 8, 2, 4, f.hair) : "") +
+      (f.hat ? r(8, 3, 16, 4, f.hat) + r(6, 6, 20, 2, f.hat) : "") +
+      r(12, 11, 2, 2, "#14110d") + r(18, 11, 2, 2, "#14110d") + r(14, 16, 4, 1, "#6a3a2a") +    /* eyes and mouth */
+      r(6, 21, 20, 11, f.shirt) + r(13, 19, 6, 2, f.skin);                                     /* neck and shoulders */
+    if(f.x === "apron") s += r(11, 22, 10, 10, "#c9b98a") + r(15, 24, 2, 2, "#c9a227");
+    if(f.x === "goggles") s += r(10, 10, 5, 4, "#2a2a2a") + r(17, 10, 5, 4, "#2a2a2a") + r(11, 11, 3, 2, "#7ac0c9") + r(18, 11, 3, 2, "#7ac0c9");
+    if(f.x === "beard") s += r(10, 14, 12, 6, f.hair) + r(14, 16, 4, 1, "#6a3a2a");
+    if(f.x === "scarf") s += r(8, 18, 16, 4, f.hat) + r(20, 22, 3, 5, f.hat);
+    if(f.x === "scars") s += r(11, 8, 1, 3, "#5a5a3a") + r(20, 14, 2, 1, "#5a5a3a") + r(15, 9, 3, 1, "#a0a070");
+    if(f.x === "visor") s += r(9, 9, 14, 4, "#1a3a4a") + r(10, 10, 12, 2, "#5ac0e0");
+    return '<svg class="k03-svg" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">' + s + "</svg>";
+  }
+
+  /* ---- the writes (the Overseer's) ---- */
+  function write(fn){ var r = safe(function(){ return T().change(SLICE, function(old){ var o = old && typeof old === "object" ? JSON.parse(JSON.stringify(old)) : {}; if(!Array.isArray(o.list)) o.list = []; fn(o); return o; }); }); return r !== false; }
+  function mint(){ return "tr-" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); }
+  function add(o){
+    o = o || {}; var name = String(o.name || "").trim().slice(0, 40); if(!name || !may()) return null;
+    var t = { id:mint(), name:name, face:FACES[o.face] ? o.face : "cap", greet:String(o.greet || "").trim().slice(0, 160), kind:String(o.kind || "").slice(0, 40) };
+    write(function(s){ s.list.push(t); });
+    return t;
+  }
+  function remove(id){ if(!may()) return false; return write(function(s){ s.list = s.list.filter(function(x){ return !(x && x.id === id); }); if(s.at === id) delete s.at; }); }
+  function stand(id){ if(!may()) return false; return write(function(s){ if(id && s.list.some(function(x){ return x && x.id === id; })) s.at = id; else delete s.at; }); }
+  function look(id){ looking = id || null; applyKind(); paint(true); }
+
+  /* the trader in front of this device: the one being looked at here, else the table's */
+  function current(){ return (looking && byId(looking)) || byId(atId()) || null; }
+  var lastKind = null;
+  function applyKind(){
+    var t = current(), q = D.getElementById("mc-q"); if(!q) return;
+    var want = t ? (t.kind || "") : null;
+    if(want === lastKind) return;
+    var was = lastKind; lastKind = want;
+    if(want === null && was === null) return;
+    q.value = want === null ? "" : want.toLowerCase();
+    safe(function(){ q.dispatchEvent(new Event("input", { bubbles:true })); });
+  }
+
+  /* ---- the strip ---- */
+  var root = null, sig = "";
+  function formHtml(){
+    return '<details class="k03-new"><summary>Name a trader</summary><div class="k03-form">' +
+      '<label>Name <input data-k03="name" maxlength="40" placeholder="Moira"></label>' +
+      '<label>Face <select data-k03="face">' + Object.keys(FACES).map(function(k){ return '<option value="' + k + '">' + esc(FACES[k].name) + "</option>"; }).join("") + "</select></label>" +
+      '<label>Kind of stock <select data-k03="kind"><option value="">Everything</option>' + kinds().map(function(k){ return '<option value="' + esc(k) + '">' + esc(k) + "</option>"; }).join("") + "</select></label>" +
+      '<label class="k03-wide">Greeting <input data-k03="greet" maxlength="160" placeholder="What can I do you for?"></label>' +
+      '<button type="button" data-k03a="add">Add the trader</button></div></details>';
+  }
+  function card(t, here){
+    return '<div class="k03-card' + (here ? " is-here" : "") + '"><button type="button" class="k03-pick" data-k03a="pick" data-id="' + esc(t.id) + '" aria-pressed="' + (here ? "true" : "false") + '" title="' + esc(t.name + (t.kind ? ", " + t.kind : ", everything") + (may() ? ": stand the party at this counter" : ": look at this counter")) + '">' +
+      (plain() ? "" : face(t.face)) + '<span class="k03-nm">' + esc(t.name) + '</span><span class="k03-kind">' + esc(t.kind || "Everything") + "</span></button>" +
+      (may() ? '<button type="button" class="k03-x" data-k03a="del" data-id="' + esc(t.id) + '" title="Take this trader off" aria-label="Take ' + esc(t.name) + ' off">' + (armed === t.id ? "Sure?" : "×") + "</button>" : "") + "</div>";
+  }
+  function html(){
+    var l = list(), cur = current(), gm = may();
+    if(!l.length && !gm) return "";
+    var h = '<div class="k03-h">Traders' + (cur ? "" : ' <small>' + (gm ? "tap one to stand the party at their counter" : "tap one to look at their counter") + "</small>") + "</div>";
+    if(cur) h += '<div class="k03-greet">' + (plain() ? "" : '<span class="k03-big">' + face(cur.face) + "</span>") + '<div><b>' + esc(cur.name) + '</b> <small>' + esc(cur.kind || "Everything") +
+      (looking && looking !== atId() ? " · looking, this device" : "") + '</small><p>' + esc(cur.greet ? "“" + cur.greet + "”" : cur.name + " nods.") + "</p>" +
+      (looking || gm ? '<button type="button" data-k03a="leave">' + (gm && !looking ? "Step away from the counter" : "Back to the table's trader") + "</button>" : "") + "</div></div>";
+    if(l.length) h += '<div class="k03-row">' + l.map(function(t){ return card(t, cur && cur.id === t.id); }).join("") + "</div>";
+    if(gm) h += formHtml();
+    return h;
+  }
+  function paint(force){
+    var room = D.getElementById("tr-room"); if(!room) return;
+    var anchor = D.getElementById("k02-counter") || room;
+    var k = JSON.stringify([data(), looking, armed, may(), plain()]);
+    if(!force && root && root.isConnected && root.nextSibling === anchor && k === sig) return;
+    var keep = {}; if(root) root.querySelectorAll("[data-k03]").forEach(function(x){ keep[x.getAttribute("data-k03")] = x.value; });
+    var wasOpen = root && root.querySelector("details.k03-new") ? root.querySelector("details.k03-new").open : false;
+    sig = k;
+    if(!root){ root = D.createElement("section"); root.id = "k03-traders"; root.className = "k03"; root.setAttribute("aria-label", "Traders"); wire(root); }
+    if(root.parentNode !== anchor.parentNode || root.nextSibling !== anchor) anchor.parentNode.insertBefore(root, anchor);
+    var h = html(); root.hidden = !h; root.innerHTML = h;
+    root.querySelectorAll("[data-k03]").forEach(function(x){ var n = x.getAttribute("data-k03"); if(keep[n] != null) x.value = keep[n]; });
+    var d = root.querySelector("details.k03-new"); if(d && wasOpen) d.open = true;
+  }
+  /* the face behind K-02's counter */
+  function counterFace(){
+    var c = current(), svg = D.querySelector("#k02-counter .k02-top"); if(!svg) return;
+    var want = c && !plain() ? c.face : "";
+    if(svg.getAttribute("data-k03") === want) return;
+    if(!svg.hasAttribute("data-k03-was")) svg.setAttribute("data-k03-was", svg.innerHTML);
+    svg.innerHTML = want ? face(want).replace('class="k03-svg"', 'class="k02-trader k03-on-counter"') : svg.getAttribute("data-k03-was");
+    svg.setAttribute("data-k03", want);
+  }
+  function wire(el){
+    el.addEventListener("click", function(e){ safe(function(){
+      var b = e.target && e.target.closest ? e.target.closest("[data-k03a]") : null; if(!b) return;
+      var a = b.getAttribute("data-k03a"), id = b.getAttribute("data-id") || "";
+      if(a === "add"){ var v = function(n){ var x = el.querySelector('[data-k03="' + n + '"]'); return x ? x.value : ""; };
+        if(add({ name:v("name"), face:v("face"), greet:v("greet"), kind:v("kind") })){ el.querySelectorAll('input[data-k03]').forEach(function(x){ x.value = ""; }); } }
+      else if(a === "pick"){ if(may()){ looking = null; stand(atId() === id ? "" : id); } else look(looking === id ? "" : id); }
+      else if(a === "leave"){ if(looking) look(""); else if(may()) stand(""); }
+      else if(a === "del"){ if(armed !== id){ armed = id; paint(true); return; } armed = null; remove(id); }
+      setTimeout(function(){ safe(applyKind); safe(function(){ paint(true); }); safe(counterFace); }, 50);
+    }); });
+  }
+  function tick(){ safe(function(){ paint(false); }); safe(applyKind); safe(counterFace); }
+  function start(){
+    safe(function(){ if(T() && typeof T().subscribe === "function") T().subscribe(function(){ setTimeout(tick, 0); }); });
+    setInterval(tick, 1200); tick();
+  }
+  if(D.readyState === "loading") D.addEventListener("DOMContentLoaded", start); else start();
+  W.HELENA_TRADERS = { list:list, at:atId, faces:FACES, face:face, add:add, remove:remove, stand:stand, look:look };
+})();
+</script>
 <script data-suite="cinder-zk05-chipin">/* K-05 · BUY FOR THE PARTY (THE HELENA BIBLE, Book K, W4; taken early 2026-12-06, night shift, R.378).  SHOW.
    "Split a purchase: each character chips in caps with a tap."
    - Under The Deal, while the deal says "You pay": "Chip in" with one chip per character (their caps on it).  A tap puts that
@@ -105717,6 +106024,124 @@ W.HELENA_JOIN = { linkFor:linkFor, list:listVeil, remembered:function(){ return 
   setInterval(function(){ safe(door); var el = D.getElementById("k07-clinic"); if(el && !el.hidden && !el.contains(D.activeElement)) safe(draw); }, 1000);
   W.HELENA_CLINIC = { open:function(id){ safe(function(){ open(id); }); }, price:function(){ return safe(price); },
     pay:function(id, kind, i){ return safe(function(){ return pay(id, kind, i); }) || { ok:false, note:"refused" }; } };
+})();
+</script>
+<script data-suite="cinder-zk08-board">/* K-08 · THE NOTICE BOARD (THE HELENA BIBLE, Book K, W4; built 2026-12-21, night shift).  SAVES.
+   "Jobs posted in town as pinned notes; taking one adds it to Quests."
+   - The one new saved slice: tools.board = { notes:[{ id, title, text, giver, level, caps, town }] }, optional, absent on every old
+     save (no board shown to a player).  The Overseer's (GM_OWNED in build-suite.js): the Overseer pins a note (Pin a job: the job,
+     a line of what it says, who posted it, its level, caps each, and the town it hangs in).
+   - Where: the Quests pane (Classic's Quests tab, Cinder's Journal), above New quest: a cork board with the notes pinned on it, each
+     one a paper slip of our own.  K-01's town view already sends its notice board's tap to the Journal's quests.
+   - "Take the job" puts the note through the Quests' own New quest form and presses its own Start the quest (name, giver, level and
+     caps from the note; the form's own XP for the level), so the quest is made, said in the log and refreshed exactly as a typed one;
+     then the note comes off the board.  The Quests are the Overseer's while one is at the table, so the Overseer takes a job for the
+     party; a player sees the board and "the Overseer takes it for the party".  A note's × takes it off (press twice).
+   - Words only under #plain (no cork, no pins).  Wrapped: an error here cannot stop a roll, a save or a join.
+   window.HELENA_BOARD = { notes(), pin(o), unpin(id), take(id) } */
+(function(){
+  "use strict";
+  var W = window, D = document, SLICE = "board", armed = null, said = "";
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function T(){ return W.SUITE_TOOLS || null; }
+  function plain(){ var f = W.HELENA_FEEL; return !!(f && f.plain) || D.documentElement.classList.contains("feel-plain"); }
+  function notes(){ var s = safe(function(){ return T().get(SLICE); }), l = s && Array.isArray(s.notes) ? s.notes : []; return l.filter(function(n){ return n && typeof n.id === "string" && n.title; }); }
+  function may(){ return !!safe(function(){ return T().canWrite(SLICE); }); }
+  function questsMay(){ var g = D.getElementById("qs-gate"); return !(g && !g.hidden); }
+  function write(fn){ var r = safe(function(){ return T().change(SLICE, function(old){ var o = old && typeof old === "object" ? JSON.parse(JSON.stringify(old)) : {}; if(!Array.isArray(o.notes)) o.notes = []; fn(o); return o; }); }); return r !== false; }
+  function int(v, lo, hi){ var n = Math.round(+v); return isFinite(n) && String(v).trim() !== "" ? Math.max(lo, Math.min(hi, n)) : null; }
+  function town(){ return String(safe(function(){ return W.HELENA_TRAVEL.place().town; }) || "").slice(0, 60); }
+
+  function pin(o){
+    o = o || {}; if(!may()) return null;
+    var title = String(o.title || "").trim().slice(0, 120); if(!title) return null;
+    var n = { id:"nb-" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36), title:title, text:String(o.text || "").trim().slice(0, 240),
+              giver:String(o.giver || "").trim().slice(0, 120) };
+    var lv = int(o.level, 1, 30), cp = int(o.caps, 0, 9999), tw = String(o.town != null ? o.town : town()).trim().slice(0, 60);
+    if(lv != null) n.level = lv; if(cp != null) n.caps = cp; if(tw) n.town = tw;
+    write(function(s){ s.notes.push(n); });
+    return n;
+  }
+  function unpin(id){ if(!may()) return false; return write(function(s){ s.notes = s.notes.filter(function(x){ return !(x && x.id === id); }); }); }
+
+  /* the Quests' own form and its own press */
+  function take(id){
+    var n = notes().filter(function(x){ return x.id === id; })[0];
+    if(!n) return { ok:false, note:"That note is gone." };
+    if(!may() || !questsMay()) return { ok:false, note:"Taking a job is the Overseer's: the quests are theirs while one is at the table." };
+    var f = function(i){ return D.getElementById(i); }, go = f("qs-n-go");
+    if(!go || !f("qs-n-name")) return { ok:false, note:"The Quests pane is not here." };
+    var before = safe(function(){ return (T().get("quests") || {}).list.length; }) || 0;
+    var set = function(i, v){ var e = f(i); if(!e) return; e.value = v; safe(function(){ e.dispatchEvent(new Event("input", { bubbles:true })); e.dispatchEvent(new Event("change", { bubbles:true })); }); };
+    set("qs-n-name", n.title); set("qs-n-giver", n.giver || (n.town ? "The notice board, " + n.town : "The notice board"));
+    if(n.level != null) set("qs-n-level", String(n.level));
+    if(n.caps != null) set("qs-n-caps", String(n.caps));
+    go.click();
+    var after = safe(function(){ return (T().get("quests") || {}).list; }) || [];
+    var made = after.length > before && after.some(function(q){ return q && q.name === n.title; });
+    var msg = String((f("qs-msg") || {}).textContent || "").trim();
+    if(made){ unpin(id); return { ok:true, note:"Taken: " + n.title + " is in Quests now." }; }
+    return { ok:false, note:msg || "The quest was not started." };
+  }
+
+  /* ---- the board ---- */
+  var root = null, sig = "";
+  function noteHtml(n, i){
+    var tilt = plain() ? 0 : ((i * 37) % 7) - 3;
+    return '<div class="k08-note" style="--k08-tilt:' + tilt + 'deg">' + (plain() ? "" : '<span class="k08-pin" aria-hidden="true"></span>') +
+      '<b class="k08-t">' + esc(n.title) + "</b>" + (n.text ? '<p class="k08-x">' + esc(n.text) + "</p>" : "") +
+      '<div class="k08-meta">' + [n.giver ? "From " + n.giver : "", n.town ? n.town : "", n.level != null ? "Level " + n.level : "", n.caps != null ? n.caps + " caps each" : ""].filter(Boolean).map(esc).join(" · ") + "</div>" +
+      (may() && questsMay() ? '<div class="k08-acts"><button type="button" data-k08a="take" data-id="' + esc(n.id) + '">Take the job</button>' +
+         '<button type="button" class="k08-x-btn" data-k08a="del" data-id="' + esc(n.id) + '" aria-label="Take ' + esc(n.title) + ' off the board">' + (armed === n.id ? "Sure?" : "×") + "</button></div>"
+       : '<div class="k08-who">The Overseer takes it for the party.</div>') + "</div>";
+  }
+  function formHtml(){
+    return '<details class="k08-new"><summary>Pin a job</summary><div class="k08-form">' +
+      '<label class="k08-wide">The job <input data-k08="title" maxlength="120" placeholder="Clear the radroaches from the well"></label>' +
+      '<label class="k08-wide">What the note says <input data-k08="text" maxlength="240" placeholder="Ask at the water tower."></label>' +
+      '<label>Posted by <input data-k08="giver" maxlength="120" placeholder="the water boss"></label>' +
+      '<label>Level <input type="number" min="1" max="30" data-k08="level"></label>' +
+      '<label>Caps each <input type="number" min="0" max="9999" data-k08="caps"></label>' +
+      '<label>Town <input data-k08="town" maxlength="60" placeholder="' + esc(town() || "where it hangs") + '"></label>' +
+      '<button type="button" data-k08a="pin">Pin it</button></div></details>';
+  }
+  function html(){
+    var l = notes(), gm = may() && questsMay();
+    if(!l.length && !gm) return "";
+    return '<div class="k08-h">Notice board <small>' + (l.length ? l.length + (l.length === 1 ? " job" : " jobs") + " posted" : "nothing posted") + "</small></div>" +
+      '<div class="k08-msg" aria-live="polite">' + esc(said) + "</div>" +
+      (l.length ? '<div class="k08-cork">' + l.map(noteHtml).join("") + "</div>" : "") + (gm ? formHtml() : "");
+  }
+  function paint(force){
+    var anchor = D.getElementById("qs-new"); if(!anchor || !anchor.parentNode) return;
+    var k = JSON.stringify([notes(), armed, may(), questsMay(), plain(), said]);
+    if(!force && root && root.isConnected && root.nextSibling === anchor && k === sig) return;
+    sig = k;
+    var keep = {}; if(root) root.querySelectorAll("[data-k08]").forEach(function(x){ keep[x.getAttribute("data-k08")] = x.value; });
+    var wasOpen = !!(root && root.querySelector("details.k08-new") && root.querySelector("details.k08-new").open);
+    if(!root){ root = D.createElement("section"); root.id = "k08-board"; root.className = "k08"; root.setAttribute("aria-label", "Notice board"); wire(root); }
+    if(root.parentNode !== anchor.parentNode || root.nextSibling !== anchor) anchor.parentNode.insertBefore(root, anchor);
+    var h = html(); root.hidden = !h; root.innerHTML = h;
+    root.querySelectorAll("[data-k08]").forEach(function(x){ var n = x.getAttribute("data-k08"); if(keep[n] != null) x.value = keep[n]; });
+    if(wasOpen){ var d = root.querySelector("details.k08-new"); if(d) d.open = true; }
+  }
+  function wire(el){
+    el.addEventListener("click", function(e){ safe(function(){
+      var b = e.target && e.target.closest ? e.target.closest("[data-k08a]") : null; if(!b) return;
+      var a = b.getAttribute("data-k08a"), id = b.getAttribute("data-id") || "";
+      if(a === "pin"){ var v = function(n){ var x = el.querySelector('[data-k08="' + n + '"]'); return x ? x.value : ""; };
+        var n = pin({ title:v("title"), text:v("text"), giver:v("giver"), level:v("level"), caps:v("caps"), town:v("town") || town() });
+        said = n ? "Pinned: " + n.title + "." : "A job needs a name: nothing was pinned.";
+        if(n) el.querySelectorAll("input[data-k08]").forEach(function(x){ x.value = ""; }); }
+      else if(a === "take"){ var r = take(id); said = r.note || ""; }
+      else if(a === "del"){ if(armed !== id){ armed = id; paint(true); return; } armed = null; unpin(id); said = "Taken off the board."; }
+      setTimeout(function(){ safe(function(){ paint(true); }); }, 60);
+    }); });
+  }
+  function start(){ setInterval(function(){ safe(function(){ paint(false); }); }, 1200); safe(function(){ paint(true); }); }
+  if(D.readyState === "loading") D.addEventListener("DOMContentLoaded", start); else start();
+  W.HELENA_BOARD = { notes:notes, pin:pin, unpin:unpin, take:take };
 })();
 </script>
 <script data-suite="cinder-zk09-bar">/* K-09 · THE BAR (THE HELENA BIBLE, Book K, W4; taken early 2026-12-06, night shift, R.378).  SHOW.
@@ -115415,6 +115840,7 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
   /* Z079 C7 (12-09): the first ship after 11-29 carries the whole backlog, the things a player sees first at the top.  A new id,
      so every device shows it once per session as before. */
   var RELEASE = { id:"ship-2026-12-21", name:"New since the last game", lines:[
+    "Traders have faces and greetings, the town has a notice board of jobs, and the Overseer can name map zones.",
     "On a vehicle's card, drag a face into a seat: the driver's seat is the wheel, a Gun spot mans a gun, and the seats stay as you set them.",
     "Fixed: when the Overseer gives XP, its line and Undo the last show at once; on a phone the map's drawing tools and the tracked quest stand clear of the bottom bars; asking the Overseer about a roll quotes the roll itself.",
     "The gambling tables have a cloth: your own dice lie on it as they fell, and everyone at the table sees who bet what.",
