@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helena Suite — Fallout 2d20 table tools</title>
-<script data-suite="build">window.SUITE_BUILD={id:"49f51703",at:"2026-12-21 09:15 UTC"};</script>
+<script data-suite="build">window.SUITE_BUILD={id:"739573e1",at:"2026-12-21 09:34 UTC"};</script>
 <!-- Built by build-suite.js. Do not hand-edit: change the file under src/ (or the
      zone map generator in its own folder) and re-run `node build-suite.js`. -->
 <style>
@@ -8167,6 +8167,18 @@ html.feel-plain .l22{ border-width:1px; box-shadow:none; }
 .m16-acts{ display:flex; gap:10px; } .m16 .btn{ min-height:44px; min-width:44px; padding:0 16px; }
 .m16-said{ font-size:var(--fs-md); margin:6px 0 0; color:#cfe3a8; } .m16-note{ font-size:var(--fs-sm); opacity:.75; margin:6px 0 0; }
 </style>
+<style data-suite="cinder-zm17-maplib">/* M-17 (Bible W6, SAVES): the map library (cinder-zm17-maplib.js) - the Overseer's fold of kept maps and the map maker. */
+.m17{ margin-top:12px; padding:10px 14px; } .m17 > summary{ min-height:44px; display:flex; align-items:center; gap:8px; font-weight:700; cursor:pointer; } .m17 > summary small{ font-weight:400; opacity:.8; }
+.m17-keep{ display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; } .m17-keep input{ flex:1 1 180px; min-width:0; min-height:44px; }
+.m17-list{ list-style:none; margin:8px 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:8px; }
+.m17-it{ display:flex; gap:10px; align-items:flex-start; padding:8px; border:1px solid rgba(239,230,208,.18); border-radius:6px; min-width:0; } .m17-it.on{ border-color:#c9a54a; }
+.m17-th{ flex:0 0 64px; width:64px; height:64px; }
+.m17-tx{ min-width:0; flex:1 1 auto; display:flex; flex-direction:column; gap:2px; } .m17-tx b{ overflow-wrap:anywhere; } .m17-tx small{ font-size:var(--fs-sm); opacity:.85; overflow-wrap:anywhere; } .m17-tx em{ font-style:normal; color:#c9a54a; }
+.m17-acts{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; } .m17-acts .btn{ min-height:44px; }
+.m17-make{ display:flex; flex-wrap:wrap; align-items:flex-end; gap:8px; margin:10px 0 4px; padding-top:8px; border-top:1px solid rgba(239,230,208,.12); }
+.m17-make > b{ flex:1 0 100%; } .m17-make label{ display:flex; flex-direction:column; gap:4px; font-size:var(--fs-sm); flex:1 1 150px; min-width:0; } .m17-make select, .m17-make input{ min-height:44px; min-width:0; }
+.m17-said{ margin:6px 0 0; color:#c9a54a; font-size:var(--fs-sm); } .m17-note{ margin:6px 0 0; font-size:var(--fs-sm); opacity:.75; }
+</style>
 <style data-suite="cinder-zm20-pause">/* M-20 pause (src/cinder-zm20-pause.js) */
 .m20-veil{ position:fixed; inset:0; z-index:9800; background:rgba(8,6,4,.72); display:flex; align-items:center; justify-content:center; padding:16px; box-sizing:border-box; animation:m20-in .3s ease-out; }
 .feel-plain .m20-veil, .feel-still .m20-veil{ animation:none; }
@@ -8177,6 +8189,18 @@ html.feel-plain .l22{ border-width:1px; box-shadow:none; }
 .m20-chip{ position:fixed; top:8px; left:50%; transform:translateX(-50%); z-index:9700; display:flex; gap:8px; align-items:center; padding:4px 6px 4px 12px; background:#c9a24a; color:#1c1712; border-radius:22px; font-weight:700; }
 .m20-chip button{ min-height:36px; padding:0 12px; font:inherit; cursor:pointer; background:#1c1712; color:#f2ead8; border:0; border-radius:18px; }
 @keyframes m20-in{ from{ opacity:0; } to{ opacity:1; } }
+</style>
+<style data-suite="cinder-zm21-gmnotes">/* M-21 (Bible W6, SAVES): the Overseer's notes (cinder-zm21-gmnotes.js) - the Overseer's fold of private notes pinned to things. */
+.m21{ margin-top:12px; padding:10px 14px; } .m21 > summary{ min-height:44px; display:flex; align-items:center; gap:8px; font-weight:700; cursor:pointer; } .m21 > summary small{ font-weight:400; opacity:.8; }
+.m21-pin{ display:flex; flex-wrap:wrap; align-items:flex-end; gap:8px; margin:8px 0; }
+.m21-pin label{ display:flex; flex-direction:column; gap:4px; font-size:var(--fs-sm); flex:1 1 160px; min-width:0; } .m21-pin select, .m21-pin input{ min-height:44px; min-width:0; }
+.m21-pin .m21-tl{ flex:1 0 100%; } .m21-pin textarea{ min-width:0; width:100%; box-sizing:border-box; font:inherit; } .m21-pin .btn{ min-height:44px; }
+.m21-h{ margin:10px 0 4px; font-size:var(--fs-sm); text-transform:uppercase; letter-spacing:.06em; opacity:.8; }
+.m21-list{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:8px; }
+.m21-it{ padding:8px 10px; border:1px solid rgba(239,230,208,.18); border-left:3px solid #c9a54a; border-radius:6px; min-width:0; }
+.m21-it b{ overflow-wrap:anywhere; } .m21-it p{ margin:4px 0; white-space:pre-wrap; overflow-wrap:anywhere; font-size:var(--fs-sm); }
+.m21-acts{ display:flex; flex-wrap:wrap; gap:6px; } .m21-acts .btn{ min-height:44px; }
+.m21-said{ margin:6px 0 0; color:#c9a54a; font-size:var(--fs-sm); } .m21-note{ margin:6px 0 0; font-size:var(--fs-sm); opacity:.75; }
 </style>
 <style data-suite="cinder-zm22-agree">/* M-22 Session zero sheet, in the Journal.  No motion. */
 .m22 .m22-part{ margin:6px 0; }
@@ -10434,7 +10458,7 @@ html.s055-nopull, html.s055-nopull body{ overscroll-behavior-y:contain; }
 <header class="suite-bar" role="tablist" aria-label="Modes">
   <div class="suite-brand"><b>Helena Suite</b><span>Alt+1&hellip;9, Alt+0 to switch</span></div>
   <!-- Z037 H: the room (a button to the rail's Table box), Rejoin while Solo, and this page's build -->
-  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-21 09:15 UTC">49f51703</small></div>
+  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-21 09:34 UTC">739573e1</small></div>
     <button class="suite-mode" role="tab" id="mode-suite-fight" data-mode="fight" aria-controls="suite-stage" aria-selected="true">Fight<small>Turn order</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-map" data-mode="map" aria-controls="suite-stage" aria-selected="false">Maps<small>The zone map</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-enc" data-mode="enc" aria-controls="suite-stage" aria-selected="false">Encounter<small>Encounter builder, stat blocks</small></button>
@@ -28142,6 +28166,12 @@ function setPool(which, v){
   /* M-16 (Bible W6, SAVES, 12-21): hidden zones - tools.hidez = { "<map seed>": { "<zone id>": { at, toks:[ ids ] } } }, optional,
      absent on every old save (nothing hidden).  The Overseer's (src/cinder-zm16-hide.js). */
   GM_OWNED.hidez = 1; MULTI.hidez = 1; NOTE.hidez = "Hiding zones is the Overseer's — your change was not shared";
+  /* M-17 (Bible W6, SAVES, 12-21): the map library - tools.maplib = [ { id, name, at, map:{ the map slice }, dots:[ [x, y] ] } ], at most
+     24, optional, absent on every old save (no maps kept).  The Overseer's (src/cinder-zm17-maplib.js). */
+  GM_OWNED.maplib = 1; MULTI.maplib = 1; NOTE.maplib = "The map library is the Overseer's — your change was not shared";
+  /* M-21 (Bible W6, SAVES, 12-21): the Overseer's notes - tools.gmnotes = { notes:[ { id, kind, ref, label, text, at } ] }, at most 200,
+     optional, absent on every old save (no notes).  Never drawn on a player's device (R.397's rule).  (src/cinder-zm21-gmnotes.js) */
+  GM_OWNED.gmnotes = 1; MULTI.gmnotes = 1; NOTE.gmnotes = "The Overseer's notes are the Overseer's — your change was not shared";
   /* ROOM CONVERGENCE (2026-09-29): a slice with ONE owner-tool but MANY writers — the fusion rack's
      draw log: anyone at the table may spend a frame, each spend unshifts a line, and set() writes the
      rack's whole slice.  Two same-instant spends: the loser's re-run (pushKey / lostPush) put its
@@ -109018,6 +109048,141 @@ W.HELENA_JOIN = { linkFor:linkFor, list:listVeil, remembered:function(){ return 
   W.HELENA_HIDEZ = { all:all, hide:hide, reveal:reveal };
 })();
 </script>
+<script data-suite="cinder-zm17-maplib">/* M-17 · MAP LIBRARY (THE HELENA BIBLE, Book M, W6; built 2026-12-21, night shift: W6's SAVES in book order, R.493).  SAVES.
+   "Saved maps with names and thumbnails; a generator that makes a map from a kind of place and a seed; pictures as backgrounds
+   when storage exists."
+   - The one new saved slice: tools.maplib = [ { id, name, at, map:{ the map slice as the map writes it, without prev/next },
+     dots:[ [x, y] ... ] } ], optional, absent on every old save (no maps kept).  The Overseer's (GM_OWNED in build-suite.js).
+     At most 24 maps.  dots are the zones' centres on a 0..100 square: the thumbnail is drawn from them, so no picture is stored.
+   - The Overseer's fold on the Overseer page (#tool-loot, both views), the Overseer's only:
+       Keep this map (a name; the map on the table, as it is, painted blocks and all),
+       each kept map with its thumbnail: Put on the table, Rename, Delete,
+       Make a map: a kind of place (the generator's own environments) and a seed (typed, or Roll for one), Make.
+   - Putting a map on the table writes the map's own slice (tools.map), so every device draws it as a Generate does; the marks,
+     names, searches and covers kept per map (keyed by its seed) come back with it.  One log line.
+   - Pictures as backgrounds: no picture storage yet (OV5 is queued), so none (R.498).
+   - Wrapped: an error here cannot stop a roll, a save or a join.
+   window.HELENA_MAPLIB = { all(), keep(name), put(id), rename(id, name), drop(id), make(env, seed) } */
+(function(){
+  "use strict";
+  var W = window, D = document, SLICE = "maplib", MAX = 24, NS = "http://www.w3.org/2000/svg";
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function gm(){ return !!safe(function(){ return W.SUITE_TOOLS.canWrite(SLICE); }); }
+  function say(text){ safe(function(){ var y = W.SUITE_SYNC; if(y && y.emit) y.emit("m17", { text:text }); }); }
+  function clean(s, n){ return String(s == null ? "" : s).replace(/[\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim().slice(0, n || 40); }
+  function bare(m){ var c = {}; if(!m || typeof m !== "object") return null; Object.keys(m).forEach(function(k){ if(k !== "prev" && k !== "next") c[k] = m[k]; }); return c.seed ? c : null; }
+  function rec(v){
+    if(!v || typeof v !== "object" || !v.id) return null;
+    var m = bare(v.map); if(!m) return null;
+    return { id:String(v.id).slice(0, 40), name:clean(v.name) || "A map", at:Math.round(+v.at) || 0, map:m,
+      dots:(Array.isArray(v.dots) ? v.dots : []).filter(function(d){ return Array.isArray(d) && isFinite(+d[0]) && isFinite(+d[1]); }).slice(0, 80).map(function(d){ return [Math.round(+d[0]), Math.round(+d[1])]; }) };
+  }
+  function all(){ var t = safe(function(){ return W.SUITE_STATE.get().tools[SLICE]; }); return (Array.isArray(t) ? t : []).map(rec).filter(Boolean).slice(0, MAX); }
+  function current(){ return bare(safe(function(){ return W.SUITE_STATE.get().tools.map; }) || safe(function(){ return W.HELENA_MAP.inputs(); })); }
+  function dotsNow(){
+    var M = safe(function(){ return W.HELENA_MAP.map(); }), zs = (M && M.zones) || []; if(!zs.length) return [];
+    var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    zs.forEach(function(z){ if(!isFinite(+z.cx) || !isFinite(+z.cy)) return; x0 = Math.min(x0, +z.cx); y0 = Math.min(y0, +z.cy); x1 = Math.max(x1, +z.cx); y1 = Math.max(y1, +z.cy); });
+    var s = Math.max(x1 - x0, y1 - y0, 1), ox = 44 * (1 - (x1 - x0) / s), oy = 44 * (1 - (y1 - y0) / s);   /* centred in the square */
+    var step = Math.max(1, Math.ceil(zs.length / 80));
+    return zs.filter(function(z, i){ return i % step === 0 && isFinite(+z.cx) && isFinite(+z.cy); }).map(function(z){ return [Math.round(6 + ox + 88 * (+z.cx - x0) / s), Math.round(6 + oy + 88 * (+z.cy - y0) / s)]; });
+  }
+  function change(fn){
+    if(!gm()) return false;
+    var r = safe(function(){ return W.SUITE_TOOLS.change(SLICE, function(cur){ var c = (Array.isArray(cur) ? cur : []).map(rec).filter(Boolean); if(fn(c) === false) return undefined; return c.length ? c.slice(0, MAX) : null; }); });
+    return !!r && r.ok !== false;
+  }
+  function realKinds(){ return Array.prototype.map.call(D.querySelectorAll("#env option"), function(o){ return o.value; }).filter(function(v){ return v && v.indexOf("__") !== 0; }); }
+  function envLabel(k){ var o = safe(function(){ return D.querySelector('#env option[value="' + String(k).replace(/"/g, "") + '"]'); }); return o ? o.textContent.trim() : String(k || ""); }
+  function keep(name){
+    var m = current(), n = clean(name) || ""; if(!m || !gm()) return false;
+    if(!n) n = envLabel(m.env) + " " + m.seed;
+    if(all().length >= MAX) return false;
+    var ok = change(function(c){ c.push({ id:"m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name:n, at:Date.now(), map:m, dots:dotsNow() }); });
+    if(ok) say("keeps the map “" + n + "” in the library.");
+    return ok;
+  }
+  /* writing the map's own slice: from a writer no subscriber is, so the map on this device draws it too (SUITE_TOOLS.change's
+     `from`: only the writer's own subscriber is told it has seen the write) */
+  function writeMap(m, words){
+    if(!gm() || !m || !m.seed) return false;
+    var layers = safe(function(){ return W.HELENA_MAP.inputs().layers; });
+    var nu = JSON.parse(JSON.stringify(m)); if(layers && !nu.layers) nu.layers = layers;
+    var r = safe(function(){ return W.SUITE_TOOLS.change("map", function(){ return nu; }, function m17(){}); });
+    if(!r || r.ok === false) return false;
+    say(words); return true;
+  }
+  function put(id){ var e = all().filter(function(x){ return x.id === id; })[0]; return !!e && writeMap(e.map, "puts the map “" + e.name + "” on the table."); }
+  function rename(id, name){ var n = clean(name); if(!n) return false; return change(function(c){ var e = c.filter(function(x){ return x.id === id; })[0]; if(!e || e.name === n) return false; e.name = n; }); }
+  function drop(id){ return change(function(c){ var i = -1; c.forEach(function(x, j){ if(x.id === id) i = j; }); if(i < 0) return false; c.splice(i, 1); }); }
+  var WORDS = ["ash", "rust", "dust", "bone", "glass", "lead", "salt", "tin", "coal", "slag", "wire", "pipe", "vault", "crow", "moth", "dune"];
+  function roll(){ return WORDS[Math.floor(Math.random() * WORDS.length)] + "-" + (100 + Math.floor(Math.random() * 900)); }
+  function make(env, seed){
+    var s = clean(seed, 40) || roll(), cur = current() || {};
+    /* a real kind only: the generator's own "Random" (a value starting "__") is rolled on each device for itself, so two
+       devices would draw two maps from one slice - rolled here once, into a real kind, instead */
+    var real = realKinds(), e = real.indexOf(String(env)) >= 0 ? String(env) : (real.indexOf(String(cur.env)) >= 0 ? String(cur.env) : "");
+    if(!e && real.length) e = real[Math.floor(Math.random() * real.length)];
+    if(!e) return false;
+    /* the scale and density on the map's own controls, in the slice's own types (the map reads them as it writes them) */
+    var size = cur.size != null ? cur.size : safe(function(){ return D.getElementById("size").value; });
+    var dens = cur.dens != null ? cur.dens : +(safe(function(){ return D.getElementById("dens").value; }) || 1);
+    var nu = { seed:s, env:e, size:size, dens:dens };
+    return writeMap(nu, "makes a new map: " + envLabel(e) + ", seed “" + s + "”.");
+  }
+
+  function thumb(e){
+    var d = e.dots, out = '<svg class="m17-th" viewBox="0 0 100 100" aria-hidden="true"><rect x="1" y="1" width="98" height="98" rx="6" fill="#16130f" stroke="rgba(239,230,208,.25)"/>';
+    if(!d.length) out += '<text x="50" y="54" text-anchor="middle" font-size="12" fill="#8a7f6a">' + esc(String(e.map.style === "blocks" ? "blocks" : "zones")) + "</text>";
+    d.forEach(function(p){ out += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (d.length > 30 ? 2.4 : 4.5) + '" fill="#c9a54a"/>'; });
+    return out + "</svg>";
+  }
+
+  var sig = "", said = "";
+  function paint(){
+    var host = D.getElementById("tool-loot"), box = D.getElementById("m17-fold");
+    if(!host || !gm()){ if(box) box.remove(); sig = ""; return; }
+    if(!box){
+      box = D.createElement("details"); box.id = "m17-fold"; box.className = "card m17";
+      var after = D.getElementById("m16-fold") || D.getElementById("g14-fold"); host.insertBefore(box, after ? after.nextSibling : (host.children[1] || null)); sig = "";
+      box.addEventListener("click", function(ev){
+        var b = ev.target && ev.target.closest ? ev.target.closest("[data-m17b]") : null; if(!b) return; ev.preventDefault();
+        var a = b.getAttribute("data-m17b"), id = b.getAttribute("data-id") || "";
+        safe(function(){
+          if(a === "keep"){ var f = D.getElementById("m17-name"), n = f ? f.value : ""; if(keep(n)){ said = "Kept."; if(f) f.value = ""; } else said = all().length >= MAX ? "The library is full (" + MAX + "): delete one first." : "No map on the table to keep."; }
+          else if(a === "put"){ said = put(id) ? "On the table." : "That map could not be put on the table."; }
+          else if(a === "ren"){ var e = all().filter(function(x){ return x.id === id; })[0]; var n2 = e ? W.prompt("A new name for the map", e.name) : null; if(n2 != null) said = rename(id, n2) ? "Renamed." : "Not renamed."; }
+          else if(a === "del"){ var e2 = all().filter(function(x){ return x.id === id; })[0]; if(e2 && W.confirm("Delete “" + e2.name + "” from the library? The map on the table stays.")) said = drop(id) ? "Deleted." : "Not deleted."; }
+          else if(a === "roll"){ var s = D.getElementById("m17-seed"); if(s) s.value = roll(); return; }
+          else if(a === "make"){ var k = D.getElementById("m17-kind"), sd = D.getElementById("m17-seed"); said = make(k ? k.value : "", sd ? sd.value : "") ? "Made and on the table." : "The map could not be made."; }
+        });
+        sig = ""; setTimeout(function(){ safe(paint); }, 80);
+      });
+    }
+    var list = all(), cur = current(), s = JSON.stringify([list.map(function(e){ return [e.id, e.name]; }), cur && cur.seed, said]);
+    if(s === sig) return;
+    if(box.contains(D.activeElement) && D.activeElement && /^(INPUT|SELECT)$/.test(D.activeElement.tagName)) return;   /* the focus guard: never redraw under a typing hand */
+    sig = s;
+    var open = box.open, seedKeep = safe(function(){ return D.getElementById("m17-seed").value; }) || "", kindKeep = safe(function(){ return D.getElementById("m17-kind").value; }) || (cur && cur.env) || "";
+    var kinds = Array.prototype.filter.call(D.querySelectorAll("#env option"), function(o){ return o.value && o.value.indexOf("__") !== 0; }).map(function(o){ return '<option value="' + esc(o.value) + '"' + (o.value === kindKeep ? " selected" : "") + ">" + esc(o.textContent.trim()) + "</option>"; }).join("");
+    box.innerHTML = "<summary>Map library <small>" + (list.length ? list.length + (list.length === 1 ? " map kept" : " maps kept") : "no maps kept") + "</small></summary>" +
+      '<div class="m17-keep"><input id="m17-name" maxlength="40" placeholder="Name this map" aria-label="A name for the map on the table"><button type="button" class="btn" data-m17b="keep">Keep this map</button></div>' +
+      (list.length ? '<ul class="m17-list">' + list.map(function(e){
+        var on = cur && cur.seed === e.map.seed && cur.env === e.map.env;
+        return '<li class="m17-it' + (on ? " on" : "") + '">' + thumb(e) + '<div class="m17-tx"><b>' + esc(e.name) + "</b><small>" + esc(envLabel(e.map.env)) + " · seed " + esc(e.map.seed) + (e.map.style === "blocks" ? " · blocks" : "") + (on ? " · <em>on the table</em>" : "") + "</small>" +
+          '<div class="m17-acts"><button type="button" class="btn" data-m17b="put" data-id="' + esc(e.id) + '">Put on the table</button><button type="button" class="btn" data-m17b="ren" data-id="' + esc(e.id) + '">Rename</button><button type="button" class="btn" data-m17b="del" data-id="' + esc(e.id) + '">Delete</button></div></div></li>';
+      }).join("") + "</ul>" : "") +
+      '<div class="m17-make"><b>Make a map</b><label>Kind of place <select id="m17-kind">' + kinds + '</select></label><label>Seed <input id="m17-seed" maxlength="40" placeholder="(rolled)" value="' + esc(seedKeep) + '"></label>' +
+      '<div class="m17-acts"><button type="button" class="btn" data-m17b="roll">Roll a seed</button><button type="button" class="btn" data-m17b="make">Make</button></div></div>' +
+      (said ? '<p class="m17-said" role="status">' + esc(said) + "</p>" : "") +
+      '<p class="m17-note">A kept map comes back exactly, painted blocks and all, with its zone names, marks and covers. The same kind and seed always make the same map.</p>';
+    box.open = open;
+  }
+  setInterval(function(){ safe(paint); }, 1500);
+  W.HELENA_MAPLIB = { all:all, keep:keep, put:put, rename:rename, drop:drop, make:make };
+})();
+</script>
 <script data-suite="cinder-zm20-pause">/* M-20 · PAUSE (THE HELENA BIBLE, Book M, W6; built 2026-12-09, night shift: the shelf).  SHOW.
    "Freeze every device's controls with 'The Overseer paused the game'."
    - The Overseer's desk (M-01) and its Sparks-free button here: "Pause the game".  Every other device in the room lays a veil over
@@ -109078,6 +109243,105 @@ W.HELENA_JOIN = { linkFor:linkFor, list:listVeil, remembered:function(){ return 
   }
   setInterval(function(){ safe(deskBtn); safe(chip); if(!paused) veil(false); }, 700);
   W.HELENA_TABLEPAUSE = { pause:function(){ return safe(pause) || { ok:false }; }, resume:function(){ return safe(resume) || { ok:false }; }, on:function(){ return paused; } };
+})();
+</script>
+<script data-suite="cinder-zm21-gmnotes">/* M-21 · OVERSEER'S NOTES (THE HELENA BIBLE, Book M, W6; built 2026-12-21, night shift: W6's SAVES in book order, R.493).  SAVES.
+   "Private notes pinned to a character, a place, an NPC or a scene."
+   - The one new saved slice: tools.gmnotes = { notes:[ { id, kind:"char"|"place"|"npc"|"scene", ref, label, text, at } ] },
+     optional, absent on every old save (no notes).  The Overseer's (GM_OWNED in build-suite.js).  At most 200 notes, 600 letters.
+     ref: a character's id; a place's "<map seed>:<zone id>"; an NPC card's ref; a scene's "<session>:<scene>" key or its typed title.
+     label: the thing's name when pinned, shown if the thing is gone.
+   - Private as the NPC's secret is (R.397): never drawn on a player's device; it rides in the room's save, as every slice does.
+   - The Overseer's fold on the Overseer page (#tool-loot, both views): pin a note (what to: Character, Place, NPC, Scene; which one;
+     the note), the notes grouped by what they are pinned to, Edit and Delete.  "Here now" first: notes on the map on the table.
+   - No log line: the log is shared.  Wrapped: an error here cannot stop a roll, a save or a join.
+   window.HELENA_GMNOTES = { all(), pin(kind, ref, text), edit(id, text), drop(id), targets(kind) } */
+(function(){
+  "use strict";
+  var W = window, D = document, SLICE = "gmnotes", MAX = 200, LEN = 600;
+  var KINDS = [["char", "Character"], ["place", "Place"], ["npc", "NPC"], ["scene", "Scene"]];
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function gm(){ return !!safe(function(){ return W.SUITE_TOOLS.canWrite(SLICE); }); }
+  function st(){ return safe(function(){ return W.SUITE_STATE.get(); }) || {}; }
+  function txt(s, n){ return String(s == null ? "" : s).replace(/\r/g, "").replace(/[\u0000-\u0008\u000b-\u001f]/g, " ").trim().slice(0, n); }
+  function kindOk(k){ return KINDS.some(function(x){ return x[0] === k; }); }
+  function rec(v){ if(!v || typeof v !== "object" || !v.id || !kindOk(v.kind)) return null; var t = txt(v.text, LEN); if(!t) return null;
+    return { id:String(v.id).slice(0, 40), kind:v.kind, ref:txt(v.ref, 120), label:txt(v.label, 80), text:t, at:Math.round(+v.at) || 0 }; }
+  function all(){ var t = safe(function(){ return st().tools[SLICE]; }); return (t && Array.isArray(t.notes) ? t.notes : []).map(rec).filter(Boolean).slice(0, MAX); }
+  function seed(){ return String(safe(function(){ return st().tools.map.seed; }) || ""); }
+  /* what a note can be pinned to, [ref, name] - the table's own lists */
+  function targets(kind){
+    if(kind === "char") return (st().chars || []).filter(function(c){ return c && c.id != null; }).map(function(c){ return [String(c.id), String(c.name || "A character")]; });
+    if(kind === "place"){ var s = seed(); return ((safe(function(){ return W.HELENA_MAP.map().zones; }) || [])).filter(function(z){ return z && z.id != null; }).map(function(z){
+      var n = safe(function(){ return W.SUITE_TOKENS.zoneName(z.id); }) || ((z.code != null ? z.code + " · " : "") + (z.name || "zone " + z.id)); return [s + ":" + z.id, String(n)]; }); }
+    if(kind === "npc"){ var c = safe(function(){ return W.HELENA_NPCS.all(); }) || {}; return Object.keys(c).map(function(r){ return [r, String((c[r] && c[r].name) || r)]; }); }
+    if(kind === "scene"){ var n2 = safe(function(){ return st().tools.scenenames.names; }) || {}; return Object.keys(n2).map(function(k){ return [k, String(n2[k])]; }); }
+    return [];
+  }
+  function nameOf(n){ var t = targets(n.kind).filter(function(x){ return x[0] === n.ref; })[0]; return t ? t[1] : (n.label || n.ref || "?"); }
+  function change(fn){
+    if(!gm()) return false;
+    var r = safe(function(){ return W.SUITE_TOOLS.change(SLICE, function(cur){ var c = (cur && Array.isArray(cur.notes) ? cur.notes : []).map(rec).filter(Boolean); if(fn(c) === false) return undefined; return c.length ? { notes:c.slice(0, MAX) } : null; }); });
+    return !!r && r.ok !== false;
+  }
+  function pin(kind, ref, text){
+    var t = txt(text, LEN), r = txt(ref, 120); if(!kindOk(kind) || !t || !r || !gm() || all().length >= MAX) return false;
+    var hit = targets(kind).filter(function(x){ return x[0] === r; })[0], label = hit ? hit[1] : (kind === "scene" ? r : "");
+    if(!hit && kind !== "scene") return false;          /* a scene may be a typed title; the rest are the table's own */
+    return change(function(c){ c.push({ id:"n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), kind:kind, ref:r, label:txt(label, 80), text:t, at:Date.now() }); });
+  }
+  function edit(id, text){ var t = txt(text, LEN); if(!t) return false; return change(function(c){ var n = c.filter(function(x){ return x.id === id; })[0]; if(!n || n.text === t) return false; n.text = t; n.at = Date.now(); }); }
+  function drop(id){ return change(function(c){ var i = -1; c.forEach(function(x, j){ if(x.id === id) i = j; }); if(i < 0) return false; c.splice(i, 1); }); }
+
+  var sig = "", said = "";
+  function paint(){
+    var host = D.getElementById("tool-loot"), box = D.getElementById("m21-fold");
+    if(!host || !gm()){ if(box) box.remove(); sig = ""; return; }
+    if(!box){
+      box = D.createElement("details"); box.id = "m21-fold"; box.className = "card m21";
+      var after = D.getElementById("m17-fold") || D.getElementById("m16-fold"); host.insertBefore(box, after ? after.nextSibling : (host.children[1] || null)); sig = "";
+      box.addEventListener("change", function(ev){ if(ev.target && ev.target.id === "m21-kind"){ sig = ""; safe(function(){ fillWhich(); }); } });
+      box.addEventListener("click", function(ev){
+        var b = ev.target && ev.target.closest ? ev.target.closest("[data-m21b]") : null; if(!b) return; ev.preventDefault();
+        var a = b.getAttribute("data-m21b"), id = b.getAttribute("data-id") || "";
+        safe(function(){
+          if(a === "pin"){ var k = D.getElementById("m21-kind").value, wsel = D.getElementById("m21-which"), wtxt = D.getElementById("m21-scene"), t = D.getElementById("m21-text");
+            var ref = wsel && !wsel.hidden && wsel.value ? wsel.value : (wtxt && !wtxt.hidden ? wtxt.value : "");
+            if(!t.value.trim()) said = "Write the note first."; else if(!ref) said = "Pick what to pin it to."; else if(pin(k, ref, t.value)){ said = "Pinned."; t.value = ""; } else said = all().length >= MAX ? "Notes are full (" + MAX + "): delete one first." : "Not pinned."; }
+          else if(a === "edit"){ var n = all().filter(function(x){ return x.id === id; })[0]; var v = n ? W.prompt("The note", n.text) : null; if(v != null) said = edit(id, v) ? "Saved." : "Not changed."; }
+          else if(a === "del"){ var n2 = all().filter(function(x){ return x.id === id; })[0]; if(n2 && W.confirm("Delete this note on " + nameOf(n2) + "?")) said = drop(id) ? "Deleted." : "Not deleted."; }
+        });
+        sig = ""; setTimeout(function(){ safe(paint); }, 80);
+      });
+    }
+    var list = all(), s = JSON.stringify([list.map(function(n){ return [n.id, n.text, nameOf(n)]; }), seed(), said]);
+    if(s === sig) return;
+    if(box.contains(D.activeElement) && D.activeElement && /^(INPUT|SELECT|TEXTAREA)$/.test(D.activeElement.tagName)) return;   /* the focus guard */
+    sig = s;
+    var open = box.open, keepK = safe(function(){ return D.getElementById("m21-kind").value; }) || "char", keepT = safe(function(){ return D.getElementById("m21-text").value; }) || "", keepW = safe(function(){ return D.getElementById("m21-which").value; }) || "";
+    var here = seed() + ":", groups = [["Here now (the map on the table)", list.filter(function(n){ return n.kind === "place" && n.ref.indexOf(here) === 0; })]];
+    KINDS.forEach(function(k){ groups.push([k[1] + "s", list.filter(function(n){ return n.kind === k[0] && !(n.kind === "place" && n.ref.indexOf(here) === 0); })]); });
+    box.innerHTML = "<summary>Overseer's notes <small>" + (list.length ? list.length + (list.length === 1 ? " note" : " notes") + " · yours only" : "yours only") + "</small></summary>" +
+      '<div class="m21-pin"><label>Pin to <select id="m21-kind">' + KINDS.map(function(k){ return '<option value="' + k[0] + '"' + (k[0] === keepK ? " selected" : "") + ">" + k[1] + "</option>"; }).join("") + "</select></label>" +
+      '<label>Which <select id="m21-which"></select><input id="m21-scene" maxlength="80" placeholder="The scene\'s title" hidden></label>' +
+      '<label class="m21-tl">The note <textarea id="m21-text" maxlength="' + LEN + '" rows="3">' + esc(keepT) + '</textarea></label><button type="button" class="btn" data-m21b="pin">Pin the note</button></div>' +
+      groups.filter(function(g){ return g[1].length; }).map(function(g){ return '<h4 class="m21-h">' + esc(g[0]) + '</h4><ul class="m21-list">' + g[1].map(function(n){
+        return '<li class="m21-it"><b>' + esc(nameOf(n)) + '</b><p>' + esc(n.text) + '</p><div class="m21-acts"><button type="button" class="btn" data-m21b="edit" data-id="' + esc(n.id) + '">Edit</button><button type="button" class="btn" data-m21b="del" data-id="' + esc(n.id) + '">Delete</button></div></li>'; }).join("") + "</ul>"; }).join("") +
+      (said ? '<p class="m21-said" role="status">' + esc(said) + "</p>" : "") +
+      '<p class="m21-note">Only the Overseer\'s device shows these; they are kept with the table\'s save, as an NPC\'s secret is.</p>';
+    fillWhich(keepW);
+    box.open = open;
+  }
+  function fillWhich(keep){
+    var k = (D.getElementById("m21-kind") || {}).value || "char", w = D.getElementById("m21-which"), sc = D.getElementById("m21-scene"); if(!w || !sc) return;
+    var t = targets(k);
+    w.innerHTML = t.map(function(x){ return '<option value="' + esc(x[0]) + '"' + (x[0] === keep ? " selected" : "") + ">" + esc(x[1]) + "</option>"; }).join("");
+    w.hidden = !t.length; sc.hidden = !(k === "scene" && !t.length);
+    if(!t.length && k !== "scene"){ w.hidden = false; w.innerHTML = '<option value="">' + (k === "npc" ? "No NPC cards yet" : k === "place" ? "No map yet" : "No characters yet") + "</option>"; }
+  }
+  setInterval(function(){ safe(paint); }, 1500);
+  W.HELENA_GMNOTES = { all:all, pin:pin, edit:edit, drop:drop, targets:targets };
 })();
 </script>
 <script data-suite="cinder-zm22-agree">/* M-22 SESSION ZERO SHEET (THE HELENA BIBLE, Book M, Shelf; taken from the shelf 2026-12-01, night shift).  SAVES.
@@ -116494,6 +116758,7 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
   /* Z079 C7 (12-09): the first ship after 11-29 carries the whole backlog, the things a player sees first at the top.  A new id,
      so every device shows it once per session as before. */
   var RELEASE = { id:"ship-2026-12-21", name:"New since the last game", lines:[
+    "The Overseer can keep maps in a library and make new ones from a kind of place and a seed, and pin private notes to characters, places, NPCs and scenes",
     "The Overseer can build places with containers, save fights to drop in, plan tonight's steps, and hide parts of the map from the players",
     "The Overseer can build places with containers ahead of time, and save fights by name to drop in with one press",
     "Hands-on games for hacking (the password), repair (the bolts), power armor (the frame), robot repair (the wires) and first aid (the stitch), each behind its House rule",
