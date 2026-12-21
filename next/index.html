@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helena Suite — Fallout 2d20 table tools</title>
-<script data-suite="build">window.SUITE_BUILD={id:"be0a0d7f",at:"2026-12-21 07:15 UTC"};</script>
+<script data-suite="build">window.SUITE_BUILD={id:"6e67a5dc",at:"2026-12-21 07:36 UTC"};</script>
 <!-- Built by build-suite.js. Do not hand-edit: change the file under src/ (or the
      zone map generator in its own folder) and re-run `node build-suite.js`. -->
 <style>
@@ -7256,6 +7256,15 @@ html.feel-plain .h22-ask{ animation:none; } @media (prefers-reduced-motion: redu
 .i05-dial[data-state="red"] b{ color:#e05c4b; }
 .i05-dial[data-state="amber"] b{ color:#e0a030; }
 </style>
+<style data-suite="cinder-zi06-radzones">/* I-06 (Bible W3, SAVES): rad zones (cinder-zi06-radzones.js) - the Overseer's fold beside B-30's marks. */
+.i06{ margin-top:12px; padding:10px 14px; } .i06 > summary{ min-height:44px; display:flex; align-items:center; gap:8px; font-weight:700; cursor:pointer; } .i06 > summary small{ font-weight:400; opacity:.8; }
+.i06-row{ display:flex; flex-wrap:wrap; align-items:flex-end; gap:10px; margin:8px 0; } .i06-row label{ display:flex; flex-direction:column; gap:4px; font-size:var(--fs-sm); flex:1 1 170px; min-width:0; }
+.i06-row label.i06-n{ flex:0 0 7em; }
+.i06-row select, .i06-row input{ min-height:44px; max-width:100%; font:inherit; font-size:var(--fs-base); padding:4px 8px; box-sizing:border-box; } .i06 .btn{ min-height:44px; min-width:44px; padding:0 14px; }
+.i06-road{ flex:1 1 200px; font-size:var(--fs-md); align-self:center; }
+.i06-list{ list-style:none; margin:6px 0 0; padding:0; font-size:var(--fs-sm); } .i06-list li{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:3px 0; }
+.i06-said{ font-size:var(--fs-md); margin:6px 0 0; color:#cfe3a8; } .i06-note{ font-size:var(--fs-sm); opacity:.75; margin:6px 0 0; }
+</style>
 <style data-suite="cinder-zi07-sleep">/* I-07 · Sleep (src/cinder-zi07-sleep.js): the night falling over the page, then lifting */
 .i07-night{ position:fixed; inset:0; z-index:8900; background:#05060c; opacity:0; transition:opacity .6s ease-in; display:flex; align-items:center; justify-content:center; cursor:pointer; }
 .i07-night.in{ opacity:.88; }
@@ -10278,7 +10287,7 @@ html.s055-nopull, html.s055-nopull body{ overscroll-behavior-y:contain; }
 <header class="suite-bar" role="tablist" aria-label="Modes">
   <div class="suite-brand"><b>Helena Suite</b><span>Alt+1&hellip;9, Alt+0 to switch</span></div>
   <!-- Z037 H: the room (a button to the rail's Table box), Rejoin while Solo, and this page's build -->
-  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-21 07:15 UTC">be0a0d7f</small></div>
+  <div class="suite-where" id="suite-where"><button type="button" class="suite-room" id="suite-room" title="Offline: open the Table box to join a table">Offline</button><button type="button" class="suite-rejoin" id="suite-rejoin" hidden></button><small class="suite-build" id="suite-build" title="This page’s build — if two players see different ids, one needs to refresh (Ctrl+Shift+R) &middot; built 2026-12-21 07:36 UTC">6e67a5dc</small></div>
     <button class="suite-mode" role="tab" id="mode-suite-fight" data-mode="fight" aria-controls="suite-stage" aria-selected="true">Fight<small>Turn order</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-map" data-mode="map" aria-controls="suite-stage" aria-selected="false">Maps<small>The zone map</small></button>
     <button class="suite-mode" role="tab" id="mode-suite-enc" data-mode="enc" aria-controls="suite-stage" aria-selected="false">Encounter<small>Encounter builder, stat blocks</small></button>
@@ -29685,6 +29694,9 @@ function setPool(which, v){
   /* G-06 (Bible W3, SAVES, 12-21): searched places - tools.searched = { "<map seed>": { "<zone id>": { at, night, by } } }, optional,
      absent on every old save (no place searched).  The Overseer's (src/cinder-zg06-searched.js). */
   GM_OWNED.searched = 1; MULTI.searched = 1; NOTE.searched = "Marking searched places is the Overseer's — your change was not shared";
+  /* I-06 (Bible W3, SAVES, 12-21): rad zones - tools.radz = { zones:{ "<map seed>":{ "<zone id>": cd } }, roads:{ "<town>": cd },
+     last:{ fight, road } }, optional, absent on every old save (nothing ticks).  The Overseer's (src/cinder-zi06-radzones.js). */
+  GM_OWNED.radz = 1; MULTI.radz = 1; NOTE.radz = "Marking rad zones is the Overseer's — your change was not shared";
   /* ROOM CONVERGENCE (2026-09-29): a slice with ONE owner-tool but MANY writers — the fusion rack's
      draw log: anyone at the table may spend a frame, each spend unshifts a line, and set() writes the
      rack's whole slice.  Two same-instant spends: the loser's re-run (pushKey / lostPush) put its
@@ -104435,6 +104447,171 @@ W.HELENA_GEAR = { core:core, suggestFor:suggestFor, accept:accept, sellList:sell
   W.HELENA_RADDIAL = { of:function(c){ return safe(function(){ return of(c || me()); }); } };
 })();
 </script>
+<script data-suite="cinder-zi06-radzones">/* I-06 · RAD ZONES (THE HELENA BIBLE, Book I, W3; built 2026-12-21, night shift, after W4's list: R.477).  SAVES.
+   "A zone or a stretch of road marked irradiated ticks rads on everyone in it as time passes, and says how much."
+   - A zone is irradiated when B-30's mark says so (its Irradiated picture, its card on entry); I-06 gives it a strength, a number of
+     combat dice (CD) of Radiation, 1 unless the Overseer sets another.  A stretch of road is the road to a town (HELENA_TRAVEL.place:
+     on the road, its "to"), marked with its own CD.  The Guide's data in the Suite holds no number for an irradiated zone or road
+     (the swim's irradiated water is the one it prints, travel.html), so the CD is the Overseer's (R.484).
+   - The one new saved slice: tools.radz = { zones:{ "<map seed>":{ "<zone id>": cd } }, roads:{ "<town>": cd }, last:{ fight, road } },
+     optional, absent on every old save (nothing ticks), the Overseer's (GM_OWNED in build-suite.js).  `last` is the round and the road
+     scene already ticked, so a reload or a second device never ticks the same time twice.
+   - As time passes: each new round of a fight (HELENA_TURN: the same fight, a higher round), everyone whose token stands in an
+     irradiated zone rolls that zone's CD; each new road scene on an irradiated road (the same road, a higher scene), everyone at the table
+     does.  Each roll lands through the sheet's own door (HELENA_CHAR.applyDamage: Radiation, the sheet's Radiation DR), which says one
+     line with its Undo, naming the zone or road, the dice and how much; a roll of no damage says its own line.  The ticks run on the
+     Overseer's device only, and each hit carries an id (one write per character per round or scene).
+   - The Overseer's fold on the desk (#tool-loot, both views): a zone and its CD, Irradiated / Not irradiated (which sets B-30's mark
+     too); the road the party is on and its CD; the list of both.  The map shows "2CD a round" under B-30's picture.
+   - Words only under #plain.  Wrapped: an error here cannot stop a roll, a save or a join.
+   window.HELENA_RADZ = { zones(), roads(), setZone(z, cd), setRoad(town, cd), tick() } */
+(function(){
+  "use strict";
+  var W = window, D = document, NS = "http://www.w3.org/2000/svg", SLICE = "radz", MAXCD = 10;
+  function safe(fn){ try{ return fn(); }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function obj(v){ return !!v && typeof v === "object" && !Array.isArray(v); }
+  function cd(v){ var n = Math.round(+v); return isFinite(n) && n >= 1 ? Math.min(MAXCD, n) : 0; }
+  function st(){ return safe(function(){ return W.SUITE_STATE.get(); }) || {}; }
+  function slice(){ var t = safe(function(){ return st().tools[SLICE]; }); return obj(t) ? t : {}; }
+  function seed(){ return String(safe(function(){ return st().tools.map.seed; }) || ""); }
+  function gm(){ return !!safe(function(){ return W.SUITE_TOOLS.canWrite(SLICE); }); }
+  function runner(){ return gm() && !!safe(function(){ var s = W.SUITE_SYNC.status(); return !s.connected || !!s.gm; }); }
+  function marks(){ return safe(function(){ return W.HELENA_ZMARKS.all(); }) || {}; }
+  /* the irradiated zones of this map: B-30's Irradiated marks, each with its CD (1 unless set) */
+  function zones(){ var s = seed(), z0 = obj(slice().zones) && obj(slice().zones[s]) ? slice().zones[s] : {}, mk = marks(), out = {};
+    Object.keys(mk).forEach(function(z){ if(mk[z] === "rad") out[z] = cd(z0[z]) || 1; }); return out; }
+  function roads(){ var r = obj(slice().roads) ? slice().roads : {}, out = {}; Object.keys(r).forEach(function(k){ var n = cd(r[k]); if(k && n) out[k] = n; }); return out; }
+  function mapZones(){ return (safe(function(){ return W.HELENA_MAP.map().zones; }) || []).filter(function(z){ return z && z.id != null; }); }
+  function zoneOf(id){ return mapZones().filter(function(z){ return String(z.id) === String(id); })[0] || null; }
+  function zname(z){ var t = safe(function(){ return W.SUITE_TOKENS.zoneName(z.id); }); if(t) return String(t); return (z.code != null ? z.code + " · " : "") + (z.name || "zone " + z.id); }
+  function place(){ return safe(function(){ return W.HELENA_TRAVEL.place(); }) || { where:"town" }; }
+  function change(fn){ var r = safe(function(){ return W.SUITE_TOOLS.change(SLICE, function(cur){ var c = obj(cur) ? JSON.parse(JSON.stringify(cur)) : {}; fn(c); return c; }); }); return !(r && r.ok === false) && r !== null; }
+  function say(text){ safe(function(){ var y = W.SUITE_SYNC; if(y && y.emit) y.emit("i06", { text:text }); }); }
+
+  function setZone(z, n){
+    var s = seed(); if(!s || z == null || z === "" || !gm()) return false;
+    n = cd(n);
+    var ok = change(function(c){ if(!obj(c.zones)) c.zones = {}; var m = obj(c.zones[s]) ? c.zones[s] : {};
+      if(n) m[String(z)] = n; else delete m[String(z)];
+      if(Object.keys(m).length) c.zones[s] = m; else delete c.zones[s];
+      if(!Object.keys(c.zones).length) delete c.zones; });
+    if(!ok) return false;
+    var mk = marks()[String(z)];
+    if(n && mk !== "rad") safe(function(){ W.HELENA_ZMARKS.set(z, "rad"); });
+    if(!n && mk === "rad") safe(function(){ W.HELENA_ZMARKS.set(z, ""); });
+    var zz = zoneOf(z), nm = zz ? zname(zz) : "The zone";
+    say(n ? nm + " is irradiated: " + n + "CD of Radiation a round on everyone in it." : nm + " is no longer irradiated.");
+    return true;
+  }
+  function setRoad(town, n){
+    town = String(town || "").trim().slice(0, 60); if(!town || !gm()) return false;
+    n = cd(n);
+    var ok = change(function(c){ if(!obj(c.roads)) c.roads = {}; if(n) c.roads[town] = n; else delete c.roads[town]; if(!Object.keys(c.roads).length) delete c.roads; });
+    if(ok) say(n ? "The road to " + town + " is irradiated: " + n + "CD of Radiation a road scene on everyone." : "The road to " + town + " is clean again.");
+    return ok;
+  }
+
+  /* ---- the tick ---- */
+  function face(f){ return f === 1 ? 1 : f === 2 ? 2 : f >= 5 ? 1 : 0; }   /* a combat die: 1, 2, nothing on 3-4, 1 and an Effect on 5-6 */
+  function charOf(id){ return ((st().chars || [])).filter(function(c){ return c && String(c.id) === String(id); })[0] || null; }
+  function hit(cid, n, where, per, id){
+    var c = charOf(cid); if(!c) return;
+    var faces = [], amount = 0, i;
+    for(i = 0; i < n; i++){ var f = 1 + Math.floor(Math.random() * 6); faces.push(f); amount += face(f); }
+    var nm = c.name || "Someone", head = nm + " " + where + ", irradiated (" + n + "CD " + per + "): [" + faces.join(", ") + "] = " + amount + " Radiation";
+    if(!amount){ say(head + ": no radiation this time."); return; }
+    /* the sheet's own Radiation DR (HELENA_CHAR.armourDR) says, in the hit's one line, how much gets past it */
+    var dr = safe(function(){ return W.HELENA_CHAR.armourDR(c, "Rad"); }), guess = dr === Infinity ? 0 : isFinite(+dr) ? Math.max(0, amount - Math.max(0, +dr)) : null;
+    var text = head + (dr === Infinity ? ", none past DR (immune)" : guess != null ? ", " + guess + " past Radiation DR " + Math.max(0, +dr) : "");
+    var res = safe(function(){ return W.HELENA_CHAR.applyDamage(String(cid), { amount:amount, type:"Rad", piercing:0, zeroHp:false, text:text, from:"Irradiated " + (per === "a round" ? "zone" : "road"), id:id }); });
+    if(!res) say(head + ". The sheet is not on this page: take it by hand.");
+    else if(res.ok === false && !res.already) say(head + ". " + (res.why || "The sheet did not take it") + ": take it by hand.");
+    else if(res.ok !== false && res.rads != null && guess != null && Math.round(+res.rads) !== guess) say(nm + "’s sheet took " + Math.round(+res.rads) + " rads from that (its own count).");
+  }
+  function tick(){
+    if(!runner()) return;
+    var Z = zones(), R = roads(), L = obj(slice().last) ? slice().last : {};
+    if(!Object.keys(Z).length && !Object.keys(R).length) return;   /* nothing irradiated: nothing written, ever */
+    /* a fight's new round */
+    var sn = safe(function(){ return W.HELENA_TURN.cinder.snap(); });
+    if(sn && sn.phase && sn.phase !== "idle" && isFinite(+sn.round)){
+      var fid = String((safe(function(){ return W.HELENA_TURN.fightNow(); }) || {}).id || "f"), r = Math.round(+sn.round), key = fid + ":" + r;
+      if(L.fight !== key){
+        var was = String(L.fight || ""), wf = was.slice(0, was.lastIndexOf(":")), wr = +was.slice(was.lastIndexOf(":") + 1);
+        if(change(function(c){ if(!obj(c.last)) c.last = {}; c.last.fight = key; }) && Object.keys(Z).length && wf === fid && r > wr){
+          (st().tokens || []).forEach(function(t){
+            if(!t || typeof t.id !== "string" || t.id.indexOf("c:") !== 0 || t.zone == null) return;
+            var n = Z[String(t.zone)]; if(!n) return;
+            var zz = zoneOf(t.zone); hit(t.id.slice(2), n, "in " + (zz ? zname(zz) : "an irradiated zone"), "a round", ("i06:" + key + ":" + t.id.slice(2)).slice(0, 60));
+          });
+        }
+      }
+    }
+    /* a road's new scene */
+    var p = place();
+    if(p && p.where === "road" && p.to){
+      var rk = String(p.to) + ":" + (+p.scene || 0);
+      if(L.road !== rk){
+        var lr = String(L.road || ""), lt = lr.slice(0, lr.lastIndexOf(":")), ls = +lr.slice(lr.lastIndexOf(":") + 1), n2 = R[String(p.to)];
+        if(change(function(c){ if(!obj(c.last)) c.last = {}; c.last.road = rk; }) && n2 && lt === String(p.to) && (+p.scene || 0) > ls){
+          (st().chars || []).forEach(function(c){ if(c && c.id != null) hit(String(c.id), n2, "on the road to " + p.to, "a road scene", ("i06:r:" + rk + ":" + c.id).slice(0, 60)); });
+        }
+      }
+    }
+  }
+
+  /* ---- the map: the CD under B-30's Irradiated picture ---- */
+  var drawn = "";
+  function draw(){
+    var svg = D.querySelector("#stage svg"); if(!svg) return;
+    var g = svg.querySelector("#i06-g"), Z = zones(), zs = mapZones(), sig = seed() + JSON.stringify(Z) + zs.length;
+    if(g && drawn === sig && g.parentNode === svg) return;
+    if(!g){ g = D.createElementNS(NS, "g"); g.id = "i06-g"; g.setAttribute("pointer-events", "none"); }
+    var tok = svg.querySelector(".zm-tok"); while(tok && tok.parentNode && tok.parentNode !== svg) tok = tok.parentNode;
+    if(tok && tok.parentNode === svg){ if(g.parentNode !== svg || (g.compareDocumentPosition(tok) & 2)) svg.insertBefore(g, tok); } else if(g.parentNode !== svg) svg.appendChild(g);
+    var h = ""; zs.forEach(function(z){ var n = Z[String(z.id)]; if(!n || z.cx == null) return;
+      h += '<g transform="translate(' + (+z.cx) + "," + (+z.cy + 84) + ')" class="i06-cd"><rect x="-34" y="-11" width="68" height="15" rx="3" fill="#17140f" fill-opacity=".82"/>' +
+        '<text x="0" y="0" text-anchor="middle" font-size="10" fill="#d9e86a">' + n + "CD a round</text></g>"; });
+    g.innerHTML = h; drawn = sig;
+  }
+
+  /* ---- the Overseer's fold ---- */
+  var sig = "", said = "";
+  function paint(){
+    var host = D.getElementById("tool-loot"), box = D.getElementById("i06-fold");
+    if(!host || !gm()){ if(box) box.remove(); sig = ""; return; }
+    if(!box){ box = D.createElement("details"); box.id = "i06-fold"; box.className = "card i06"; host.insertBefore(box, host.children[1] || null); sig = "";
+      box.addEventListener("click", function(e){ var b = e.target && e.target.closest ? e.target.closest("[data-i06]") : null; if(!b) return; e.preventDefault();
+        safe(function(){
+          var a = b.getAttribute("data-i06"), v = function(c){ var x = box.querySelector(c); return x ? x.value : ""; };
+          if(a === "zon" || a === "zoff"){ var z = v(".i06-z"), n = a === "zon" ? (cd(v(".i06-zn")) || 1) : 0, zz = zoneOf(z);
+            said = !setZone(z, n) ? "Not marked: the map is the Overseer's." : (zz ? zname(zz) : "The zone") + (n ? " is irradiated, " + n + "CD a round." : " is not irradiated."); }
+          else if(a === "ron" || a === "roff"){ var t = b.getAttribute("data-town") || String(place().to || ""), n2 = a === "ron" ? (cd(v(".i06-rn")) || 1) : 0;
+            said = !t ? "The party is not on the road." : !setRoad(t, n2) ? "Not marked: the road is the Overseer's." : "The road to " + t + (n2 ? " is irradiated, " + n2 + "CD a road scene." : " is clean."); }
+        });
+        sig = ""; setTimeout(function(){ safe(paint); safe(draw); }, 80); }); }
+    var zs = mapZones(), Z = zones(), R = roads(), p = place(), s = JSON.stringify([seed(), Z, R, zs.length, p.where, p.to, said, marks()]); if(s === sig) return; sig = s;
+    var keepZ = safe(function(){ return box.querySelector(".i06-z").value; }), keepN = safe(function(){ return box.querySelector(".i06-zn").value; }), keepR = safe(function(){ return box.querySelector(".i06-rn").value; });
+    var open = box.open, nz = Object.keys(Z).length, nr = Object.keys(R).length;
+    box.innerHTML = "<summary>Rad zones <small>" + (nz || nr ? [nz ? nz + (nz === 1 ? " zone" : " zones") : "", nr ? nr + (nr === 1 ? " road" : " roads") : ""].filter(Boolean).join(", ") + " irradiated" : "nothing irradiated") + "</small></summary>" +
+      (zs.length ? '<div class="i06-row"><label>Zone <select class="i06-z">' + zs.map(function(z){ var v = String(z.id); return '<option value="' + esc(v) + '"' + (v === keepZ ? " selected" : "") + ">" + esc(zname(z)) + (Z[v] ? " (" + Z[v] + "CD)" : "") + "</option>"; }).join("") + "</select></label>" +
+        '<label class="i06-n">CD a round <input type="number" min="1" max="' + MAXCD + '" class="i06-zn" value="' + esc(keepN || "1") + '"></label>' +
+        '<button type="button" class="btn" data-i06="zon">Irradiated</button><button type="button" class="btn" data-i06="zoff">Not irradiated</button></div>' : '<p class="i06-note">No map yet: a zone is marked on the map\'s zones.</p>') +
+      (p.where === "road" && p.to ? '<div class="i06-row"><span class="i06-road">On the road to <b>' + esc(p.to) + "</b>" + (R[p.to] ? " · irradiated, " + R[p.to] + "CD a road scene" : "") + "</span>" +
+        '<label class="i06-n">CD a scene <input type="number" min="1" max="' + MAXCD + '" class="i06-rn" value="' + esc(keepR || "1") + '"></label>' +
+        '<button type="button" class="btn" data-i06="ron">Irradiated road</button></div>' : "") +
+      (nr ? '<ul class="i06-list">' + Object.keys(R).map(function(t){ return "<li><span>The road to <b>" + esc(t) + "</b>: " + R[t] + 'CD a road scene</span><button type="button" class="btn" data-i06="roff" data-town="' + esc(t) + '">Clean road</button></li>'; }).join("") + "</ul>" : "") +
+      (said ? '<p class="i06-said" role="status">' + esc(said) + "</p>" : "") +
+      '<p class="i06-note">Each new round of a fight, everyone in an irradiated zone rolls its CD in Radiation; each new road scene on an irradiated road, everyone does. The sheet\'s Radiation DR counts, and each hit has its own line and Undo. The CD is yours: the Guide\'s data here prints none for a zone or a road.</p>';
+    box.open = open;
+  }
+  setInterval(function(){ safe(tick); }, 800);
+  setInterval(function(){ safe(draw); }, 700);
+  setInterval(function(){ safe(paint); }, 1500);
+  W.HELENA_RADZ = { zones:zones, roads:roads, setZone:setZone, setRoad:setRoad, tick:tick };
+})();
+</script>
 <script data-suite="cinder-zi07-sleep">/* I-07 · SLEEP (THE HELENA BIBLE, Book I, W3; taken from the shelf 2026-12-05, night shift).  SHOW.
    "'Make camp' walks the night: who's on watch, who sleeps, what's mended, who wakes rested.  The screen darkens and lightens."
    - The walk is the sheet's own Nightfall (the Clock's, the camp's or the sheet's button; Days walks several).  What is mended and who
@@ -116213,6 +116390,7 @@ W.HELENA_TRIPWIN = { show:show, hide:hide, paint:paint, snap:twSnap, diff:twDiff
   /* Z079 C7 (12-09): the first ship after 11-29 carries the whole backlog, the things a player sees first at the top.  A new id,
      so every device shows it once per session as before. */
   var RELEASE = { id:"ship-2026-12-21", name:"New since the last game", lines:[
+    "The Overseer can mark a zone or a road irradiated; everyone in it takes Radiation each round or road scene, and the log says how much.",
     "A party stash at camp or on a vehicle that anyone can fill or empty, and the map remembers which places were picked clean.",
     "Traders have faces and greetings, the town has a notice board of jobs, and the Overseer can name map zones.",
     "On a vehicle's card, drag a face into a seat: the driver's seat is the wheel, a Gun spot mans a gun, and the seats stay as you set them.",
